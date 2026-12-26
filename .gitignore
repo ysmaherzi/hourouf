@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+data/
+# Licence non indiquée ou téléchargement manuel : à ne pas publier.
+sources/kfgqpc/
+sources/qac/

@@ -4,7 +4,19 @@ Outil pour étudier les lettres isolées qui ouvrent 29 sourates du Coran. On y 
 
 **Phase actuelle : construire l'outil.** Ne pas chercher de sens aux lettres tant que l'outil n'est pas en place.
 
-> Statut : proposition d'architecture, rien n'est encore codé.
+> Statut : outil en place (corpus, worker, API, site, une piste d'exemple par format).
+
+## Commandes
+
+| Commande | Effet |
+|---|---|
+| `make installer` | Dépendances, base et corpus (une fois). |
+| `make dev` | API, worker et site sur http://localhost:5173. |
+| `.venv/bin/python -m backend.lancer <slug> lettre=ن graine=1` | Dépose un calcul depuis le terminal (`--toutes` pour toutes les pistes). |
+| `make corpus` | Reconstruit le corpus ; les pistes et exécutions sont gardées. |
+| `make warsh` | Télécharge la lecture Warsh, pour un usage local. |
+| `make types` | Régénère `frontend/src/api/types.ts` après un changement de l'API ou des formats. |
+| `make verifier` | Tests, style et compilation du site. |
 
 ## Vue d'ensemble
 
@@ -65,11 +77,13 @@ erDiagram
 | `sourate` | numero, nom_ar, nom_fr, periode, ordre_revelation | Propriétés communes à tous les textes. |
 | `ouverture` | sourate, position, lettre | Une ligne par lettre (78 au total), pour les croiser en SQL. |
 | `verset` | texte_id, sourate, numero, contenu, basmala | Texte original, jamais modifié. La basmala est à part, car Tanzil la colle au verset 1. |
-| `mot` | verset_id, position, forme, racine, lemme, categorie | Pistes sur le vocabulaire et la grammaire. |
-| `convention` | texte_id, regles (JSON) | Façon de compter : hamza, alif suscrit, tāʾ marbūṭa, basmala. |
-| `compte_lettre` | convention_id, sourate, lettre, n | Comptages calculés une fois, réutilisés par les pistes et les graphes. |
+| `mot` | verset_id, position, forme, ouverture, racine, lemme, categorie | Pistes sur le vocabulaire et la grammaire. |
+| `convention` | texte_id, code, regles (JSON) | Façon de compter : hamza, alif suscrit, tāʾ marbūṭa, basmala. |
+| `compte_lettre` | convention_id, sourate, lettre, n, n_ouverture | Comptages calculés une fois, réutilisés par les pistes et les graphes. |
 
-`convention` est nécessaire car les comptages en dépendent : mesuré sur 48 conventions, le nombre d'alifs de la sourate 2 va de **4 214 à 5 422**. Un comptage sans sa convention n'est pas interprétable.
+`convention` est nécessaire car les comptages en dépendent : mesuré sur les 48 conventions Ḥafṣ, le nombre d'alifs de la sourate 2 va de **3 184 à 5 353** (piste `effet_convention`). Un comptage sans sa convention n'est pas interprétable.
+
+Les règles sont dans `backend/corpus/lettres.py`. Par défaut : texte uthmani, hamza comptée comme la lettre qui la porte, alif suscrit non compté, ة comptée ت, basmala non comptée.
 
 ### Partie 2 : les pistes et leurs résultats
 
@@ -83,6 +97,7 @@ CREATE TABLE piste (
   origine     TEXT NOT NULL,              -- claude, litterature, utilisateur
   statut      TEXT NOT NULL DEFAULT 'proposee',  -- proposee, retenue, ecartee
   conclusion  TEXT,
+  parametres  TEXT NOT NULL DEFAULT '{}', -- réglables au lancement, avec leur défaut
   cree_le     TEXT NOT NULL
 );
 
@@ -153,10 +168,12 @@ Stocker des données agrégées : un histogramme de 50 classes, pas 100 000 tira
 
 ## Écrire une piste
 
-Un fichier par piste, avec une fonction `calculer` :
+Un fichier par piste, avec une fonction `calculer`. Le worker recharge le fichier dès qu'il change. Le fichier fait foi, `statut` et `conclusion` compris : la base se reconstruit.
 
 ```python
-# pistes/frequence_qaf.py
+# pistes/frequence_qaf.py (version courte)
+from backend.formats import Barres, Mesure, Piste, Serie, Sortie
+
 PISTE = Piste(
     titre="Fréquence du qāf par sourate",
     hypothese="Le qāf est plus fréquent dans les sourates qui l'ont en ouverture.",
@@ -175,6 +192,10 @@ def calculer(corpus, parametres) -> Sortie:
     )
 ```
 
+- `parametres={"lettre": "ق"}` dans `Piste` crée les champs du formulaire de lancement. La convention est toujours réglable.
+- `corpus` (voir `backend/corpus/acces.py`) donne `taux`, `comptes`, `totaux`, `versets`, `mots`, `infos`, `ouvertures` et `avec(convention)`. Les comptages **excluent les lettres d'ouverture** sauf `ouvertures=True`.
+- Tout tirage aléatoire passe par `corpus.rng`, sinon la graine enregistrée ne sert à rien.
+
 ## Site
 
 | Page | Contenu |
@@ -187,14 +208,17 @@ def calculer(corpus, parametres) -> Sortie:
 ## Arborescence
 
 ```
-backend/     api/  worker/  modeles/ (SQLAlchemy)  formats/ (Pydantic)  migrations/
+backend/     api/  worker/  corpus/ (import, comptage)  modeles/ (SQLAlchemy)  formats/ (Pydantic)  migrations/
 pistes/      un fichier Python par piste
-frontend/    src/pages/  src/graphiques/ (un composant par type)  src/ui/ (shadcn)
+frontend/    src/pages/  src/graphiques/ (un composant par type)  src/composants/  src/ui/ (shadcn)
+tests/       sur une base temporaire
 sources/     textes d'origine
 data/        hourouf.db, hors git : se reconstruit depuis sources/ et pistes/
 ```
 
 ## Étapes
+
+Les quatre étapes sont faites. Reste à fournir : le fichier de morphologie (voir Sources).
 
 1. **Corpus** : importer les textes. Contrôles : 6 236 versets, 29 sourates à lettres, 78 lettres, 57 qāf dans chacune des sourates 42 et 50 (lettre d'ouverture comprise).
 2. **Calcul** : tables, worker, et une piste d'exemple par format.
@@ -204,8 +228,8 @@ data/        hourouf.db, hors git : se reconstruit depuis sources/ et pistes/
 ## Sources
 
 - **Texte** : [Tanzil](https://tanzil.net/docs/text_license), CC BY 3.0. Copie à l'identique, avec mention et lien vers tanzil.net.
-- **Racines et grammaire** : [Quranic Arabic Corpus](https://corpus.quran.com/download/default.jsp), licence GNU. Le formulaire demande une adresse e-mail : téléchargement à faire par l'utilisateur.
-- **Autres lectures** : [KFGQPC](https://github.com/ibnhazm/KFGQPC) (Warsh, Qālūn...). Aucune licence indiquée : à vérifier avant toute publication.
+- **Racines et grammaire** : [Quranic Arabic Corpus](https://corpus.quran.com/download/default.jsp), licence GNU. Le formulaire demande une adresse e-mail : téléchargement à faire par l'utilisateur, puis placer `quranic-corpus-morphology-0.4.txt` dans `sources/qac/` et lancer `make corpus`. Sans lui, `racine`, `lemme` et `categorie` restent vides.
+- **Autres lectures** : [KFGQPC](https://github.com/ibnhazm/KFGQPC) (Warsh, Qālūn...). Aucune licence indiquée : à vérifier avant toute publication. `sources/kfgqpc/` est donc hors git.
 
 ## Règles pour Claude
 
