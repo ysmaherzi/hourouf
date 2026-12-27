@@ -94,6 +94,10 @@ class Corpus:
         """Letters of any text, under the convention of the corpus."""
         return dict(L.count(text, self._table))
 
+    def letters(self, text: str) -> str:
+        """Letters of any text, in order, under the convention of the corpus."""
+        return "".join(self._table.get(sign, "") for sign in text)
+
     # --- Text
 
     @cached_property

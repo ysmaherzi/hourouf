@@ -4,6 +4,7 @@ import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/ui/card'
 import { NativeSelect, NativeSelectOption } from '@/ui/native-select'
 import { Heatmap } from './Heatmap'
 import { Histogram } from './Histogram'
+import { Links } from './Links'
 import { Network } from './Network'
 import { Passages } from './Passages'
 import { Scatter } from './Scatter'
@@ -20,6 +21,7 @@ const NAMES: Record<ChartType, string> = {
   network: 'Réseau',
   table: 'Tableau',
   passages: 'Versets',
+  links: 'Liaisons',
 }
 
 type Props = { result: Result; chart: Chart }
@@ -47,6 +49,8 @@ function Content({ result: r, type, chart }: Props & { type: ChartType }) {
       return <Network data={r.data} title={title} />
     case 'passages':
       return <Passages data={r.data} />
+    case 'links':
+      return <Links data={r.data} />
     case 'table':
       return <TableView data={r.data} />
   }

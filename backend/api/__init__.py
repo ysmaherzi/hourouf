@@ -11,6 +11,8 @@ from backend import db
 from backend.api import schemas as S
 from backend.corpus import letters as L
 from backend.corpus.access import DEFAULT_CONVENTION
+from backend.explore import proposals
+from backend.explore.features import feature_files, load_feature
 from backend.formats import POSSIBLE_CHARTS
 from backend.models import (
     Convention,
@@ -149,6 +151,54 @@ def read_run(run_id: int, session: Db) -> S.RunDetail:
             for r in run.results
         ],
     )
+
+
+# --- Exploration -------------------------------------------------------------
+
+
+@app.get("/api/features")
+def list_features() -> list[S.FeatureOut]:
+    found = []
+    for slug in (f.stem for f in feature_files()):
+        try:
+            d = load_feature(slug).declared
+        except Exception as e:  # noqa: BLE001 — arbitrary feature code
+            found.append(S.FeatureOut(slug=slug, title=slug, error=str(e)))
+        else:
+            found.append(
+                S.FeatureOut(
+                    slug=slug,
+                    title=d.title,
+                    rationale=d.rationale,
+                    family=d.family,
+                    origin=d.origin,
+                )
+            )
+    return found
+
+
+@app.get("/api/proposals")
+def list_proposals() -> list[S.ProposalOut]:
+    return [S.ProposalOut(slug=slug, code=code) for slug, code in proposals.list_proposals()]
+
+
+@app.post("/api/proposals", status_code=201)
+def ask_proposals(request: S.ProposalRequest) -> list[str]:
+    try:
+        return proposals.propose(request.count)
+    except proposals.ProposalError as e:
+        raise HTTPException(502, str(e)) from e
+
+
+@app.post("/api/proposals/{slug}")
+def decide_proposal(slug: str, decision: S.ProposalDecision) -> list[S.ProposalOut]:
+    try:
+        proposals.decide(slug, decision.accept)
+    except FileNotFoundError as e:
+        raise HTTPException(404, f"Proposition inconnue : {slug}") from e
+    except FileExistsError as e:
+        raise HTTPException(409, f"Un fichier {slug}.py existe déjà") from e
+    return list_proposals()
 
 
 # --- Comparison --------------------------------------------------------------

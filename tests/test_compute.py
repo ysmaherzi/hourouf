@@ -125,13 +125,19 @@ def test_repository_leads():
         shutil.copy(f, db.LEADS_DIR)
         slugs.append(f.stem)
     assert load(*slugs) == {}
-    ids = [launch(slug) for slug in slugs]
+    # Fewer draws: this checks that the leads run, not what they find.
+    fewer = {
+        "explore": {"draws": 200},
+        "explore_check": {"trials": 3, "draws": 19},
+    }
+    ids = [launch(slug, parameters=fewer.get(slug, {})) for slug in slugs]
     drain()
     runs = [read(i) for i in ids]
     assert [r["error"] for r in runs] == [None] * len(ids)
     formats = {result["format"] for r in runs for result in r["results"]}
     assert formats == {
-        "series", "distribution", "matrix", "points", "network", "table", "passages"
+        "series", "distribution", "matrix", "points", "network", "table", "passages",
+        "links",
     }  # fmt: skip
     with db.open_session() as s:
         assert s.scalars(select(Run).where(Run.state == "pending")).all() == []

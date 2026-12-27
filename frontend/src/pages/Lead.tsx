@@ -17,7 +17,7 @@ const conventionOf = (r: RunSummary) => String(r.parameters.convention)
 const shortCommit = (commit: string | null) =>
   commit && commit.slice(0, 7) + (commit.endsWith('+') ? '+' : '')
 
-function Results({ summary }: { summary: RunSummary }) {
+export function Results({ summary }: { summary: RunSummary }) {
   const done = summary.state === 'done'
   const { data, error } = useQuery({ ...queries.run(summary.id), enabled: done })
   if (summary.state === 'error')

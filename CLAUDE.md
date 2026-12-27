@@ -4,7 +4,7 @@ Outil pour étudier les lettres isolées qui ouvrent 29 sourates du Coran. On y 
 
 **Phase actuelle : construire l'outil.** Ne pas chercher de sens aux lettres tant que l'outil n'est pas en place.
 
-> Statut : outil en place (corpus, worker, API, site, une piste d'exemple par format).
+> Statut : outil en place (corpus, worker, API, site, une piste d'exemple par format, exploration automatique).
 
 ## Commandes
 
@@ -13,6 +13,7 @@ Outil pour étudier les lettres isolées qui ouvrent 29 sourates du Coran. On y 
 | `make install` | Dépendances, base et corpus (une fois). |
 | `make dev` | API, worker et site sur http://localhost:5173. |
 | `.venv/bin/python -m backend.launch <slug> letter=ن seed=1` | Dépose un calcul depuis le terminal (`--all` pour toutes les pistes). |
+| `/explorer` (dans Claude Code) | Un tour de recherche : hypothèse, propriété, calcul, conclusion. |
 | `make corpus` | Reconstruit le corpus ; les pistes et exécutions sont gardées. |
 | `make warsh` | Télécharge la lecture ورش, pour un usage local. |
 | `make types` | Régénère `frontend/src/api/types.ts` après un changement de l'API ou des formats. |
@@ -161,6 +162,7 @@ CREATE TABLE chart (                      -- une façon d'afficher un résultat
 | `network` | `{nodes: [{id, weight, group}], links: [{source, target, weight}]}` | `network` |
 | `table` | `{columns: [], rows: [[]]}` | `table`, triable |
 | `passages` | `{passages: [{text, surah, verse, words: []}]}` | `passages` : versets surlignés |
+| `links` | `{links: [{group, feature, surahs, score, p_value, p_corrected...}]}` | `links` : liaisons, avec bouton « Examiner » |
 
 Tout résultat peut aussi s'afficher en tableau.
 
@@ -198,20 +200,51 @@ def compute(corpus, parameters) -> Output:
 - `corpus` (voir `backend/corpus/access.py`) donne `rate`, `counts`, `totals`, `verses`, `words`, `info`, `openings` et `under(convention)`. Les comptages **excluent les lettres d'ouverture** sauf `openings=True`.
 - Tout tirage aléatoire passe par `corpus.rng`, sinon la graine enregistrée ne sert à rien.
 
+## Explorer
+
+La piste `explore` croise chaque **groupe** de sourates (une lettre, une paire, un trio, une ouverture exacte) avec chaque **propriété** du dossier `features/`. Le moteur est dans `backend/explore/`.
+
+```python
+# features/size.py (version courte)
+from backend.explore.features import Feature
+
+FEATURE = Feature(
+    title="Taille",
+    rationale="Pourquoi ce serait lié aux ouvertures, écrit avant le calcul.",
+    family="structure",
+    origin="claude",
+    adjust=False,            # par défaut True : à longueur, période et ordre comparables
+    every_convention=False,  # True si la propriété dépend de la façon de compter
+)
+
+def compute(corpus):         # une valeur par sourate, ou un DataFrame (une colonne par propriété)
+    return corpus.totals()
+```
+
+- **p corrigée** : comparée au meilleur score de recherches entières refaites au hasard. C'est la seule à citer.
+- **Hasard** : on déplace les ouvertures ; les sourates à lettres qui se suivent bougent ensemble.
+- **Conventions** : on garde le score de la convention la moins favorable.
+- **Sourates comparées** : celles d'au moins 1 000 lettres, car les parts sont instables dans les plus courtes.
+- `explore_check` contrôle l'outil (fausses alertes, liaisons cachées retrouvées) : à relancer après tout changement du moteur.
+- `link_detail` examine une liaison sourate par sourate ; sa p-valeur n'est pas corrigée.
+- **Propositions de Claude** : le bouton du site appelle l'API Claude (accès à fournir, par exemple `ANTHROPIC_API_KEY`) et écrit dans `features/_proposed/`. Rien n'y est exécuté avant ton accord. Les résultats ne sont pas envoyés, pour éviter de viser une liaison presque trouvée.
+
 ## Site
 
 | Page | Contenu |
 |---|---|
 | `/` | Liste des pistes : filtres par famille et statut, tri par mesure, état du dernier calcul. |
 | `/leads/:slug` | Hypothèse, bouton « Lancer », mesures, graphes, historique des exécutions. |
+| `/explore` | Liaisons trouvées, propriétés testées, propositions de Claude. |
 | `/compare` | Une même mesure sur plusieurs pistes ou exécutions. |
 | `/corpus/:surah` | Texte arabe avec surlignage de lettres, et comptages. |
 
 ## Arborescence
 
 ```
-backend/     api/  worker/  corpus/ (import, comptage)  models/ (SQLAlchemy)  formats/ (Pydantic)  migrations/
+backend/     api/  worker/  explore/ (groupes, scores, correction)  corpus/ (import, comptage)  models/ (SQLAlchemy)  formats/ (Pydantic)  migrations/
 leads/       un fichier Python par piste
+features/    un fichier Python par propriété testée ; _proposed/ et _rejected/ ne sont jamais exécutés
 frontend/    src/pages/  src/charts/ (un composant par type)  src/components/  src/ui/ (shadcn)
 tests/       sur une base temporaire
 sources/     textes d'origine
@@ -239,6 +272,7 @@ Les quatre étapes sont faites. Reste à fournir : le fichier de morphologie (vo
 - Ne jamais modifier le texte source : les conventions s'appliquent au moment du comptage.
 - Exclure les lettres d'ouverture des comptages qui testent un lien avec elles, sinon le résultat est biaisé.
 - Un calcul relancé crée un nouveau `run`.
+- Ne jamais retirer une propriété de `features/` parce qu'elle n'a rien donné, ni en écrire une variante parce qu'elle était presque significative : la correction ne vaudrait plus rien.
 - **Langues**, dans les pistes, le site et les fichiers `.md` :
   - noms et lettres arabes **en arabe**, sans translittération : « ق », pas « qāf » ; « تاء مربوطة », pas « tāʾ marbūṭa » ;
   - explications **en français** : hypothèses, conclusions, titres, axes, interface, messages d'erreur ;

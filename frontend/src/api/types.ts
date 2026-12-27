@@ -89,6 +89,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/features": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Features */
+        get: operations["list_features"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/proposals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Proposals */
+        get: operations["list_proposals"];
+        put?: never;
+        /** Ask Proposals */
+        post: operations["ask_proposals"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/proposals/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decide Proposal */
+        post: operations["decide_proposal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/measures": {
         parameters: {
             query?: never;
@@ -219,7 +271,7 @@ export interface components {
              * Type
              * @enum {string}
              */
-            type: "bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages";
+            type: "bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links";
             /** Title */
             title: string;
             options: components["schemas"]["ChartOptions"];
@@ -273,13 +325,61 @@ export interface components {
             /** Charts */
             charts: components["schemas"]["ChartOut"][];
             /** Possible Types */
-            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages")[];
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links")[];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
             format: "distribution";
             data: components["schemas"]["DistributionData"];
+        };
+        /** FeatureOut */
+        FeatureOut: {
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+            /**
+             * Rationale
+             * @default
+             */
+            rationale: string;
+            /**
+             * Family
+             * @default
+             */
+            family: string;
+            /**
+             * Origin
+             * @default
+             */
+            origin: string;
+            /** Error */
+            error?: string | null;
+        };
+        /**
+         * FoundLink
+         * @description A group of surahs tied to a property of the text. See backend/explore.
+         */
+        FoundLink: {
+            /** Group */
+            group: string;
+            /** Group Label */
+            group_label: string;
+            /** Surahs */
+            surahs: number[];
+            /** Feature */
+            feature: string;
+            /** Feature Label */
+            feature_label: string;
+            /** Family */
+            family: string;
+            /** Score */
+            score: number;
+            /** P Value */
+            p_value: number;
+            /** P Corrected */
+            p_corrected: number;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -356,6 +456,28 @@ export interface components {
              */
             weight: number;
         };
+        /** LinksData */
+        LinksData: {
+            /** Links */
+            links: components["schemas"]["FoundLink"][];
+        };
+        /** LinksOut */
+        LinksOut: {
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            /** Charts */
+            charts: components["schemas"]["ChartOut"][];
+            /** Possible Types */
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links")[];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            format: "links";
+            data: components["schemas"]["LinksData"];
+        };
         /** MatrixData */
         MatrixData: {
             /** Rows */
@@ -374,7 +496,7 @@ export interface components {
             /** Charts */
             charts: components["schemas"]["ChartOut"][];
             /** Possible Types */
-            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages")[];
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links")[];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -409,7 +531,7 @@ export interface components {
             /** Charts */
             charts: components["schemas"]["ChartOut"][];
             /** Possible Types */
-            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages")[];
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links")[];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -471,7 +593,7 @@ export interface components {
             /** Charts */
             charts: components["schemas"]["ChartOut"][];
             /** Possible Types */
-            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages")[];
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links")[];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -510,13 +632,33 @@ export interface components {
             /** Charts */
             charts: components["schemas"]["ChartOut"][];
             /** Possible Types */
-            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages")[];
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links")[];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
             format: "points";
             data: components["schemas"]["PointsData"];
+        };
+        /** ProposalDecision */
+        ProposalDecision: {
+            /** Accept */
+            accept: boolean;
+        };
+        /** ProposalOut */
+        ProposalOut: {
+            /** Slug */
+            slug: string;
+            /** Code */
+            code: string;
+        };
+        /** ProposalRequest */
+        ProposalRequest: {
+            /**
+             * Count
+             * @default 3
+             */
+            count: number;
         };
         /** Rules */
         Rules: {
@@ -573,7 +715,7 @@ export interface components {
             /** Measures */
             measures: components["schemas"]["MeasureOut"][];
             /** Results */
-            results: (components["schemas"]["SeriesOut"] | components["schemas"]["DistributionOut"] | components["schemas"]["MatrixOut"] | components["schemas"]["PointsOut"] | components["schemas"]["NetworkOut"] | components["schemas"]["TableOut"] | components["schemas"]["PassagesOut"])[];
+            results: (components["schemas"]["SeriesOut"] | components["schemas"]["DistributionOut"] | components["schemas"]["MatrixOut"] | components["schemas"]["PointsOut"] | components["schemas"]["NetworkOut"] | components["schemas"]["TableOut"] | components["schemas"]["PassagesOut"] | components["schemas"]["LinksOut"])[];
         };
         /** RunRequest */
         RunRequest: {
@@ -631,7 +773,7 @@ export interface components {
             /** Charts */
             charts: components["schemas"]["ChartOut"][];
             /** Possible Types */
-            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages")[];
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links")[];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -689,7 +831,7 @@ export interface components {
             /** Charts */
             charts: components["schemas"]["ChartOut"][];
             /** Possible Types */
-            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages")[];
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links")[];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -881,6 +1023,114 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RunDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_features: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeatureOut"][];
+                };
+            };
+        };
+    };
+    list_proposals: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProposalOut"][];
+                };
+            };
+        };
+    };
+    ask_proposals: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProposalRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decide_proposal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProposalDecision"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProposalOut"][];
                 };
             };
             /** @description Validation Error */

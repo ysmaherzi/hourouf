@@ -15,6 +15,9 @@ export type Convention = S['ConventionOut']
 export type Rules = S['Rules']
 export type Parameters = LeadDetail['parameters']
 export type ComparisonRow = S['ComparisonRow']
+export type FoundLink = S['FoundLink']
+export type Feature = S['FeatureOut']
+export type Proposal = S['ProposalOut']
 
 async function call<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, init).catch(() => {
@@ -61,6 +64,14 @@ export const queries = {
       queryFn: () => call<RunDetail>(`/api/runs/${id}`),
       staleTime: Infinity, // a completed run never changes
     }),
+  features: queryOptions({
+    queryKey: ['features'],
+    queryFn: () => call<Feature[]>('/api/features'),
+  }),
+  proposals: queryOptions({
+    queryKey: ['proposals'],
+    queryFn: () => call<Proposal[]>('/api/proposals'),
+  }),
   measureNames: queryOptions({
     queryKey: ['measures'],
     queryFn: () => call<string[]>('/api/measures'),
@@ -98,9 +109,17 @@ export const queries = {
     }),
 }
 
-export const launch = (slug: string, body: { parameters: Parameters; seed?: number }) =>
-  call<RunSummary>(`/api/leads/${encodeURIComponent(slug)}/runs`, {
+const post = <T>(url: string, body: unknown) =>
+  call<T>(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   })
+
+export const launch = (slug: string, body: { parameters: Parameters; seed?: number }) =>
+  post<RunSummary>(`/api/leads/${encodeURIComponent(slug)}/runs`, body)
+
+export const askProposals = (count: number) => post<string[]>('/api/proposals', { count })
+
+export const decideProposal = (slug: string, accept: boolean) =>
+  post<Proposal[]>(`/api/proposals/${encodeURIComponent(slug)}`, { accept })

@@ -47,6 +47,6 @@ test:
 	$(PY) -m pytest -q
 
 check: test
-	.venv/bin/ruff check backend leads tests
-	.venv/bin/ruff format --check backend leads tests
+	.venv/bin/ruff check backend leads features tests
+	.venv/bin/ruff format --check backend leads features tests
 	cd frontend && npm run lint && npm run build

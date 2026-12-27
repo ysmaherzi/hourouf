@@ -140,8 +140,35 @@ class PassagesData(Model):
     passages: list[Passage]
 
 
+class FoundLink(Model):
+    """A group of surahs tied to a property of the text. See backend/explore."""
+
+    group: str
+    group_label: str
+    surahs: list[int]
+    feature: str
+    feature_label: str
+    family: str
+    score: float
+    p_value: float  # this test alone
+    p_corrected: float  # after the whole search
+
+
+class LinksData(Model):
+    links: list[FoundLink]
+
+
 ChartType = Literal[
-    "bars", "line", "radar", "histogram", "heatmap", "scatter", "network", "table", "passages"
+    "bars",
+    "line",
+    "radar",
+    "histogram",
+    "heatmap",
+    "scatter",
+    "network",
+    "table",
+    "passages",
+    "links",
 ]
 
 # The first type is used when the lead does not choose one.
@@ -153,6 +180,7 @@ POSSIBLE_CHARTS: dict[str, tuple[str, ...]] = {
     "network": ("network",),
     "table": ("table",),
     "passages": ("passages",),
+    "links": ("links",),
 }
 
 
@@ -189,6 +217,7 @@ Scatter = _chart("scatter")
 NetworkGraph = _chart("network")
 TableView = _chart("table")
 PassagesView = _chart("passages")
+LinksView = _chart("links")
 
 
 # --- Results -----------------------------------------------------------------
@@ -244,6 +273,11 @@ class PassagesResult(_Result):
     data: PassagesData
 
 
+class LinksResult(_Result):
+    format: Literal["links"] = "links"
+    data: LinksData
+
+
 Result = Annotated[
     SeriesResult
     | DistributionResult
@@ -251,7 +285,8 @@ Result = Annotated[
     | PointsResult
     | NetworkResult
     | TableResult
-    | PassagesResult,
+    | PassagesResult
+    | LinksResult,
     Field(discriminator="format"),
 ]
 
@@ -302,6 +337,10 @@ def Table(name: str, *, columns, rows, charts: Charts = None):
 
 def Passages(name: str, *, passages: list[dict], charts: Charts = None):
     return PassagesResult(name=name, data={"passages": _native(passages)}, charts=charts or [])
+
+
+def Links(name: str, *, links: list[dict], charts: Charts = None):
+    return LinksResult(name=name, data={"links": _native(links)}, charts=charts or [])
 
 
 # --- Lead and output ---------------------------------------------------------

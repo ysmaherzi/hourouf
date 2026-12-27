@@ -109,8 +109,20 @@ class PassagesOut(_ResultOut):
     data: formats.PassagesData
 
 
+class LinksOut(_ResultOut):
+    format: Literal["links"]
+    data: formats.LinksData
+
+
 ResultOut = Annotated[
-    SeriesOut | DistributionOut | MatrixOut | PointsOut | NetworkOut | TableOut | PassagesOut,
+    SeriesOut
+    | DistributionOut
+    | MatrixOut
+    | PointsOut
+    | NetworkOut
+    | TableOut
+    | PassagesOut
+    | LinksOut,
     Field(discriminator="format"),
 ]
 
@@ -124,6 +136,30 @@ class RunRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     parameters: Parameters = {}
     seed: int | None = Field(default=None, ge=0)
+
+
+class FeatureOut(BaseModel):
+    slug: str
+    title: str
+    rationale: str = ""
+    family: str = ""
+    origin: str = ""
+    error: str | None = None
+
+
+class ProposalOut(BaseModel):
+    slug: str
+    code: str
+
+
+class ProposalRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    count: int = Field(default=3, ge=1, le=6)
+
+
+class ProposalDecision(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    accept: bool
 
 
 class ComparisonRow(BaseModel):

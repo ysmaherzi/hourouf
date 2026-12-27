@@ -1,12 +1,14 @@
 """Tests run on a temporary database: data/hourouf.db is never touched."""
 
 import os
+import shutil
 import tempfile
 from pathlib import Path
 
 _folder = tempfile.TemporaryDirectory(prefix="hourouf-tests-")
 os.environ["HOUROUF_DB"] = str(Path(_folder.name) / "test.db")
 os.environ["HOUROUF_LEADS"] = str(Path(_folder.name) / "leads")
+os.environ["HOUROUF_FEATURES"] = str(Path(_folder.name) / "features")
 
 import pytest
 
@@ -17,6 +19,9 @@ from backend.corpus import importer
 @pytest.fixture(scope="session", autouse=True)
 def corpus_in_db():
     db.LEADS_DIR.mkdir()
+    db.FEATURES_DIR.mkdir()
+    for file in (db.ROOT / "features").glob("[a-z]*.py"):
+        shutil.copy(file, db.FEATURES_DIR)
     importer.migrate()
     with db.open_session() as s, s.begin():
         importer.import_corpus(s)

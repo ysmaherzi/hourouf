@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "sources"
 LEADS_DIR = Path(os.environ.get("HOUROUF_LEADS", ROOT / "leads"))
+FEATURES_DIR = Path(os.environ.get("HOUROUF_FEATURES", ROOT / "features"))
 DB_FILE = Path(os.environ.get("HOUROUF_DB", ROOT / "data" / "hourouf.db"))
 
 

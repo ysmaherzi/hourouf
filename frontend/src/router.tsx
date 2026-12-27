@@ -6,6 +6,7 @@ import { Message } from '@/components/common'
 import { STATUSES } from '@/lib/format'
 import { Compare } from '@/pages/Compare'
 import { Corpus } from '@/pages/Corpus'
+import { Explore } from '@/pages/Explore'
 import { Lead } from '@/pages/Lead'
 import { Leads } from '@/pages/Leads'
 
@@ -27,6 +28,9 @@ function Layout() {
           </Link>
           <Link to="/" activeOptions={{ exact: true, includeSearch: false }} className={link}>
             Pistes
+          </Link>
+          <Link to="/explore" className={link}>
+            Explorer
           </Link>
           <Link to="/compare" className={link}>
             Comparer
@@ -88,6 +92,12 @@ const lead = createRoute({
   validateSearch: (s: Search): { run?: number } => ({ run: Number(s.run) || undefined }),
 })
 
+const explore = createRoute({
+  getParentRoute: () => root,
+  path: '/explore',
+  component: Explore,
+})
+
 const compare = createRoute({
   getParentRoute: () => root,
   path: '/compare',
@@ -118,7 +128,7 @@ const corpusSurah = createRoute({
 })
 
 export const router = createRouter({
-  routeTree: root.addChildren([leads, lead, compare, corpus.addChildren([corpusSurah])]),
+  routeTree: root.addChildren([leads, lead, explore, compare, corpus.addChildren([corpusSurah])]),
 })
 
 declare module '@tanstack/react-router' {

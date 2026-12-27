@@ -28,7 +28,7 @@ def code_version() -> str | None:
 
     try:
         return git("rev-parse", "HEAD") + (
-            "+" if git("status", "--porcelain", "--", "backend", "leads") else ""
+            "+" if git("status", "--porcelain", "--", "backend", "leads", "features") else ""
         )
     except (OSError, subprocess.CalledProcessError):
         return None

@@ -56,6 +56,18 @@ export function toTable(r: Result): Data {
         columns: ['De', 'À', 'Poids'],
         rows: r.data.links.map((l) => [l.source, l.target, l.weight]),
       }
+    case 'links':
+      return {
+        columns: ['Groupe', 'Propriété', 'Sourates', 'Score', 'p seule', 'p corrigée'],
+        rows: r.data.links.map((l) => [
+          l.group_label,
+          l.feature_label,
+          l.surahs.length,
+          l.score,
+          l.p_value,
+          l.p_corrected,
+        ]),
+      }
     case 'table':
       return r.data
     case 'passages':
