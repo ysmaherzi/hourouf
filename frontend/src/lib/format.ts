@@ -33,6 +33,7 @@ const LABELS: Record<string, string> = {
   structure: 'Structure',
   text: 'Texte',
   exploration: 'Exploration',
+  nature: 'Nature',
   literature: 'Littérature',
   user: 'Utilisateur',
   // Parameters
@@ -70,6 +71,15 @@ const LABELS: Record<string, string> = {
   false_alarms: 'Fausses alertes',
   trials_without_link: 'Essais sans liaison',
   score: 'Score',
+  p_letters_moved: 'p, lettres déplacées',
+  p_random_lists: 'p, listes inventées',
+  p_constants_moved: 'p, constantes déplacées',
+  numbers: 'Nombres',
+  constants: 'Constantes',
+  false_alarms_surahs: 'Fausses alertes, sourates',
+  false_alarms_surahs_moved_only: 'Fausses alertes, sourates, lettres déplacées seules',
+  false_alarms_letters: 'Fausses alertes, lettres',
+  false_alarms_letters_moved_only: 'Fausses alertes, lettres, lettres déplacées seules',
   mean_in_group: 'Moyenne dans le groupe',
   mean_elsewhere: 'Moyenne ailleurs',
   // Revelation periods

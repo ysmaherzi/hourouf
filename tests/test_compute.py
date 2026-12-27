@@ -129,6 +129,10 @@ def test_repository_leads():
     fewer = {
         "explore": {"draws": 200},
         "explore_check": {"trials": 3, "draws": 19},
+        "nature_check": {"trials": 2, "draws": 100},
+        "nature_constants": {"draws": 200},
+        "nature_letters": {"draws": 200},
+        "nature_surahs": {"draws": 200},
     }
     ids = [launch(slug, parameters=fewer.get(slug, {})) for slug in slugs]
     drain()

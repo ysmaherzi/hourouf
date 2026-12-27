@@ -229,6 +229,22 @@ def compute(corpus):         # une valeur par sourate, ou un DataFrame (une colo
 - `link_detail` examine une liaison sourate par sourate ; sa p-valeur n'est pas corrigée.
 - **Propositions de Claude** : le bouton du site appelle l'API Claude (accès à fournir, par exemple `ANTHROPIC_API_KEY`) et écrit dans `features/_proposed/`. Rien n'y est exécuté avant ton accord. Les résultats ne sont pas envoyés, pour éviter de viser une liaison presque trouvée.
 
+## Nature
+
+Quatre pistes `nature_*` comparent les lettres à des données de la nature, rangées dans `sources/nature/` (origines et licences dans son `README.md`). Le moteur est dans `backend/nature/`, séparé de `features/` pour ne pas durcir la correction de l'exploration.
+
+| Piste | Question |
+|---|---|
+| `nature_surahs` | La sourate n ressemble-t-elle au nᵉ élément, noyau, astre ? |
+| `nature_letters` | Les 14 lettres se distinguent-elles des 14 autres, face aux 28 premiers objets ? |
+| `nature_constants` | Les nombres tirés des lettres (أبجد, comptages) approchent-ils les constantes physiques ? |
+| `nature_check` | Contrôle : fausses alertes et liaisons cachées. À relancer après tout changement de `scan.py` ou `letters.py`. |
+
+- **Deux hasards**, et on garde la p la moins favorable : lettres déplacées, puis listes (ou constantes) déplacées.
+- **Seuil** : 1,7 %, car trois pistes cherchent (5 % ÷ 3). Une piste de plus abaisse ce seuil.
+- **Nouvelle liste** : une fonction dans `sequences.py`, ajoutée à `LISTS`, choisie avant tout calcul.
+- Une coïncidence précise avec une constante ne prouve rien : lire la colonne « Hasard aussi précis ».
+
 ## Site
 
 | Page | Contenu |
@@ -242,7 +258,7 @@ def compute(corpus):         # une valeur par sourate, ou un DataFrame (une colo
 ## Arborescence
 
 ```
-backend/     api/  worker/  explore/ (groupes, scores, correction)  corpus/ (import, comptage)  models/ (SQLAlchemy)  formats/ (Pydantic)  migrations/
+backend/     api/  worker/  explore/ (groupes, scores, correction)  nature/ (données de la nature)  corpus/ (import, comptage)  models/ (SQLAlchemy)  formats/ (Pydantic)  migrations/
 leads/       un fichier Python par piste
 features/    un fichier Python par propriété testée ; _proposed/ et _rejected/ ne sont jamais exécutés
 frontend/    src/pages/  src/charts/ (un composant par type)  src/components/  src/ui/ (shadcn)
@@ -264,6 +280,7 @@ Les quatre étapes sont faites. Reste à fournir : le fichier de morphologie (vo
 
 - **Texte** : [Tanzil](https://tanzil.net/docs/text_license), CC BY 3.0. Copie à l'identique, avec mention et lien vers tanzil.net.
 - **Racines et grammaire** : [Quranic Arabic Corpus](https://corpus.quran.com/download/default.jsp), licence GNU. Le formulaire demande une adresse e-mail : téléchargement à faire par l'utilisateur, puis placer `quranic-corpus-morphology-0.4.txt` dans `sources/qac/` et lancer `make corpus`. Sans lui, `root`, `lemma` et `category` restent vides.
+- **Nature** : PubChem, AME2020, NIST, JPL et HYG (étoiles, CC BY-SA 4.0), voir `sources/nature/README.md`.
 - **Autres lectures** : [KFGQPC](https://github.com/ibnhazm/KFGQPC) (ورش, قالون...). Aucune licence indiquée : à vérifier avant toute publication. `sources/kfgqpc/` est donc hors git.
 
 ## Règles pour Claude
