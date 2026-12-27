@@ -30,7 +30,7 @@ export function Leads() {
   const columns: Column<LeadSummary>[] = [
     {
       id: 'title',
-      title: 'Lead',
+      title: 'Piste',
       value: (l) => l.title,
       render: (l) => (
         <Link
@@ -42,17 +42,17 @@ export function Leads() {
         </Link>
       ),
     },
-    { id: 'family', title: 'Family', value: (l) => label(l.family) },
-    { id: 'origin', title: 'Origin', value: (l) => label(l.origin) },
+    { id: 'family', title: 'Famille', value: (l) => label(l.family) },
+    { id: 'origin', title: 'Origine', value: (l) => label(l.origin) },
     {
       id: 'status',
-      title: 'Status',
+      title: 'Statut',
       value: (l) => STATUSES[l.status],
       render: (l) => <LeadStatus status={l.status} />,
     },
     {
       id: 'run',
-      title: 'Latest run',
+      title: 'Dernier calcul',
       value: (l) => l.latest?.requested_at,
       render: (l) =>
         l.latest ? (
@@ -61,7 +61,7 @@ export function Leads() {
             <span className="text-xs text-muted-foreground">{formatDate(l.latest.requested_at)}</span>
           </span>
         ) : (
-          <span className="text-muted-foreground">Never launched</span>
+          <span className="text-muted-foreground">Jamais lancée</span>
         ),
     },
   ]
@@ -76,9 +76,9 @@ export function Leads() {
 
   return (
     <>
-      <h1 className="text-2xl font-semibold">Leads</h1>
+      <h1 className="text-2xl font-semibold">Pistes</h1>
       <div className="flex flex-wrap items-end gap-3">
-        <Field name="Search" id="q">
+        <Field name="Recherche" id="q">
           <Input
             id="q"
             type="search"
@@ -88,24 +88,24 @@ export function Leads() {
           />
         </Field>
         <Select
-          name="Family"
+          name="Famille"
           id="family"
           value={filters.family ?? ''}
-          options={[['', 'All'], ...families.map((f) => [f, label(f)] as const)]}
+          options={[['', 'Toutes'], ...families.map((f) => [f, label(f)] as const)]}
           onChoose={(v) => change({ family: v || undefined })}
         />
         <Select
-          name="Status"
+          name="Statut"
           id="status"
           value={filters.status ?? ''}
-          options={[['', 'All'], ...(Object.entries(STATUSES) as [keyof typeof STATUSES, string][])]}
+          options={[['', 'Tous'], ...(Object.entries(STATUSES) as [keyof typeof STATUSES, string][])]}
           onChoose={(v) => change({ status: v || undefined })}
         />
         <Select
-          name="Show a measure"
+          name="Afficher une mesure"
           id="measure"
           value={filters.measure ?? ''}
-          options={[['', 'None'], ...names.map((n) => [n, label(n)] as const)]}
+          options={[['', 'Aucune'], ...names.map((n) => [n, label(n)] as const)]}
           onChoose={(v) =>
             change(
               v
@@ -126,8 +126,8 @@ export function Leads() {
         onSort={(sort) => change({ sort: sort?.id, desc: sort?.desc || undefined })}
         empty={
           data.length
-            ? 'No lead matches these filters.'
-            : 'No leads yet. The worker loads the files in leads/ when it starts.'
+            ? 'Aucune piste ne correspond à ces filtres.'
+            : 'Aucune piste. Le worker charge les fichiers de leads/ quand il démarre.'
         }
       />
     </>

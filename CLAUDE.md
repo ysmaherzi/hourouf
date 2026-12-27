@@ -14,7 +14,7 @@ Outil pour étudier les lettres isolées qui ouvrent 29 sourates du Coran. On y 
 | `make dev` | API, worker et site sur http://localhost:5173. |
 | `.venv/bin/python -m backend.launch <slug> letter=ن seed=1` | Dépose un calcul depuis le terminal (`--all` pour toutes les pistes). |
 | `make corpus` | Reconstruit le corpus ; les pistes et exécutions sont gardées. |
-| `make warsh` | Télécharge la lecture Warsh, pour un usage local. |
+| `make warsh` | Télécharge la lecture ورش, pour un usage local. |
 | `make types` | Régénère `frontend/src/api/types.ts` après un changement de l'API ou des formats. |
 | `make check` | Tests, style et compilation du site. |
 
@@ -24,7 +24,7 @@ Outil pour étudier les lettres isolées qui ouvrent 29 sourates du Coran. On y 
  Claude écrit une piste            Toi, dans le navigateur
  leads/xxx.py                      React + ECharts
         │                                 ▲ │
-        │                        résultats│ │« Launch »
+        │                        résultats│ │« Lancer »
         ▼                                 │ ▼
    Worker Python ◄──── SQLite ────► API FastAPI
    (calcul, NumPy)   hourouf.db
@@ -74,16 +74,16 @@ erDiagram
 |---|---|---|
 | `source` | name, url, license, sha256 | Savoir d'où vient chaque donnée. |
 | `text` | code (`hafs-uthmani`, `hafs-imlai`, `warsh`), source_id | Plusieurs graphies et lectures cohabitent. |
-| `surah` | number, name_ar, name_en, period, revelation_order | Propriétés communes à tous les textes. |
+| `surah` | number, name_ar, name_fr, period, revelation_order | Propriétés communes à tous les textes. |
 | `opening` | surah, position, letter | Une ligne par lettre d'ouverture (78 au total), pour les croiser en SQL. |
-| `verse` | text_id, surah, number, content, basmala | Texte original, jamais modifié. La basmala est à part, car Tanzil la colle au verset 1. |
+| `verse` | text_id, surah, number, content, basmala | Texte original, jamais modifié. La بسملة est à part, car Tanzil la colle au verset 1. |
 | `word` | verse_id, position, form, opening, root, lemma, category | Pistes sur le vocabulaire et la grammaire. |
-| `convention` | text_id, code, rules (JSON) | Façon de compter : hamza, alif suscrit, tāʾ marbūṭa, basmala. |
+| `convention` | text_id, code, rules (JSON) | Façon de compter : همزة، ألف خنجرية، تاء مربوطة، بسملة. |
 | `letter_count` | convention_id, surah, letter, n, n_opening | Comptages calculés une fois, réutilisés par les pistes et les graphes. |
 
-`convention` est nécessaire car les comptages en dépendent : mesuré sur les 48 conventions Ḥafṣ, le nombre d'alifs de la sourate 2 va de **3 184 à 5 353** (piste `convention_effect`). Un comptage sans sa convention n'est pas interprétable.
+`convention` est nécessaire car les comptages en dépendent : mesuré sur les 48 conventions de حفص, le nombre de ا de la sourate 2 va de **3 184 à 5 353** (piste `convention_effect`). Un comptage sans sa convention n'est pas interprétable.
 
-Les règles sont dans `backend/corpus/letters.py`. Par défaut : texte uthmani, hamza comptée comme la lettre qui la porte, alif suscrit non compté, ة comptée ت, basmala non comptée.
+Les règles sont dans `backend/corpus/letters.py`. Par défaut : texte uthmani, همزة comptée comme la lettre qui la porte, ألف خنجرية non comptée, ة comptée ت, بسملة non comptée.
 
 ### Partie 2 : les pistes et leurs résultats
 
@@ -164,7 +164,7 @@ CREATE TABLE chart (                      -- une façon d'afficher un résultat
 
 Tout résultat peut aussi s'afficher en tableau.
 
-Ajouter un format = un schéma Pydantic + un composant React. Ajouter une piste ne demande **aucun code front**.
+Ajouter un format = un schéma Pydantic + un composant React. Ajouter une piste ne demande **aucun code front**, à part les noms français de ses mesures (voir Règles).
 
 Stocker des données agrégées : un histogramme de 50 classes, pas 100 000 tirages.
 
@@ -177,8 +177,8 @@ Un fichier par piste, avec une fonction `compute`. Le worker recharge le fichier
 from backend.formats import Bars, Lead, Measure, Output, Series
 
 LEAD = Lead(
-    title="Frequency of qāf by surah",
-    hypothesis="Qāf is more frequent in the surahs that open with it.",
+    title="Fréquence du ق par sourate",
+    hypothesis="Le ق est plus fréquent dans les sourates qui l'ont en ouverture.",
     family="frequency",
     origin="literature",
 )
@@ -189,7 +189,7 @@ def compute(corpus, parameters) -> Output:
         measures=[Measure("rate_surah_50", rate[50], unit="%")],
         results=[
             Series("rate", x=corpus.surahs, y=rate,
-                   charts=[Bars(title="Share of qāf by surah")]),
+                   charts=[Bars(title="Part du ق par sourate")]),
         ],
     )
 ```
@@ -203,7 +203,7 @@ def compute(corpus, parameters) -> Output:
 | Page | Contenu |
 |---|---|
 | `/` | Liste des pistes : filtres par famille et statut, tri par mesure, état du dernier calcul. |
-| `/leads/:slug` | Hypothèse, bouton « Launch », mesures, graphes, historique des exécutions. |
+| `/leads/:slug` | Hypothèse, bouton « Lancer », mesures, graphes, historique des exécutions. |
 | `/compare` | Une même mesure sur plusieurs pistes ou exécutions. |
 | `/corpus/:surah` | Texte arabe avec surlignage de lettres, et comptages. |
 
@@ -222,16 +222,16 @@ data/        hourouf.db, hors git : se reconstruit depuis sources/ et leads/
 
 Les quatre étapes sont faites. Reste à fournir : le fichier de morphologie (voir Sources).
 
-1. **Corpus** : importer les textes. Contrôles : 6 236 versets, 29 sourates à lettres, 78 lettres, 57 qāf dans chacune des sourates 42 et 50 (lettre d'ouverture comprise).
+1. **Corpus** : importer les textes. Contrôles : 6 236 versets, 29 sourates à lettres, 78 lettres, 57 ق dans chacune des sourates 42 et 50 (lettre d'ouverture comprise).
 2. **Calcul** : tables, worker, et une piste d'exemple par format.
 3. **Site** : liste des pistes, puis page d'une piste avec ses graphes.
-4. **Compléments** : comparaison, lecture du corpus, autres lectures (Warsh).
+4. **Compléments** : comparaison, lecture du corpus, autres lectures (ورش).
 
 ## Sources
 
 - **Texte** : [Tanzil](https://tanzil.net/docs/text_license), CC BY 3.0. Copie à l'identique, avec mention et lien vers tanzil.net.
 - **Racines et grammaire** : [Quranic Arabic Corpus](https://corpus.quran.com/download/default.jsp), licence GNU. Le formulaire demande une adresse e-mail : téléchargement à faire par l'utilisateur, puis placer `quranic-corpus-morphology-0.4.txt` dans `sources/qac/` et lancer `make corpus`. Sans lui, `root`, `lemma` et `category` restent vides.
-- **Autres lectures** : [KFGQPC](https://github.com/ibnhazm/KFGQPC) (Warsh, Qālūn...). Aucune licence indiquée : à vérifier avant toute publication. `sources/kfgqpc/` est donc hors git.
+- **Autres lectures** : [KFGQPC](https://github.com/ibnhazm/KFGQPC) (ورش, قالون...). Aucune licence indiquée : à vérifier avant toute publication. `sources/kfgqpc/` est donc hors git.
 
 ## Règles pour Claude
 
@@ -239,4 +239,8 @@ Les quatre étapes sont faites. Reste à fournir : le fichier de morphologie (vo
 - Ne jamais modifier le texte source : les conventions s'appliquent au moment du comptage.
 - Exclure les lettres d'ouverture des comptages qui testent un lien avec elles, sinon le résultat est biaisé.
 - Un calcul relancé crée un nouveau `run`.
-- Le code, les commentaires, l'interface et les pistes sont en anglais ; seuls les fichiers `.md` sont en français.
+- **Langues**, dans les pistes, le site et les fichiers `.md` :
+  - noms et lettres arabes **en arabe**, sans translittération : « ق », pas « qāf » ; « تاء مربوطة », pas « tāʾ marbūṭa » ;
+  - explications **en français** : hypothèses, conclusions, titres, axes, interface, messages d'erreur ;
+  - code **en anglais** : noms, commentaires, identifiants enregistrés (`p_value`, `frequency`...).
+- Le nom français d'une mesure, d'un paramètre ou d'une famille se déclare dans `LABELS` (`frontend/src/lib/format.ts`). Sans cela, l'identifiant anglais s'affiche.

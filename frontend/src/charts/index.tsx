@@ -11,15 +11,15 @@ import { Bars, Line, Radar } from './Series'
 import { TableView, toTable } from './TableView'
 
 const NAMES: Record<ChartType, string> = {
-  bars: 'Bars',
-  line: 'Line',
+  bars: 'Barres',
+  line: 'Courbe',
   radar: 'Radar',
-  histogram: 'Histogram',
-  heatmap: 'Heatmap',
-  scatter: 'Scatter plot',
-  network: 'Network',
-  table: 'Table',
-  passages: 'Verses',
+  histogram: 'Histogramme',
+  heatmap: 'Carte de chaleur',
+  scatter: 'Nuage de points',
+  network: 'Réseau',
+  table: 'Tableau',
+  passages: 'Versets',
 }
 
 type Props = { result: Result; chart: Chart }
@@ -71,7 +71,7 @@ export function ChartCard({ result, chart }: Props) {
           <CardAction>
             <NativeSelect
               size="sm"
-              aria-label="Display"
+              aria-label="Affichage"
               value={type}
               onChange={(e) => setType(e.target.value as ChartType)}
             >

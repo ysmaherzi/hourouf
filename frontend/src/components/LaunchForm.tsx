@@ -70,14 +70,14 @@ export function LaunchForm({ lead, onLaunch }: Props) {
             </Field>
           )
         })}
-        <Field name="Random seed" id="seed">
+        <Field name="Graine aléatoire" id="seed">
           <Input
             id="seed"
             className="w-36"
             type="number"
             min={0}
             step={1}
-            placeholder="Random"
+            placeholder="Au hasard"
             value={seed}
             onChange={(e) => setSeed(e.target.value)}
           />
@@ -86,7 +86,7 @@ export function LaunchForm({ lead, onLaunch }: Props) {
       <ConventionPicker value={convention} onChoose={setConvention} />
       <div className="flex items-center gap-3">
         <Button type="submit" disabled={isPending}>
-          <Play /> Launch
+          <Play /> Lancer
         </Button>
         {error && (
           <span role="alert" className="text-sm text-destructive">

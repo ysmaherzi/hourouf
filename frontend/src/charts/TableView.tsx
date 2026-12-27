@@ -19,7 +19,7 @@ export function TableView({ data }: { data: Data }) {
             render: (r) => {
               const v = r[i]
               if (typeof v === 'number') return formatNumber(v)
-              return typeof v === 'boolean' ? (v ? 'yes' : 'no') : (v ?? '–')
+              return typeof v === 'boolean' ? (v ? 'oui' : 'non') : (v ?? '–')
             },
           }
         })}
@@ -38,7 +38,7 @@ export function toTable(r: Result): Data {
       }
     case 'distribution':
       return {
-        columns: ['From', 'To', 'Count'],
+        columns: ['De', 'À', 'Effectif'],
         rows: r.data.counts.map((n, i) => [r.data.edges[i], r.data.edges[i + 1], n]),
       }
     case 'matrix':
@@ -48,19 +48,19 @@ export function toTable(r: Result): Data {
       }
     case 'points':
       return {
-        columns: ['Label', 'Group', 'x', 'y'],
+        columns: ['Étiquette', 'Groupe', 'x', 'y'],
         rows: r.data.points.map((p) => [p.label, p.group, p.x, p.y]),
       }
     case 'network':
       return {
-        columns: ['From', 'To', 'Weight'],
+        columns: ['De', 'À', 'Poids'],
         rows: r.data.links.map((l) => [l.source, l.target, l.weight]),
       }
     case 'table':
       return r.data
     case 'passages':
       return {
-        columns: ['Text', 'Surah', 'Verse', 'Highlighted words'],
+        columns: ['Texte', 'Sourate', 'Verset', 'Mots surlignés'],
         rows: r.data.passages.map((p) => [p.text, p.surah, p.verse, p.words.length]),
       }
   }

@@ -18,7 +18,7 @@ export function Histogram({ data, options, title }: Props) {
       ...(base(t).tooltip as object),
       formatter: (p: unknown) => {
         const { dataIndex: i } = p as { dataIndex: number }
-        return `From ${formatNumber(edges[i])} to ${formatNumber(edges[i + 1])}: <strong>${formatNumber(counts[i])}</strong>`
+        return `De ${formatNumber(edges[i])} à ${formatNumber(edges[i + 1])} : <strong>${formatNumber(counts[i])}</strong>`
       },
     },
     xAxis: {
@@ -66,7 +66,7 @@ export function Histogram({ data, options, title }: Props) {
                 symbol: 'none',
                 silent: true,
                 lineStyle: { color: t.secondary, width: 1.5, type: [6, 4] },
-                label: { color: t.text, formatter: `Observed: ${formatNumber(observed)}` },
+                label: { color: t.text, formatter: `Observé : ${formatNumber(observed)}` },
                 data: [{ xAxis: observed }],
               },
       },

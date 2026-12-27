@@ -46,7 +46,7 @@ class Surah(Base):
     __tablename__ = "surah"
     number: Mapped[int] = mapped_column(primary_key=True)
     name_ar: Mapped[str]
-    name_en: Mapped[str]
+    name_fr: Mapped[str]
     period: Mapped[str]  # meccan, medinan
     revelation_order: Mapped[int]
 

@@ -3,10 +3,10 @@
 from backend.formats import Lead, Measure, Output, Passages, PassagesView
 
 LEAD = Lead(
-    title="Verses where a letter is densest",
-    hypothesis="Overview, no hypothesis tested: the verses where a letter takes up the largest "
-    "share, among those of a minimum length. The words that contain it are highlighted.\n\n"
-    "*Example lead: it is there to check the tool.*",
+    title="Versets où une lettre est la plus dense",
+    hypothesis="Vue d'ensemble, sans hypothèse testée : les versets où une lettre occupe la plus grande "
+    "part, parmi ceux d'une longueur minimale. Les mots qui la contiennent sont surlignés.\n\n"
+    "*Piste d'exemple : elle sert à vérifier l'outil.*",
     family="text",
     origin="claude",
     parameters={"letter": "ق", "min_letters": 30, "verses": 10},
@@ -22,7 +22,7 @@ def compute(corpus, parameters) -> Output:
     verses = words.groupby(["surah", "verse"])[["n", "total"]].sum()
     verses = verses[(verses.total >= parameters["min_letters"]) & (verses.n > 0)]
     if verses.empty:
-        raise ValueError("no verse meets these conditions")
+        raise ValueError("aucun verset ne remplit ces conditions")
     verses["share"] = 100 * verses.n / verses.total
     top = verses.sort_values("share", ascending=False, kind="stable").head(parameters["verses"])
     carriers = words[words.n > 0].groupby(["surah", "verse"]).position.agg(list)
@@ -35,7 +35,7 @@ def compute(corpus, parameters) -> Output:
                     {"text": corpus.text, "surah": s, "verse": v, "words": carriers[s, v]}
                     for s, v in top.index
                 ],
-                charts=[PassagesView(title=f"Verses where {letter} is densest")],
+                charts=[PassagesView(title=f"Versets où {letter} est la plus dense")],
             )
         ],
     )

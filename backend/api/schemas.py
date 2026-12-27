@@ -147,7 +147,7 @@ class ConventionOut(Out):
 class SurahOut(Out):
     number: int
     name_ar: str
-    name_en: str
+    name_fr: str
     period: Literal["meccan", "medinan"]
     revelation_order: int
     opening: str | None

@@ -51,7 +51,7 @@ def _measure(m: Measure) -> S.MeasureOut:
 def _lead(session: Session, slug: str) -> Lead:
     lead = session.scalar(select(Lead).where(Lead.slug == slug))
     if lead is None:
-        raise HTTPException(404, f"Unknown lead: {slug}")
+        raise HTTPException(404, f"Piste inconnue : {slug}")
     return lead
 
 
@@ -130,7 +130,7 @@ def read_run(run_id: int, session: Db) -> S.RunDetail:
         )
     )
     if run is None:
-        raise HTTPException(404, f"Unknown run: {run_id}")
+        raise HTTPException(404, f"Exécution inconnue : {run_id}")
     return S.RunDetail(
         **S.RunSummary.model_validate(run).model_dump(),
         measures=[_measure(m) for m in run.measures],
@@ -207,7 +207,7 @@ def _surahs(session: Session, *conditions) -> list[S.SurahOut]:
         S.SurahOut(
             number=s.number,
             name_ar=s.name_ar,
-            name_en=s.name_en,
+            name_fr=s.name_fr,
             period=s.period,
             revelation_order=s.revelation_order,
             opening=openings.get(s.number),
@@ -228,7 +228,7 @@ def read_surah(
     found = _surahs(session, Surah.number == surah)
     chosen = session.scalar(select(Convention).where(Convention.code == convention))
     if not found or chosen is None:
-        raise HTTPException(404, "Unknown surah or convention")
+        raise HTTPException(404, "Sourate ou convention inconnue")
     table = L.Rules(**chosen.rules).table()
     source = chosen.text.source
     return S.SurahPage(
@@ -272,7 +272,7 @@ def read_passages(
     session: Db, text: str, refs: Annotated[str, Query(description="e.g. 2:1,50:3")]
 ) -> list[S.PassageOut]:
     if not re.fullmatch(r"\d{1,3}:\d{1,3}(,\d{1,3}:\d{1,3})*", refs):
-        raise HTTPException(422, "refs expects a list of surah:verse")
+        raise HTTPException(422, "refs attend une liste de sourate:verset")
     keys = [tuple(map(int, ref.split(":"))) for ref in refs.split(",")]
     rows = session.execute(
         select(Verse.surah, Verse.number, Word.position, Word.form)

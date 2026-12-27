@@ -19,7 +19,7 @@ function Comparison({ name, all }: { name: string; all: boolean }) {
   const columns: Column<ComparisonRow>[] = [
     {
       id: 'lead',
-      title: 'Lead',
+      title: 'Piste',
       value: (r) => r.title,
       render: (r) => (
         <Link
@@ -32,7 +32,7 @@ function Comparison({ name, all }: { name: string; all: boolean }) {
         </Link>
       ),
     },
-    { id: 'run', title: 'Run', value: (r) => r.run_id, numeric: true },
+    { id: 'run', title: 'Exécution', value: (r) => r.run_id, numeric: true },
     {
       id: 'value',
       title: label(name),
@@ -40,7 +40,7 @@ function Comparison({ name, all }: { name: string; all: boolean }) {
       render: (r) => formatNumber(r.value, r.unit),
       numeric: true,
     },
-    { id: 'parameters', title: 'Parameters', value: (r) => describeParameters(r.parameters) || null },
+    { id: 'parameters', title: 'Paramètres', value: (r) => describeParameters(r.parameters) || null },
     {
       id: 'convention',
       title: 'Convention',
@@ -49,7 +49,7 @@ function Comparison({ name, all }: { name: string; all: boolean }) {
     },
     {
       id: 'finished',
-      title: 'Computed',
+      title: 'Calculée',
       value: (r) => r.finished_at,
       render: (r) => formatDate(r.finished_at),
     },
@@ -92,26 +92,26 @@ export function Compare() {
   const chosen = measure ?? names[0]
   return (
     <>
-      <h1 className="text-2xl font-semibold">Compare</h1>
+      <h1 className="text-2xl font-semibold">Comparer</h1>
       {!chosen ? (
-        <Message>No measures yet: launch a lead first.</Message>
+        <Message>Aucune mesure : lancez d'abord une piste.</Message>
       ) : (
         <>
           <div className="flex flex-wrap gap-3">
             <Select
-              name="Measure"
+              name="Mesure"
               id="measure"
               value={chosen}
               options={names.map((n) => [n, label(n)] as const)}
               onChoose={(v) => void navigate({ search: (s) => ({ ...s, measure: v }) })}
             />
             <Select
-              name="Runs"
+              name="Exécutions"
               id="all"
               value={all ? 'all' : 'latest'}
               options={[
-                ['latest', 'Latest of each lead'],
-                ['all', 'All'],
+                ['latest', 'La dernière de chaque piste'],
+                ['all', 'Toutes'],
               ]}
               onChoose={(v) =>
                 void navigate({ search: (s) => ({ ...s, all: v === 'all' || undefined }) })

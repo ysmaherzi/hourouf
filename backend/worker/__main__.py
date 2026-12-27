@@ -66,7 +66,7 @@ def claim() -> int | None:
 
 def compute(run_id: int) -> None:
     start = time.monotonic()
-    message = "The computation stopped without giving a result"
+    message = "Le calcul s'est arrêté sans donner de résultat"
     try:
         finished = subprocess.run(
             [sys.executable, "-m", "backend.worker.execute", str(run_id)],
@@ -76,7 +76,7 @@ def compute(run_id: int) -> None:
         )
         message += f" (code {finished.returncode})."
     except subprocess.TimeoutExpired:
-        message = f"Computation stopped: over {MAX_DURATION} seconds."
+        message = f"Calcul arrêté : plus de {MAX_DURATION} secondes."
     fail_running(message, Run.id == run_id)
     with db.open_session() as session:
         run = session.get_one(Run, run_id)
@@ -105,7 +105,7 @@ def loop() -> None:
 
 if __name__ == "__main__":
     with lock.hold():
-        if n := fail_running("Computation interrupted: the worker stopped."):
+        if n := fail_running("Calcul interrompu : le worker s'est arrêté."):
             print(f"{n} interrupted run(s) marked as failed")
         print("Worker ready", flush=True)
         try:

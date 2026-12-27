@@ -25,7 +25,7 @@ class Corpus:
         convention = convention or DEFAULT_CONVENTION
         row = session.scalar(select(Convention).where(Convention.code == convention))
         if row is None:
-            raise ValueError(f"unknown convention: {convention}")
+            raise ValueError(f"convention inconnue : {convention}")
         self._session = session
         self._seed = seed
         self._id, self._text_id = row.id, row.text_id
@@ -43,7 +43,7 @@ class Corpus:
 
     @cached_property
     def info(self) -> pd.DataFrame:
-        """name_ar, name_en, period, revelation_order, by surah number."""
+        """name_ar, name_fr, period, revelation_order, by surah number."""
         return self._read(select(Surah.__table__).order_by(Surah.number)).set_index("number")
 
     @property
@@ -86,7 +86,7 @@ class Corpus:
     def rate(self, letter: str, *, openings: bool = False) -> pd.Series:
         """Share of the letter in each surah, in %."""
         if letter not in L.LETTERS or len(letter) != 1:
-            raise ValueError(f'"{letter}" is not a counted letter ({L.LETTERS})')
+            raise ValueError(f"« {letter} » n'est pas une lettre comptée ({L.LETTERS})")
         counts = self.counts(openings=openings)
         return 100 * counts[letter] / counts.sum(axis=1)
 

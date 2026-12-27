@@ -1,6 +1,6 @@
-const standard = new Intl.NumberFormat('en', { maximumSignificantDigits: 4 })
-const integer = new Intl.NumberFormat('en')
-const scientific = new Intl.NumberFormat('en', {
+const standard = new Intl.NumberFormat('fr-FR', { maximumSignificantDigits: 4 })
+const integer = new Intl.NumberFormat('fr-FR')
+const scientific = new Intl.NumberFormat('fr-FR', {
   notation: 'scientific',
   maximumSignificantDigits: 3,
 })
@@ -15,7 +15,7 @@ export function formatNumber(v: number | null | undefined, unit?: string | null)
   return unit ? `${text} ${unit}` : text
 }
 
-const clock = new Intl.DateTimeFormat('en-GB', { dateStyle: 'short', timeStyle: 'medium' })
+const clock = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'short', timeStyle: 'medium' })
 export const formatDate = (iso: string | null | undefined) =>
   iso ? clock.format(new Date(iso)) : '–'
 
@@ -24,9 +24,43 @@ export function formatDuration(start?: string | null, end?: string | null): stri
   return `${formatNumber((Date.parse(end) - Date.parse(start)) / 1000)} s`
 }
 
-/** "rate_surah_50" → "Rate surah 50" */
+/** French labels of the identifiers stored in English. */
+const LABELS: Record<string, string> = {
+  // Families and origins
+  frequency: 'Fréquence',
+  phonetics: 'Phonétique',
+  spelling: 'Graphie',
+  structure: 'Structure',
+  text: 'Texte',
+  literature: 'Littérature',
+  user: 'Utilisateur',
+  // Parameters
+  letter: 'Lettre',
+  draws: 'Tirages',
+  surah: 'Sourate',
+  verses: 'Versets',
+  min_letters: 'Lettres minimum',
+  // Measures
+  p_value: 'p-valeur',
+  effect: 'Effet',
+  rate_surah_50: 'Taux sourate 50',
+  surahs_involved: 'Sourates concernées',
+  max_ratio: 'Rapport maximum',
+  length_deviation_correlation: 'Corrélation longueur-écart',
+  distinct_letters: 'Lettres distinctes',
+  distinct_pairs: 'Paires distinctes',
+  min_count: 'Compte minimum',
+  max_count: 'Compte maximum',
+  conventions: 'Conventions',
+  max_share: 'Part maximum',
+  // Revelation periods
+  meccan: 'Mecquoise',
+  medinan: 'Médinoise',
+}
+
+/** A name without a French label is shown as is: "new_measure" → "New measure" */
 export function label(name: string): string {
-  if (name === 'p_value') return 'p-value'
+  if (Object.hasOwn(LABELS, name)) return LABELS[name]
   const text = name.replaceAll('_', ' ')
   return text.charAt(0).toUpperCase() + text.slice(1)
 }
@@ -35,8 +69,8 @@ export function label(name: string): string {
 export function describeParameters(parameters: Record<string, unknown>): string {
   return Object.entries(parameters)
     .filter(([name]) => name !== 'convention')
-    .map(([name, v]) => `${label(name)}: ${v}`)
+    .map(([name, v]) => `${label(name)} : ${v}`)
     .join(' · ')
 }
 
-export const STATUSES = { proposed: 'Proposed', kept: 'Kept', rejected: 'Rejected' }
+export const STATUSES = { proposed: 'Proposée', kept: 'Retenue', rejected: 'Écartée' }

@@ -6,10 +6,10 @@ import { Label } from '@/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/ui/native-select'
 
 const STATES = {
-  pending: { text: 'Pending', icon: Clock, className: '' },
-  running: { text: 'Running', icon: Loader2, className: 'animate-spin' },
-  done: { text: 'Done', icon: CheckCircle2, className: 'text-[#0aac23]' },
-  error: { text: 'Error', icon: AlertCircle, className: 'text-destructive' },
+  pending: { text: 'En attente', icon: Clock, className: '' },
+  running: { text: 'En cours', icon: Loader2, className: 'animate-spin' },
+  done: { text: 'Terminée', icon: CheckCircle2, className: 'text-[#0aac23]' },
+  error: { text: 'Erreur', icon: AlertCircle, className: 'text-destructive' },
 }
 
 export function RunState({ state }: { state: keyof typeof STATES }) {
@@ -73,5 +73,5 @@ export function Message({ children, error }: { children: ReactNode; error?: bool
 
 /** A query without data: still loading, or failed. */
 export function Waiting({ error }: { error: Error | null }) {
-  return error ? <Message error>{error.message}</Message> : <Message>Loading…</Message>
+  return error ? <Message error>{error.message}</Message> : <Message>Chargement…</Message>
 }

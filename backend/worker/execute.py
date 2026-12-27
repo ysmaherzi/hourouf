@@ -21,7 +21,7 @@ def _save(session: Session, run: Run, output: Output, convention: str) -> None:
     for m in output.measures:
         code = m.convention or convention
         if code not in ids:
-            raise ValueError(f'measure "{m.name}": unknown convention {code}')
+            raise ValueError(f"mesure « {m.name} » : convention inconnue {code}")
         run.measures.append(
             Measure(name=m.name, value=m.value, unit=m.unit, convention_id=ids[code])
         )

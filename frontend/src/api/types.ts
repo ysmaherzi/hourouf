@@ -645,8 +645,8 @@ export interface components {
             number: number;
             /** Name Ar */
             name_ar: string;
-            /** Name En */
-            name_en: string;
+            /** Name Fr */
+            name_fr: string;
             /**
              * Period
              * @enum {string}

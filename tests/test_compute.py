@@ -57,7 +57,7 @@ def test_full_cycle_and_seed(write_lead):
         ("raise RuntimeError('broken')", "broken"),
         ("return 3", "Output"),
         ("import os; os._exit(7)", "code 7"),
-        ("return Output(measures=[Measure('m', 1, convention='x')])", "unknown convention"),
+        ("return Output(measures=[Measure('m', 1, convention='x')])", "convention inconnue"),
     ],
 )
 def test_failure_is_kept_in_history(write_lead, body, message):

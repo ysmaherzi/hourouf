@@ -46,7 +46,7 @@ function tooltip(p: Props, t: Theme): EChartsOption['tooltip'] {
         if (series.y[i] == null) continue
         const line = document.createElement('div')
         line.innerHTML = item.marker
-        line.append(`${series.name}: ${formatNumber(series.y[i], p.options.unit)}`)
+        line.append(`${series.name} : ${formatNumber(series.y[i], p.options.unit)}`)
         box.append(line)
       }
       return box

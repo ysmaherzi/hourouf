@@ -5,11 +5,11 @@ import numpy as np
 from backend.formats import Distribution, Histogram, Lead, Measure, Output
 
 LEAD = Lead(
-    title="Is an opening letter more frequent in its surahs?",
-    hypothesis="We compare the mean share of a letter in the surahs it opens and in the others, "
-    "then repeat the measurement while drawing the same number of surahs at random.\n\n"
-    "The p-value holds for **a single letter chosen in advance**. Testing several letters "
-    "requires a correction. *Example lead: it is there to check the tool.*",
+    title="Une lettre d'ouverture est-elle plus fréquente dans ses sourates ?",
+    hypothesis="On compare la part moyenne d'une lettre dans les sourates qu'elle ouvre et dans les autres, "
+    "puis on refait la mesure en tirant au hasard le même nombre de sourates.\n\n"
+    "La p-valeur vaut pour **une seule lettre choisie d'avance**. Tester plusieurs lettres "
+    "demande une correction. *Piste d'exemple : elle sert à vérifier l'outil.*",
     family="frequency",
     origin="claude",
     parameters={"letter": "ق", "draws": 10000},
@@ -19,12 +19,12 @@ LEAD = Lead(
 def compute(corpus, parameters) -> Output:
     letter, draws = parameters["letter"], parameters["draws"]
     if not 1 <= draws <= 1_000_000:
-        raise ValueError("draws must be between 1 and 1,000,000")
+        raise ValueError("le nombre de tirages doit être compris entre 1 et 1 000 000")
     rate = corpus.rate(letter).to_numpy()
     having = np.isin(corpus.surahs, corpus.surahs_with(letter))
     k, n = int(having.sum()), len(rate)
     if k == 0:
-        raise ValueError(f'"{letter}" does not open any surah')
+        raise ValueError(f"« {letter} » n'ouvre aucune sourate")
 
     def gap(total):
         return total / k - (rate.sum() - total) / (n - k)
@@ -37,7 +37,7 @@ def compute(corpus, parameters) -> Output:
     p = (1 + (simulated >= observed - 1e-12).sum()) / (draws + 1)
     return Output(
         measures=[
-            Measure("effect", observed, unit="% points"),
+            Measure("effect", observed, unit="points de %"),
             Measure("p_value", p),
             Measure("surahs_involved", k),
         ],
@@ -48,9 +48,9 @@ def compute(corpus, parameters) -> Output:
                 observed=observed,
                 charts=[
                     Histogram(
-                        title=f"Gap obtained by chance for {letter}",
-                        x_label="Gap in mean share (% points)",
-                        y_label="Draws",
+                        title=f"Écart obtenu au hasard pour {letter}",
+                        x_label="Écart de part moyenne (points de %)",
+                        y_label="Tirages",
                     )
                 ],
             )

@@ -21,8 +21,8 @@ export function Network({ data, title }: Props) {
         const box = document.createElement('div')
         box.textContent =
           dataType === 'edge'
-            ? `${links[i].source} – ${links[i].target}: ${formatNumber(links[i].weight)}`
-            : `${nodes[i].id}: ${formatNumber(nodes[i].weight)}`
+            ? `${links[i].source} – ${links[i].target} : ${formatNumber(links[i].weight)}`
+            : `${nodes[i].id} : ${formatNumber(nodes[i].weight)}`
         return box
       },
     },

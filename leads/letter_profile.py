@@ -3,10 +3,10 @@
 from backend.formats import Heatmap, Lead, Matrix, Measure, Output
 
 LEAD = Lead(
-    title="Profile of the opening letters in the 29 surahs",
-    hypothesis="Overview, no hypothesis tested: the share of each opening letter in each surah "
-    "with letters, relative to its mean share across the 114 surahs. "
-    '1 means "same as the mean".\n\n*Example lead: it is there to check the tool.*',
+    title="Profil des lettres d'ouverture dans les 29 sourates",
+    hypothesis="Vue d'ensemble, sans hypothèse testée : la part de chacune des lettres d'ouverture "
+    "dans chacune des sourates à lettres, rapportée à sa part moyenne dans les 114 sourates. "
+    "1 signifie « comme la moyenne ».\n\n*Piste d'exemple : elle sert à vérifier l'outil.*",
     family="frequency",
     origin="claude",
 )
@@ -28,9 +28,9 @@ def compute(corpus, parameters) -> Output:
                 values=ratios,
                 charts=[
                     Heatmap(
-                        title="Share of the letter, relative to its mean",
-                        x_label="Surah",
-                        y_label="Letter",
+                        title="Part de la lettre, rapportée à sa moyenne",
+                        x_label="Sourate",
+                        y_label="Lettre",
                         midpoint=1,
                     )
                 ],

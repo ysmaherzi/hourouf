@@ -18,7 +18,7 @@ from sqlalchemy.orm import Session
 
 from backend import db
 from backend.corpus.letters import LETTERS, Rules, all_rules, count, skeleton, words
-from backend.corpus.reference import OPENINGS
+from backend.corpus.reference import NAMES_FR, OPENINGS
 from backend.models import Convention, LetterCount, Opening, Source, Surah, Text, Verse, Word
 
 TANZIL = db.SOURCES / "tanzil"
@@ -148,13 +148,14 @@ def _source(session: Session, file: Path, name: str, url: str, license_: str) ->
 
 def import_surahs(session: Session) -> None:
     file = TANZIL / "quran-data.xml"
-    _source(session, file, "Tanzil, metadata", "https://tanzil.net/docs/quran_metadata", "CC BY")
+    _source(session, file, "Tanzil, métadonnées", "https://tanzil.net/docs/quran_metadata", "CC BY")
     for s in ElementTree.parse(file).iterfind("suras/sura"):
+        number = int(s.get("index"))
         session.merge(
             Surah(
-                number=int(s.get("index")),
+                number=number,
                 name_ar=s.get("name"),
-                name_en=s.get("ename"),
+                name_fr=NAMES_FR[number - 1],
                 period=s.get("type").lower(),
                 revelation_order=int(s.get("order")),
             )
@@ -283,8 +284,8 @@ def import_corpus(session: Session) -> None:
         )
         morphology = read_morphology(MORPHOLOGY)
     for code, file, name in (
-        ("hafs-uthmani", "quran-uthmani.txt", "Tanzil, Uthmani text"),
-        ("hafs-imlai", "quran-simple.txt", "Tanzil, simple text (imlāʾī)"),
+        ("hafs-uthmani", "quran-uthmani.txt", "Tanzil, texte uthmani"),
+        ("hafs-imlai", "quran-simple.txt", "Tanzil, texte simple (imlāʾī)"),
     ):
         source = _source(session, TANZIL / file, name, "https://tanzil.net", "CC BY 3.0")
         import_text(session, code, source, read_tanzil(TANZIL / file), morphology)
@@ -296,7 +297,7 @@ def import_corpus(session: Session) -> None:
             WARSH,
             "KFGQPC, Warsh v10",
             "https://github.com/ibnhazm/KFGQPC",
-            "not stated, local use",
+            "non indiquée, usage local",
         )
         import_text(session, "warsh", source, read_warsh(WARSH))
     verify(session)

@@ -28,7 +28,7 @@ export function Scatter({ data, options, title }: Props) {
           [options.y_label ?? 'y', value[1]],
         ] as const) {
           const line = document.createElement('div')
-          line.textContent = `${name}: ${formatNumber(v)}`
+          line.textContent = `${name} : ${formatNumber(v)}`
           box.append(line)
         }
         return box

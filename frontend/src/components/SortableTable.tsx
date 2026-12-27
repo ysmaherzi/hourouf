@@ -103,7 +103,7 @@ export function SortableTable<T extends object>({ rows, columns, empty, ...props
         {rows.length === 0 && (
           <TableRow>
             <TableCell colSpan={columns.length} className="py-8 text-center text-muted-foreground">
-              {empty ?? 'No rows.'}
+              {empty ?? 'Aucune ligne.'}
             </TableCell>
           </TableRow>
         )}

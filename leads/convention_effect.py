@@ -3,15 +3,19 @@
 from backend.formats import Lead, Measure, Output, Table, TableView
 
 LEAD = Lead(
-    title="Effect of the convention on a count",
-    hypothesis="The number of occurrences of a letter in a surah depends on how it is counted. "
-    "A count given without its convention cannot be interpreted.\n\n"
-    "All conventions are computed, whichever one is chosen at launch. "
-    "*Example lead: it is there to check the tool.*",
+    title="Effet de la convention sur un comptage",
+    hypothesis="Le nombre d'occurrences d'une lettre dans une sourate dépend de la façon de compter. "
+    "Un comptage donné sans sa convention n'est pas interprétable.\n\n"
+    "Toutes les conventions sont calculées, quelle que soit celle choisie au lancement. "
+    "*Piste d'exemple : elle sert à vérifier l'outil.*",
     family="spelling",
     origin="claude",
     parameters={"letter": "ا", "surah": 2},
 )
+
+HAMZA = {"seat": "lettre qui la porte", "separate": "lettre à part", "alif": "comptée ا"}
+TEXTS = {"hafs-uthmani": "حفص، عثماني", "hafs-imlai": "حفص، إملائي", "warsh": "ورش"}
+MARBUTA = {"ta": "ت", "ha": "ه"}
 
 
 def compute(corpus, parameters) -> Output:
@@ -22,11 +26,11 @@ def compute(corpus, parameters) -> Output:
         r = c.rules
         rows.append(
             [
-                c.text,
-                r.hamza,
-                "yes" if r.dagger_alif else "no",
-                r.ta_marbuta,
-                "yes" if r.basmala else "no",
+                TEXTS.get(c.text, c.text),
+                HAMZA[r.hamza],
+                "oui" if r.dagger_alif else "non",
+                MARBUTA[r.ta_marbuta],
+                "oui" if r.basmala else "non",
                 c.counts(openings=True).at[surah, letter],
             ]
         )
@@ -40,9 +44,9 @@ def compute(corpus, parameters) -> Output:
         results=[
             Table(
                 "counts",
-                columns=["Text", "Hamza", "Dagger alif", "Tāʾ marbūṭa", "Basmala", "Count"],
+                columns=["Texte", "همزة", "ألف خنجرية", "تاء مربوطة", "بسملة", "Nombre"],
                 rows=rows,
-                charts=[TableView(title=f"Number of {letter} in surah {surah}")],
+                charts=[TableView(title=f"Nombre de {letter} dans la sourate {surah}")],
             )
         ],
     )

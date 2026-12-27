@@ -25,7 +25,7 @@ export function Heatmap({ data, options, title }: Props) {
         const [x, y, v] = (p as { value: [number, number, number] }).value
         const box = document.createElement('div')
         box.append(
-          `${options.y_label ?? ''} ${rows[y]} · ${options.x_label ?? ''} ${columns[x]}: ${formatNumber(v, options.unit)}`,
+          `${options.y_label ?? ''} ${rows[y]} · ${options.x_label ?? ''} ${columns[x]} : ${formatNumber(v, options.unit)}`,
         )
         return box
       },

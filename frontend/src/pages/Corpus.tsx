@@ -62,14 +62,14 @@ export function Corpus() {
     <>
       <div className="flex flex-wrap items-end gap-3">
         <Select
-          name="Surah"
+          name="Sourate"
           id="surah"
           value={surah}
           options={(surahs ?? []).map(
             (s) =>
               [
                 String(s.number),
-                `${s.number}. ${s.name_en}${s.opening ? ` (${s.opening})` : ''}`,
+                `${s.number}. ${s.name_fr}${s.opening ? ` (${s.opening})` : ''}`,
               ] as const,
           )}
           onChoose={(s) =>
@@ -85,15 +85,15 @@ export function Corpus() {
           <article>
             <header className="mb-4 flex items-baseline justify-between gap-4">
               <h1 className="text-2xl font-semibold">
-                {page.surah.number}. {page.surah.name_en}
+                {page.surah.number}. {page.surah.name_fr}
               </h1>
               <span dir="rtl" lang="ar" className="quran text-2xl">
                 {page.surah.name_ar}
               </span>
             </header>
             <p className="mb-6 text-sm text-muted-foreground">
-              {label(page.surah.period)} · no. {page.surah.revelation_order} in revelation order ·{' '}
-              {page.verses.length} verses
+              {label(page.surah.period)} · {page.surah.revelation_order}ᵉ dans l'ordre de révélation ·{' '}
+              {page.verses.length} versets
             </p>
             {basmala && (
               <p dir="rtl" lang="ar" className="quran mb-4 text-center text-2xl">
@@ -117,7 +117,7 @@ export function Corpus() {
               ))}
             </ol>
             <p className="mt-6 text-xs text-muted-foreground">
-              Text: {textName(page.convention.split('.')[0])}, {page.source}, license {page.license}.{' '}
+              Texte : {textName(page.convention.split('.')[0])}, {page.source}, licence {page.license}.{' '}
               <a href={page.source_url} className="underline" target="_blank" rel="noreferrer">
                 {page.source_url}
               </a>
@@ -125,21 +125,21 @@ export function Corpus() {
           </article>
           <aside className="flex flex-col gap-3 lg:sticky lg:top-20">
             <div className="flex items-center justify-between">
-              <h2 className="font-semibold">Letters</h2>
+              <h2 className="font-semibold">Lettres</h2>
               <span className="flex gap-1">
                 {chosen && (
                   <Button size="xs" variant="ghost" onClick={() => change({ letters: '' })}>
-                    Clear
+                    Effacer
                   </Button>
                 )}
                 {opening && chosen !== opening && (
                   <Button size="xs" variant="ghost" onClick={() => change({ letters: undefined })}>
-                    Opening
+                    Ouverture
                   </Button>
                 )}
               </span>
             </div>
-            <Field name="Highlighted letters" id="letters">
+            <Field name="Lettres surlignées" id="letters">
               <output id="letters" dir="rtl" lang="ar" className="min-h-7 text-lg">
                 {[...chosen].join(' ') || '–'}
               </output>
@@ -150,7 +150,7 @@ export function Corpus() {
                   <Button
                     variant={chosen.includes(c.letter) ? 'default' : 'outline'}
                     aria-pressed={chosen.includes(c.letter)}
-                    title={`${formatNumber(total ? (100 * c.n) / total : 0)}% of letters${c.n_opening ? `, ${c.n_opening} of them in the opening` : ''}`}
+                    title={`${formatNumber(total ? (100 * c.n) / total : 0)} % des lettres${c.n_opening ? `, dont ${c.n_opening} en ouverture` : ''}`}
                     className="h-auto w-full flex-col gap-0 py-1"
                     onClick={() => toggle(c.letter)}
                   >
@@ -163,7 +163,7 @@ export function Corpus() {
               ))}
             </ul>
             <p className="text-xs text-muted-foreground">
-              {formatNumber(total)} letters, opening included. Click a letter to highlight it.
+              {formatNumber(total)} lettres, ouverture comprise. Cliquez sur une lettre pour la surligner.
             </p>
           </aside>
         </div>

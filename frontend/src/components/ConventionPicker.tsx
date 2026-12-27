@@ -3,36 +3,40 @@ import { queries, type Convention, type Rules } from '@/api/client'
 import { Select } from './common'
 
 const TEXTS: Record<string, string> = {
-  'hafs-uthmani': 'Ḥafṣ, Uthmani',
-  'hafs-imlai': 'Ḥafṣ, imlāʾī',
-  warsh: 'Warsh',
+  'hafs-uthmani': 'حفص، عثماني',
+  'hafs-imlai': 'حفص، إملائي',
+  warsh: 'ورش',
 }
 export const textName = (code: string) => TEXTS[code] ?? code
 
 const HAMZA = [
-  ['seat', 'As its seat letter'],
-  ['separate', 'Separate letter (ء)'],
-  ['alif', 'Counted as alif'],
+  ['seat', 'Lettre qui la porte'],
+  ['separate', 'Lettre à part (ء)'],
+  ['alif', 'Comptée ا'],
 ] as const
 const MARBUTA = [
-  ['ta', 'Counted as ت'],
-  ['ha', 'Counted as ه'],
+  ['ta', 'Comptée ت'],
+  ['ha', 'Comptée ه'],
 ] as const
 const COUNTED = [
-  ['no', 'Not counted'],
-  ['yes', 'Counted'],
+  ['no', 'Non comptée'],
+  ['yes', 'Comptée'],
 ] as const
+
+/** Isolates each part left to right: French word order, even when it starts in Arabic. */
+const isolate = (part: string) => `\u2066${part}\u2069`
 
 function summary(c: Convention): string {
   const { hamza, dagger_alif, ta_marbuta, basmala } = c.rules
   return [
     textName(c.text),
-    `hamza: ${HAMZA.find(([v]) => v === hamza)![1].toLowerCase()}`,
-    dagger_alif && 'dagger alif counted',
-    ta_marbuta === 'ha' && 'ة counted as ه',
-    basmala && 'basmala counted',
+    `همزة : ${HAMZA.find(([v]) => v === hamza)![1].toLowerCase()}`,
+    dagger_alif && 'ألف خنجرية comptée',
+    ta_marbuta === 'ha' && 'ة comptée ه',
+    basmala && 'بسملة comptée',
   ]
-    .filter(Boolean)
+    .filter((part) => typeof part === 'string')
+    .map(isolate)
     .join(' · ')
 }
 
@@ -64,28 +68,28 @@ export function ConventionPicker({ value, onChoose }: Props) {
   return (
     <div className="flex flex-wrap gap-3">
       <Select
-        name="Text"
+        name="Texte"
         id="conv-text"
         value={text}
         options={texts.map((t) => [t, textName(t)] as const)}
         onChoose={(t) => change({}, t)}
       />
       <Select
-        name="Hamza"
+        name="همزة"
         id="conv-hamza"
         value={rules.hamza}
         options={HAMZA}
         onChoose={(hamza) => change({ hamza })}
       />
       <Select
-        name="Dagger alif"
+        name="ألف خنجرية"
         id="conv-alif"
         value={rules.dagger_alif ? 'yes' : 'no'}
         options={COUNTED}
         onChoose={(v) => change({ dagger_alif: v === 'yes' })}
       />
       <Select
-        name="Tāʾ marbūṭa"
+        name="تاء مربوطة"
         id="conv-marbuta"
         value={rules.ta_marbuta}
         options={MARBUTA}
@@ -93,7 +97,7 @@ export function ConventionPicker({ value, onChoose }: Props) {
       />
       {hasBasmala && (
         <Select
-          name="Basmala"
+          name="بسملة"
           id="conv-basmala"
           value={rules.basmala ? 'yes' : 'no'}
           options={COUNTED}

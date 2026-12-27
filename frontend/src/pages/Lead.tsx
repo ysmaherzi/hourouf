@@ -45,7 +45,7 @@ function Results({ summary }: { summary: RunSummary }) {
   return (
     <>
       <p className="text-sm text-muted-foreground">
-        Run {data.id}, {formatDate(data.finished_at)}. <ConventionName code={main} />
+        Exécution {data.id}, {formatDate(data.finished_at)}. <ConventionName code={main} />
       </p>
       {data.measures.length > 0 && (
         <dl className="flex flex-wrap gap-x-10 gap-y-4">
@@ -84,7 +84,7 @@ export function Lead() {
   const columns: Column<RunSummary>[] = [
     {
       id: 'id',
-      title: 'Run',
+      title: 'Exécution',
       value: (r) => r.id,
       render: (r) => (
         <Link
@@ -94,33 +94,33 @@ export function Lead() {
           className={`hover:underline ${r.id === chosen?.id ? 'font-semibold' : ''}`}
         >
           {r.id}
-          {r.id === chosen?.id && ' (shown)'}
+          {r.id === chosen?.id && ' (affichée)'}
         </Link>
       ),
     },
-    { id: 'state', title: 'State', value: (r) => r.state, render: (r) => <RunState state={r.state} /> },
+    { id: 'state', title: 'État', value: (r) => r.state, render: (r) => <RunState state={r.state} /> },
     {
       id: 'requested',
-      title: 'Requested',
+      title: 'Demandée',
       value: (r) => r.requested_at,
       render: (r) => formatDate(r.requested_at),
     },
     {
       id: 'duration',
-      title: 'Duration',
+      title: 'Durée',
       value: (r) =>
         r.finished_at && r.started_at && Date.parse(r.finished_at) - Date.parse(r.started_at),
       render: (r) => formatDuration(r.started_at, r.finished_at),
       numeric: true,
     },
-    { id: 'parameters', title: 'Parameters', value: (r) => describeParameters(r.parameters) || null },
+    { id: 'parameters', title: 'Paramètres', value: (r) => describeParameters(r.parameters) || null },
     {
       id: 'convention',
       title: 'Convention',
       value: conventionOf,
       render: (r) => <ConventionName code={conventionOf(r)} />,
     },
-    { id: 'seed', title: 'Seed', value: (r) => r.seed, numeric: true },
+    { id: 'seed', title: 'Graine', value: (r) => r.seed, numeric: true },
     { id: 'commit', title: 'Code', value: (r) => shortCommit(r.git_commit) },
   ]
 
@@ -148,7 +148,7 @@ export function Lead() {
       )}
       <Card>
         <CardHeader>
-          <CardTitle>New run</CardTitle>
+          <CardTitle>Nouveau calcul</CardTitle>
         </CardHeader>
         <CardContent>
           <LaunchForm
@@ -161,11 +161,11 @@ export function Lead() {
       {chosen ? (
         <Results key={chosen.id} summary={chosen} />
       ) : (
-        <Message>This lead has not been computed yet.</Message>
+        <Message>Cette piste n'a pas encore été calculée.</Message>
       )}
       {lead.runs.length > 0 && (
         <section className="flex flex-col gap-2">
-          <h2 className="text-lg font-semibold">History</h2>
+          <h2 className="text-lg font-semibold">Historique</h2>
           <SortableTable rows={lead.runs} columns={columns} />
         </section>
       )}

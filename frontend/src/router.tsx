@@ -14,9 +14,9 @@ function Layout() {
   const link =
     'text-sm text-muted-foreground hover:text-foreground [&.active]:font-medium [&.active]:text-foreground'
   const warning = error
-    ? 'The API is not responding. Run "make dev".'
+    ? "L'API ne répond pas. Lancez « make dev »."
     : status && !status.worker_active
-      ? 'The worker is stopped: runs stay pending. Run "make worker".'
+      ? 'Le worker est arrêté : les calculs restent en attente. Lancez « make worker ».'
       : null
   return (
     <>
@@ -26,10 +26,10 @@ function Layout() {
             Hourouf
           </Link>
           <Link to="/" activeOptions={{ exact: true, includeSearch: false }} className={link}>
-            Leads
+            Pistes
           </Link>
           <Link to="/compare" className={link}>
-            Compare
+            Comparer
           </Link>
           <Link to="/corpus" className={link}>
             Corpus
@@ -50,7 +50,7 @@ function Layout() {
 
 const root = createRootRoute({
   component: Layout,
-  notFoundComponent: () => <Message>This page does not exist.</Message>,
+  notFoundComponent: () => <Message>Cette page n'existe pas.</Message>,
 })
 
 type Search = Record<string, unknown>

@@ -18,7 +18,7 @@ export type ComparisonRow = S['ComparisonRow']
 
 async function call<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, init).catch(() => {
-    throw new Error('The API is not responding.')
+    throw new Error("L'API ne répond pas.")
   })
   if (!response.ok) {
     const body = await response.json().catch(() => null)
@@ -27,8 +27,8 @@ async function call<T>(url: string, init?: RequestInit): Promise<T> {
       typeof detail === 'string'
         ? detail
         : Array.isArray(detail)
-          ? detail.map((d) => d.msg).join('; ')
-          : `The API is not responding properly (${response.status}).`,
+          ? detail.map((d) => d.msg).join(' ; ')
+          : `L'API ne répond pas correctement (${response.status}).`,
     )
   }
   return response.json()
