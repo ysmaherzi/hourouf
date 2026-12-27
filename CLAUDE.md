@@ -272,6 +272,7 @@ Les quatre étapes sont faites. Reste à fournir : le fichier de morphologie (vo
 - Ne jamais modifier le texte source : les conventions s'appliquent au moment du comptage.
 - Exclure les lettres d'ouverture des comptages qui testent un lien avec elles, sinon le résultat est biaisé.
 - Un calcul relancé crée un nouveau `run`.
+- **Git** : commiter souvent, par petites étapes cohérentes, et pousser directement sur `main`, sans branche ni pull request et sans attendre qu'on le demande. Lancer `make check` avant de pousser ; ne pas pousser s'il échoue.
 - Ne jamais retirer une propriété de `features/` parce qu'elle n'a rien donné, ni en écrire une variante parce qu'elle était presque significative : la correction ne vaudrait plus rien.
 - **Langues**, dans les pistes, le site et les fichiers `.md` :
   - noms et lettres arabes **en arabe**, sans translittération : « ق », pas « qāf » ; « تاء مربوطة », pas « tāʾ marbūṭa » ;
