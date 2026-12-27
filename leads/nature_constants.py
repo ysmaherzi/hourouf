@@ -21,6 +21,11 @@ LEAD = Lead(
     "(1,7 %) que les deux autres pistes.",
     family="nature",
     origin="user",
+    status="rejected",
+    conclusion="Aucune liaison (exécution 29, 3,4 millions de comparaisons) : p corrigée 67 %. "
+    "D'autres lettres donnent des coïncidences aussi nombreuses et aussi précises. La p très petite "
+    "avec les constantes déplacées vient des valeurs rondes de أبجد (1, 10, 100), qui tombent sur "
+    "des constantes proches de 1 par convention ; toutes les lettres de valeur ronde le font.",
     parameters={"draws": 10000},
 )
 SHOWN = 40  # per form
@@ -76,7 +81,7 @@ def compute(corpus, parameters) -> Output:
                 sizes[form] * len(gap),
                 100 * gap.min(),
                 p[2 * k],
-                -observed[2 * k + 1],
+                int(-observed[2 * k + 1]),
                 max(close),
                 p[2 * k + 1],
             ]

@@ -21,6 +21,10 @@ LEAD = Lead(
     "est sous 1,7 % (5 % divisés par trois).",
     family="nature",
     origin="user",
+    status="rejected",
+    conclusion="Aucune liaison (exécution 26, 2 310 tests) : p corrigée minimum 56 %. La plus forte, "
+    "ح et les lanthanides, a un score de 4,7 quand il en faudrait 5,8. Le contrôle (exécution 25) "
+    "retrouve 86 % des liaisons cachées d'un écart-type : un lien plus faible a pu échapper.",
     parameters={"draws": 10000},
 )
 

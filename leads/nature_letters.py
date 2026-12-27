@@ -16,6 +16,10 @@ LEAD = Lead(
     "seulement, seul un lien très fort peut être vu.",
     family="nature",
     origin="user",
+    status="rejected",
+    conclusion="Aucune liaison (exécution 27, 360 tests) : p corrigée minimum 17 %. Les plus fortes "
+    "concernent les comètes dans l'ordre أبجد. Le contrôle (exécution 25) ne retrouve que 50 % des "
+    "liaisons cachées d'un écart-type : avec 28 lettres, un lien moyen a pu échapper.",
     parameters={"draws": 10000},
 )
 
