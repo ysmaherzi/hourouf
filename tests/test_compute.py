@@ -127,6 +127,9 @@ def test_repository_leads():
     assert load(*slugs) == {}
     # Fewer draws: this checks that the leads run, not what they find.
     fewer = {
+        "checksum": {"draws": 200},
+        "checksum_bits": {"draws": 200},
+        "checksum_check": {"trials": 10, "draws": 100},
         "explore": {"draws": 200},
         "explore_check": {"trials": 3, "draws": 19},
         "nature_check": {"trials": 2, "draws": 100},

@@ -34,6 +34,7 @@ const LABELS: Record<string, string> = {
   text: 'Texte',
   exploration: 'Exploration',
   nature: 'Nature',
+  checksum: 'Somme de contrôle',
   literature: 'Littérature',
   user: 'Utilisateur',
   // Parameters
@@ -45,6 +46,7 @@ const LABELS: Record<string, string> = {
   min_surahs: 'Sourates minimum',
   every_convention: 'Toutes les conventions',
   trials: 'Essais',
+  max_modulus: 'Modulo maximum',
   group: 'Groupe',
   feature: 'Propriété',
   // Measures
@@ -74,6 +76,11 @@ const LABELS: Record<string, string> = {
   p_letters_moved: 'p, lettres déplacées',
   p_random_lists: 'p, listes inventées',
   p_constants_moved: 'p, constantes déplacées',
+  p_openings_exchanged: 'p, ouvertures échangées',
+  p_text_replaced: 'p, texte remplacé',
+  p_modulus_19: 'p, modulo 19 seul',
+  false_alarms_values: 'Fausses alertes, valeurs',
+  false_alarms_bits: 'Fausses alertes, bits',
   numbers: 'Nombres',
   constants: 'Constantes',
   false_alarms_surahs: 'Fausses alertes, sourates',

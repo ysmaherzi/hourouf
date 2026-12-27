@@ -245,6 +245,21 @@ Quatre pistes `nature_*` comparent les lettres à des données de la nature, ran
 - **Nouvelle liste** : une fonction dans `sequences.py`, ajoutée à `LISTS`, choisie avant tout calcul.
 - Une coïncidence précise avec une constante ne prouve rien : lire la colonne « Hasard aussi précis ».
 
+## Somme de contrôle
+
+Trois pistes `checksum*` testent si les ouvertures contrôlent le texte, comme la clé d'un code. Le moteur est dans `backend/checksum/`.
+
+| Piste | Question |
+|---|---|
+| `checksum` | Une somme sur le texte, modulo m, retombe-t-elle sur une valeur tirée de l'ouverture ? |
+| `checksum_bits` | Le choix des 29 sourates, ou des 14 lettres, suit-il un reste modulo m (parité...) ? |
+| `checksum_check` | Contrôle : fausses alertes et sommes cachées. À relancer après tout changement du moteur. |
+
+- **Deux hasards**, et on garde la p la moins favorable : ouvertures échangées, puis texte remplacé par un texte voisin (même composition, quelques signes en plus ou en moins).
+- **Conventions** : on garde la **meilleure**, à l'inverse de l'exploration, car une somme de contrôle n'est juste que sous une seule façon de compter. La correction compte toutes les conventions essayées.
+- **Seuil** : 2,5 %, car deux pistes cherchent. Une somme, une valeur ou un modulo de plus se choisit avant tout calcul.
+- **Lettres d'ouverture** : exclues, puis incluses dans `checksum`, car une clé peut se compter elle-même ; le hasard les inclut de la même façon.
+
 ## Site
 
 | Page | Contenu |
@@ -258,7 +273,7 @@ Quatre pistes `nature_*` comparent les lettres à des données de la nature, ran
 ## Arborescence
 
 ```
-backend/     api/  worker/  explore/ (groupes, scores, correction)  nature/ (données de la nature)  corpus/ (import, comptage)  models/ (SQLAlchemy)  formats/ (Pydantic)  migrations/
+backend/     api/  worker/  explore/ (groupes, scores, correction)  nature/ (données de la nature)  checksum/ (sommes de contrôle)  corpus/ (import, comptage)  models/ (SQLAlchemy)  formats/ (Pydantic)  migrations/
 leads/       un fichier Python par piste
 features/    un fichier Python par propriété testée ; _proposed/ et _rejected/ ne sont jamais exécutés
 frontend/    src/pages/  src/charts/ (un composant par type)  src/components/  src/ui/ (shadcn)
