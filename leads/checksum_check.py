@@ -17,6 +17,9 @@ LEAD = Lead(
     "seuil de 2,5 %.",
     family="checksum",
     origin="claude",
+    conclusion="L'outil est fiable (exécution 30, 400 essais) : 4,25 % et 3,5 % de fausses alertes, pour 5 % "
+    "admis. Une somme cachée modulo 19 est retrouvée dans 88 % des essais si elle est juste dans 10 "
+    "sourates sur 29, et toujours à partir de 12.",
     parameters={"trials": 400, "draws": 199},
 )
 HIDDEN = [0, 4, 6, 8, 10, 12, 15, 20, 29]

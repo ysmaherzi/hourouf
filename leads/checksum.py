@@ -37,6 +37,12 @@ LEAD = Lead(
     "contrôle marcherait pour les 29 ouvertures, pas pour quelques-unes.",
     family="checksum",
     origin="user",
+    status="rejected",
+    conclusion="Aucune somme de contrôle (exécutions 31 et 33, 2,9 millions de tests, 60 conventions) : "
+    "p corrigée 18 % et 25 % selon la graine. La meilleure relation n'est juste que pour 5 ouvertures "
+    "sur 14, sous une seule convention ; une vraie somme de contrôle le serait pour toutes. Modulo 19 "
+    "pris seul : 7 ouvertures sur 29 au mieux, p 89 % et 84 %. Seules les formules listées sont "
+    "écartées, pas toute somme de contrôle imaginable.",
     parameters={"draws": 2000, "max_modulus": 128, "every_convention": True},
 )
 SHOWN = 100

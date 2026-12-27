@@ -21,6 +21,10 @@ LEAD = Lead(
     "contrôle classerait bien les 114 sourates ou les 28 lettres.",
     family="checksum",
     origin="user",
+    status="rejected",
+    conclusion="Aucun bit de contrôle (exécutions 32 et 34, 222 720 tests, 60 conventions) : p corrigée 88 % "
+    "pour les deux graines. La parité seule classe bien 61 % des sourates et 71 % des lettres au "
+    "mieux, sous la convention la plus favorable : p corrigée 100 %.",
     parameters={"draws": 2000, "max_modulus": 30, "every_convention": True},
 )
 SHOWN = 100
