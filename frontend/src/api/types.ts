@@ -271,7 +271,7 @@ export interface components {
              * Type
              * @enum {string}
              */
-            type: "bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links";
+            type: "bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links" | "area" | "step" | "boxplot" | "cumulative" | "ranking" | "parallel" | "bubble" | "density" | "pairs" | "chord";
             /** Title */
             title: string;
             options: components["schemas"]["ChartOptions"];
@@ -325,7 +325,7 @@ export interface components {
             /** Charts */
             charts: components["schemas"]["ChartOut"][];
             /** Possible Types */
-            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links")[];
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links" | "area" | "step" | "boxplot" | "cumulative" | "ranking" | "parallel" | "bubble" | "density" | "pairs" | "chord")[];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -470,7 +470,7 @@ export interface components {
             /** Charts */
             charts: components["schemas"]["ChartOut"][];
             /** Possible Types */
-            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links")[];
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links" | "area" | "step" | "boxplot" | "cumulative" | "ranking" | "parallel" | "bubble" | "density" | "pairs" | "chord")[];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -496,7 +496,7 @@ export interface components {
             /** Charts */
             charts: components["schemas"]["ChartOut"][];
             /** Possible Types */
-            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links")[];
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links" | "area" | "step" | "boxplot" | "cumulative" | "ranking" | "parallel" | "bubble" | "density" | "pairs" | "chord")[];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -531,7 +531,7 @@ export interface components {
             /** Charts */
             charts: components["schemas"]["ChartOut"][];
             /** Possible Types */
-            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links")[];
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links" | "area" | "step" | "boxplot" | "cumulative" | "ranking" | "parallel" | "bubble" | "density" | "pairs" | "chord")[];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -593,7 +593,7 @@ export interface components {
             /** Charts */
             charts: components["schemas"]["ChartOut"][];
             /** Possible Types */
-            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links")[];
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links" | "area" | "step" | "boxplot" | "cumulative" | "ranking" | "parallel" | "bubble" | "density" | "pairs" | "chord")[];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -632,7 +632,7 @@ export interface components {
             /** Charts */
             charts: components["schemas"]["ChartOut"][];
             /** Possible Types */
-            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links")[];
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links" | "area" | "step" | "boxplot" | "cumulative" | "ranking" | "parallel" | "bubble" | "density" | "pairs" | "chord")[];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -773,7 +773,7 @@ export interface components {
             /** Charts */
             charts: components["schemas"]["ChartOut"][];
             /** Possible Types */
-            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links")[];
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links" | "area" | "step" | "boxplot" | "cumulative" | "ranking" | "parallel" | "bubble" | "density" | "pairs" | "chord")[];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -831,7 +831,7 @@ export interface components {
             /** Charts */
             charts: components["schemas"]["ChartOut"][];
             /** Possible Types */
-            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links")[];
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links" | "area" | "step" | "boxplot" | "cumulative" | "ranking" | "parallel" | "bubble" | "density" | "pairs" | "chord")[];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}

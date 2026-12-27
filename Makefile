@@ -1,7 +1,8 @@
 PY = .venv/bin/python
 OPENAPI = frontend/node_modules/.tmp/openapi.json
+RUNS = frontend/node_modules/.tmp/runs.json
 
-.PHONY: help install corpus warsh dev api worker site types test check
+.PHONY: help install corpus warsh dev api worker site types images test check
 
 help:
 	@echo "make install   dependencies, database and corpus (once)"
@@ -9,6 +10,7 @@ help:
 	@echo "make corpus    rebuild the corpus from sources/"
 	@echo "make warsh     download the Warsh reading (local use), then rebuild the corpus"
 	@echo "make types     TypeScript types of the API"
+	@echo "make images    draw every chart of every lead as a PNG in graphs/"
 	@echo "make check     tests, style and site build"
 
 install:
@@ -42,6 +44,11 @@ types:
 	mkdir -p $(dir $(OPENAPI))
 	$(PY) -c "import json; from backend.api import app; print(json.dumps(app.openapi()))" > $(OPENAPI)
 	npx -y -p typescript@5 -p openapi-typescript@7 openapi-typescript $(OPENAPI) -o frontend/src/api/types.ts --default-non-nullable=true
+
+images:
+	mkdir -p $(dir $(RUNS))
+	$(PY) -m backend.export > $(RUNS)
+	cd frontend && node scripts/images.mjs ../$(RUNS) ../graphs
 
 test:
 	$(PY) -m pytest -q

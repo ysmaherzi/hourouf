@@ -1,7 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 import { getRouteApi, Link } from '@tanstack/react-router'
 import { queries, type ComparisonRow } from '@/api/client'
-import { Bars } from '@/charts/Series'
+import { EChart } from '@/charts/EChart'
+import { drawBars } from '@/charts/series'
+import { useTheme } from '@/charts/theme'
 import { Message, Select, Waiting } from '@/components/common'
 import { ConventionName } from '@/components/ConventionPicker'
 import { SortableTable, type Column } from '@/components/SortableTable'
@@ -12,6 +14,7 @@ const route = getRouteApi('/compare')
 
 function Comparison({ name, all }: { name: string; all: boolean }) {
   const { data, error } = useQuery(queries.measure(name))
+  const t = useTheme()
   if (!data) return <Waiting error={error} />
   const rows = data.filter((r) => all || r.latest)
   // Different units cannot be compared on one axis: one chart per unit.
@@ -67,13 +70,19 @@ function Comparison({ name, all }: { name: string; all: boolean }) {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <Bars
+              <EChart
                 title={label(name)}
-                data={{
-                  x: same.map((r) => `${r.slug} #${r.run_id}`),
-                  series: [{ name: label(name), y: same.map((r) => r.value) }],
-                }}
-                options={{ unit, stacked: false }}
+                {...drawBars(
+                  {
+                    title: label(name),
+                    data: {
+                      x: same.map((r) => `${r.slug} #${r.run_id}`),
+                      series: [{ name: label(name), y: same.map((r) => r.value) }],
+                    },
+                    options: { unit, stacked: false },
+                  },
+                  t,
+                )}
               />
             </CardContent>
           </Card>

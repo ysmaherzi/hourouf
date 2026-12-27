@@ -1,12 +1,11 @@
 import type { Options, ResultOf } from '@/api/client'
 import { formatNumber } from '@/lib/format'
-import { axis, base, EChart, type EChartsOption } from './EChart'
-import { useTheme } from './theme'
+import { axis, base, type Drawing, type EChartsOption } from './base'
+import type { Theme } from './palette'
 
 type Props = { data: ResultOf<'distribution'>['data']; options: Options; title: string }
 
-export function Histogram({ data, options, title }: Props) {
-  const t = useTheme()
+export function drawHistogram({ data, options }: Props, t: Theme): Drawing {
   const { edges, counts, observed } = data
   const visible = observed == null ? edges : [...edges, observed]
   const [min, max] = [Math.min(...visible), Math.max(...visible)]
@@ -34,7 +33,7 @@ export function Histogram({ data, options, title }: Props) {
       },
       splitLine: { show: false },
     },
-    yAxis: { type: 'value', ...axis(t, options.y_label, true) },
+    yAxis: { type: 'value', ...axis(t, options.y_label, true), nameGap: 26 },
     series: [
       {
         type: 'custom',
@@ -72,5 +71,5 @@ export function Histogram({ data, options, title }: Props) {
       },
     ],
   }
-  return <EChart option={option} title={title} />
+  return { option }
 }

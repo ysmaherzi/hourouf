@@ -4,7 +4,7 @@ Outil pour étudier les lettres isolées qui ouvrent 29 sourates du Coran. On y 
 
 **Phase actuelle : construire l'outil.** Ne pas chercher de sens aux lettres tant que l'outil n'est pas en place.
 
-> Statut : outil en place (corpus, worker, API, site, une piste d'exemple par format, exploration automatique).
+> Statut : outil en place (corpus, worker, API, site, une piste d'exemple par format, exploration automatique, export des graphes en images).
 
 ## Commandes
 
@@ -16,6 +16,7 @@ Outil pour étudier les lettres isolées qui ouvrent 29 sourates du Coran. On y 
 | `/explorer` (dans Claude Code) | Un tour de recherche : hypothèse, propriété, calcul, conclusion. |
 | `make corpus` | Reconstruit le corpus ; les pistes et exécutions sont gardées. |
 | `make warsh` | Télécharge la lecture ورش, pour un usage local. |
+| `make images` | Dessine tous les graphes de toutes les pistes en PNG dans `graphs/` (page d'accueil : `graphs/index.html`). |
 | `make types` | Régénère `frontend/src/api/types.ts` après un changement de l'API ou des formats. |
 | `make check` | Tests, style et compilation du site. |
 
@@ -155,18 +156,20 @@ CREATE TABLE chart (                      -- une façon d'afficher un résultat
 
 | `format` | Forme de `data` | Graphes possibles (`type`) |
 |---|---|---|
-| `series` | `{x: [], series: [{name, y: []}]}` | `bars`, `line`, `radar` |
-| `distribution` | `{edges: [], counts: [], observed}` | `histogram`, avec repère |
-| `matrix` | `{rows: [], columns: [], values: [[]]}` | `heatmap`, `bars` (8 lignes au plus) |
-| `points` | `{points: [{x, y, label, group}]}` | `scatter` |
-| `network` | `{nodes: [{id, weight, group}], links: [{source, target, weight}]}` | `network` |
-| `table` | `{columns: [], rows: [[]]}` | `table`, triable |
-| `passages` | `{passages: [{text, surah, verse, words: []}]}` | `passages` : versets surlignés |
-| `links` | `{links: [{group, feature, surahs, score, p_value, p_corrected...}]}` | `links` : liaisons, avec bouton « Examiner » |
+| `series` | `{x: [], series: [{name, y: []}]}` | `bars`, `line`, `area`, `step`, `radar`, `scatter`, `heatmap`, `boxplot`, `cumulative`, `ranking` |
+| `distribution` | `{edges: [], counts: [], observed}` | `histogram`, `area`, `cumulative`, avec repère |
+| `matrix` | `{rows: [], columns: [], values: [[]]}` | `heatmap`, `bubble`, `parallel`, `boxplot`, `ranking` ; `bars`, `line`, `radar`, `cumulative` (8 lignes au plus) |
+| `points` | `{points: [{x, y, label, group}]}` | `scatter`, `density`, `boxplot`, `cumulative`, `ranking` |
+| `network` | `{nodes: [{id, weight, group}], links: [{source, target, weight}]}` | `network`, `chord`, `heatmap`, `bubble`, `ranking` |
+| `table` | `{columns: [], rows: [[]]}` | `table`, triable ; `pairs`, `parallel`, `boxplot`, `ranking` selon les colonnes numériques |
+| `passages` | `{passages: [{text, surah, verse, words: []}]}` | `passages` : versets surlignés ; `bars`, `ranking` |
+| `links` | `{links: [{group, feature, surahs, score, p_value, p_corrected...}]}` | `links` : liaisons, avec bouton « Examiner » ; `scatter`, `density`, `heatmap`, `bubble`, `boxplot`, `cumulative`, `ranking` |
 
 Tout résultat peut aussi s'afficher en tableau.
 
-Ajouter un format = un schéma Pydantic + un composant React. Ajouter une piste ne demande **aucun code front**, à part les noms français de ses mesures (voir Règles).
+Chaque graphe est une fonction sans React (`frontend/src/charts/`), appelée par `build.ts` : le site et les images utilisent donc le même dessin. `build.ts` écarte les types qui ne conviennent pas aux données.
+
+Ajouter un type = son nom dans `backend/formats/`, une fonction de dessin, un cas dans `build.ts`, puis `make types`. Ajouter un format = un schéma Pydantic + sa lecture dans `convert.ts`. Ajouter une piste ne demande **aucun code front**, à part les noms français de ses mesures (voir Règles).
 
 Stocker des données agrégées : un histogramme de 50 classes, pas 100 000 tirages.
 
@@ -260,6 +263,25 @@ Trois pistes `checksum*` testent si les ouvertures contrôlent le texte, comme l
 - **Seuil** : 2,5 %, car deux pistes cherchent. Une somme, une valeur ou un modulo de plus se choisit avant tout calcul.
 - **Lettres d'ouverture** : exclues, puis incluses dans `checksum`, car une clé peut se compter elle-même ; le hasard les inclut de la même façon.
 
+## Lettres propres
+
+Quatre pistes élargissent la recherche au-delà de l'exploration. Le moteur des trois premières est dans `backend/explore/own.py`.
+
+| Piste | Question |
+|---|---|
+| `own_letters` | Une sourate contient-elle plus de ses propres lettres ? Un seul test pour les 78 couples. |
+| `profile_similarity` | Les sourates qui partagent des lettres ont-elles le même profil de lettres ? |
+| `letter_position` | Les lettres d'ouverture se concentrent-elles dans le premier dixième de la sourate ? |
+| `letter_choice` | Qu'est-ce qui distingue les 14 lettres des 14 autres ? |
+| `own_letters_check` | Contrôle : fausses alertes et effets cachés. À relancer après tout changement de `own.py`. |
+
+- **Seuil** : 1,25 %, car quatre pistes cherchent (5 % ÷ 4). Une piste de plus abaisse ce seuil.
+- **Hasard** : celui de l'exploration ; pour `letter_choice`, 14 lettres tirées parmi les 28.
+
+## Images des graphes
+
+`make images` écrit `graphs/<piste>/run-<n>/<résultat>-<type>.png`, pour la dernière exécution de chaque piste et de chaque jeu de paramètres. Le dossier est refait en entier à chaque fois, et il est hors git, comme la base dont il vient : n'y ranger rien d'autre.
+
 ## Site
 
 | Page | Contenu |
@@ -277,6 +299,7 @@ backend/     api/  worker/  explore/ (groupes, scores, correction)  nature/ (don
 leads/       un fichier Python par piste
 features/    un fichier Python par propriété testée ; _proposed/ et _rejected/ ne sont jamais exécutés
 frontend/    src/pages/  src/charts/ (un composant par type)  src/components/  src/ui/ (shadcn)
+graphs/      images de tous les graphes, hors git : se refait avec `make images`
 tests/       sur une base temporaire
 sources/     textes d'origine
 data/        hourouf.db, hors git : se reconstruit depuis sources/ et leads/
@@ -304,6 +327,9 @@ Les quatre étapes sont faites. Reste à fournir : le fichier de morphologie (vo
 - Ne jamais modifier le texte source : les conventions s'appliquent au moment du comptage.
 - Exclure les lettres d'ouverture des comptages qui testent un lien avec elles, sinon le résultat est biaisé.
 - Un calcul relancé crée un nouveau `run`.
+- **Images** : après tout calcul, ou tout changement d'un graphe, lancer `make images`. Le dossier `graphs/` doit toujours contenir les graphes de **tous** les tests, anciens et nouveaux, y compris ceux qui n'ont rien donné.
+- **Graphes** : chaque recherche enregistre **tous** ses scores (une `matrix`), pas seulement les meilleurs, et déclare plusieurs graphes en deux dimensions de types différents. Regarder les images produites avant de conclure.
+- **Élargir** : quand une recherche ne donne rien, élargir par des idées nouvelles, toutes écrites avant le premier calcul, avec leur contrôle et un seuil divisé par le nombre de pistes.
 - **Git** : commiter souvent, par petites étapes cohérentes, et pousser directement sur `main`, sans branche ni pull request et sans attendre qu'on le demande. Lancer `make check` avant de pousser ; ne pas pousser s'il échoue.
 - Ne jamais retirer une propriété de `features/` parce qu'elle n'a rien donné, ni en écrire une variante parce qu'elle était presque significative : la correction ne vaudrait plus rien.
 - **Langues**, dans les pistes, le site et les fichiers `.md` :

@@ -1,14 +1,16 @@
+import runpy
+
 import numpy as np
 import pytest
 
+from backend import db
 from backend.corpus.access import Corpus
+from backend.corpus.letters import ALPHABET
 from backend.explore.own import Letters, alike, least_favourable, pooled, shared, similarity
 
 
 @pytest.fixture(scope="module")
 def letters():
-    from backend import db
-
     with db.open_session() as session:
         yield Letters(Corpus(session, seed=1), False)
 
@@ -51,3 +53,10 @@ def test_similarity_is_a_correlation(letters):
     assert profiles[0, 1] == pytest.approx(
         np.corrcoef(letters.z[0, :, 0], letters.z[1, :, 0])[0, 1]
     )
+
+
+def test_halves_are_counted():
+    imbalance = runpy.run_path(str(db.ROOT / "leads" / "letter_choice.py"))["imbalance"]
+    chosen = np.array([x in "احرسصطعقكلمنهي" for x in ALPHABET])
+    assert imbalance(chosen) == 1  # 5/10, 4/8, 2/4, 3/7, 2/5
+    assert imbalance(np.zeros((2, 28), dtype=bool)).tolist() == [17, 17]

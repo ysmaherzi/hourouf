@@ -1,15 +1,14 @@
 import type { Options, ResultOf } from '@/api/client'
 import { formatNumber } from '@/lib/format'
-import { axis, base, EChart, type EChartsOption } from './EChart'
-import { useTheme } from './theme'
+import { axis, base, type Drawing, type EChartsOption } from './base'
+import type { Theme } from './palette'
 
 type Props = { data: ResultOf<'points'>['data']; options: Options; title: string }
 
 // Shape doubles colour: the group stays readable without it.
-const SHAPES = ['circle', 'diamond', 'triangle', 'rect']
+const SHAPES = ['circle', 'diamond', 'triangle', 'rect', 'roundRect', 'arrow', 'pin', 'emptyCircle']
 
-export function Scatter({ data, options, title }: Props) {
-  const t = useTheme()
+export function drawScatter({ data, options, title }: Props, t: Theme): Drawing {
   const groups = [...new Set(data.points.map((p) => p.group))]
   const option: EChartsOption = {
     ...base(t),
@@ -47,8 +46,17 @@ export function Scatter({ data, options, title }: Props) {
       symbol: SHAPES[i % SHAPES.length],
       symbolSize: 10,
       itemStyle: { borderColor: t.surface, borderWidth: 1 },
+      // Names are written where there is room; the tooltip gives the others.
+      label: {
+        show: data.points.length <= 130,
+        position: 'right',
+        color: t.secondary,
+        fontSize: 12,
+        formatter: (q: { value: unknown }) => (q.value as [number, number, string])[2],
+      },
+      labelLayout: { hideOverlap: true },
       data: data.points.filter((p) => p.group === g).map((p) => [p.x, p.y, p.label]),
     })),
   }
-  return <EChart option={option} title={title} height={400} />
+  return { option, height: 400 }
 }

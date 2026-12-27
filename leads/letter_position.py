@@ -30,6 +30,8 @@ LEAD = Lead(
     "sont montrées. Une des quatre pistes de l'élargissement : seuil de 1,25 %.",
     family="frequency",
     origin="claude",
+    status="rejected",
+    conclusion="Aucune concentration dans la première tranche (exécution 39, 78 couples) : p 41 %.",
     parameters={"draws": 10000},
 )
 SLICES = 10

@@ -89,6 +89,13 @@ const LABELS: Record<string, string> = {
   false_alarms_letters_moved_only: 'Fausses alertes, lettres, lettres déplacées seules',
   mean_in_group: 'Moyenne dans le groupe',
   mean_elsewhere: 'Moyenne ailleurs',
+  pairs: 'Couples sourate-lettre',
+  pairs_above_average: 'Couples au-dessus de la moyenne',
+  map_share: 'Différences montrées par la carte',
+  p_halves: 'p, moitié de chaque classe',
+  p_properties: 'p, propriétés des lettres',
+  false_alarms_own: 'Fausses alertes, lettres propres',
+  false_alarms_similarity: 'Fausses alertes, ressemblance',
   // Revelation periods
   meccan: 'Mecquoise',
   medinan: 'Médinoise',

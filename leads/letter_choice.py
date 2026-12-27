@@ -39,6 +39,16 @@ LEAD = Lead(
     "a pu être passée sous silence, ce que ce calcul ne peut pas corriger. ا compte pour la همزة.",
     family="phonetics",
     origin="literature",
+    status="proposed",
+    conclusion="**Un écart sous le seuil** (exécution 46) : 3 des 14 lettres d'ouverture portent des "
+    "points (ق ن ي), contre 12 des 14 autres ; p corrigée 0,7 %.\n\n"
+    "À ne pas prendre pour une découverte : les 14 lettres étaient connues quand la classe "
+    "المنقوطة a été ajoutée, ce qu'aucune correction ne compense. Une explication "
+    "simple reste à vérifier : les points distinguent des lettres de même forme, et les "
+    "ouvertures n'emploieraient qu'une lettre par forme.\n\n"
+    "**Moitiés** : les 14 lettres sont au plus près de la moitié des cinq classes (écart 1, le "
+    "minimum possible), ce qui arrive dans 2,5 % des tirages. C'est au-dessus du seuil. "
+    "L'exécution 40 donnait 93 % par erreur de calcul, corrigée depuis.",
     parameters={"draws": 20000},
 )
 
@@ -64,6 +74,13 @@ def properties(corpus) -> pd.DataFrame:
     )
 
 
+def imbalance(chosen: np.ndarray) -> np.ndarray:
+    """Distance to half of each class, in letters, summed over the five classes."""
+    # Integers: a product of booleans would say "at least one" instead of counting.
+    classes = np.array([[x in c for x in ALPHABET] for c in SIFAT.values()], dtype=int)
+    return np.abs(chosen.astype(int) @ classes.T - classes.sum(axis=1) / 2).sum(axis=-1)
+
+
 def compute(corpus, parameters) -> Output:
     draws, rng = parameters["draws"], corpus.rng
     if not 100 <= draws <= 200_000:
@@ -79,12 +96,6 @@ def compute(corpus, parameters) -> Output:
     best = np.abs(simulated).max(axis=1)
     p_alone = (1 + (np.abs(simulated) >= np.abs(scores) - 1e-9).sum(axis=0)) / (draws + 1)
     p_corrected = (1 + (best[:, None] >= np.abs(scores) - 1e-9).sum(axis=0)) / (draws + 1)
-
-    classes = np.array([[x in members for x in ALPHABET] for members in SIFAT.values()])
-    sizes = classes.sum(axis=1)
-
-    def imbalance(taken):
-        return np.abs(taken @ classes.T - sizes / 2).sum(axis=-1)
 
     gap, gaps = imbalance(chosen), imbalance(moved)
     p_halves = (1 + (gaps <= gap + 1e-9).sum()) / (draws + 1)

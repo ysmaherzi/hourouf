@@ -1,7 +1,7 @@
 import type { Options, ResultOf } from '@/api/client'
 import { formatNumber } from '@/lib/format'
-import { axis, base, EChart, type EChartsOption } from './EChart'
-import { useTheme, type Theme } from './theme'
+import { axis, base, type Drawing, type EChartsOption } from './base'
+import type { Theme } from './palette'
 
 type Props = { data: ResultOf<'series'>['data']; options: Options; title: string }
 
@@ -54,8 +54,7 @@ function tooltip(p: Props, t: Theme): EChartsOption['tooltip'] {
   }
 }
 
-export function Bars(p: Props) {
-  const t = useTheme()
+export function drawBars(p: Props, t: Theme): Drawing {
   const option: EChartsOption = {
     ...cartesian(p, t),
     tooltip: tooltip(p, t),
@@ -69,11 +68,10 @@ export function Bars(p: Props) {
       itemStyle: { borderRadius: p.options.stacked ? 0 : [3, 3, 0, 0] },
     })),
   }
-  return <EChart option={option} title={p.title} />
+  return { option }
 }
 
-export function Line(p: Props) {
-  const t = useTheme()
+function lines(p: Props, t: Theme, extra: object): Drawing {
   const option: EChartsOption = {
     ...cartesian(p, t),
     tooltip: tooltip(p, t),
@@ -86,13 +84,17 @@ export function Line(p: Props) {
       symbolSize: 8,
       // A lone value between two gaps has no line: its point stays visible.
       showSymbol: p.data.x.length <= 40 || s.y.includes(null),
+      ...extra,
     })),
   }
-  return <EChart option={option} title={p.title} />
+  return { option }
 }
 
-export function Radar(p: Props) {
-  const t = useTheme()
+export const drawLine = (p: Props, t: Theme) => lines(p, t, {})
+export const drawArea = (p: Props, t: Theme) => lines(p, t, { areaStyle: { opacity: 0.15 } })
+export const drawStep = (p: Props, t: Theme) => lines(p, t, { step: 'middle', showSymbol: false })
+
+export function drawRadar(p: Props, t: Theme): Drawing {
   const values = p.data.series.flatMap((s) => s.y).filter((v) => v != null)
   const max = Math.max(...values, 0) || 1
   const min = Math.min(...values, 0)
@@ -125,5 +127,5 @@ export function Radar(p: Props) {
       },
     ],
   }
-  return <EChart option={option} title={p.title} height={420} />
+  return { option, height: 420 }
 }

@@ -35,6 +35,11 @@ LEAD = Lead(
     "(5 % divisés par quatre).",
     family="frequency",
     origin="literature",
+    status="rejected",
+    conclusion="Aucun effet (exécution 45, 78 couples, 60 conventions) : p 28 %. La part de la "
+    "lettre dépasse la moyenne attendue dans 46 % des couples. Le contrôle (exécution 35) retrouve "
+    "97 % des effets cachés d'un demi-écart-type et 67 % de ceux de 0,3 : un effet plus faible a "
+    "pu échapper.",
     parameters={"draws": 10000, "every_convention": True},
 )
 
@@ -119,7 +124,7 @@ def compute(corpus, parameters) -> Output:
                 charts=[
                     Ranking(
                         title="Écart moyen de la lettre dans les sourates qu'elle ouvre",
-                        x_label="Écart (écarts-types)",
+                        y_label="Écart (écarts-types)",
                     )
                 ],
             ),

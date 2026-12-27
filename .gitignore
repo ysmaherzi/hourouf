@@ -4,6 +4,8 @@ __pycache__/
 .ruff_cache/
 .DS_Store
 data/
+# Rebuilt by `make images`.
+/graphs/
 # License not stated, or manual download: do not publish.
 sources/kfgqpc/
 sources/qac/

@@ -29,6 +29,10 @@ LEAD = Lead(
     "Les groupes d'une seule sourate (ك, ن) sont écartés : aucun test ne peut conclure sur eux.",
     family="exploration",
     origin="claude",
+    status="proposed",
+    conclusion="Aucune liaison significative (exécution 41, 2 223 tests, 117 propriétés) : p corrigée "
+    "minimum 32 %. La plus forte est la mention du Livre dans les trois premiers versets, avec un "
+    "score de 4,2 quand il en faudrait 4,8.",
     parameters={"draws": 5000, "min_letters": 1000, "min_surahs": 2, "every_convention": True},
 )
 SHOWN = 500

@@ -33,6 +33,10 @@ LEAD = Lead(
     "quatre pistes de l'élargissement : seuil de 1,25 %.",
     family="frequency",
     origin="claude",
+    status="rejected",
+    conclusion="Aucune parenté visible (exécution 38, 60 conventions) : score 0, p 100 %, car le "
+    "sens de l'écart change selon la convention. Le contrôle (exécution 35) montre un test peu "
+    "sensible : 55 % des effets cachés de 0,8 écart-type retrouvés, 11 % de ceux de 0,5.",
     parameters={"draws": 5000, "every_convention": True},
 )
 FAMILIES = {"الم": "الم", "الر": "الر", "حم": "حم", "": "sans lettres"}
