@@ -1,196 +1,196 @@
-"""Réponses de l'API. Les types TypeScript du site en sont générés (`make types`)."""
+"""API responses. The TypeScript types of the site are generated from them (`make types`)."""
 
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from backend import formats
-from backend.corpus.lettres import Regles
+from backend.corpus.letters import Rules
 
-Etat = Literal["en_attente", "en_cours", "terminee", "erreur"]
-Statut = Literal["proposee", "retenue", "ecartee"]
-Parametres = dict[str, str | int | float | bool]
+State = Literal["pending", "running", "done", "error"]
+Status = Literal["proposed", "kept", "rejected"]
+Parameters = dict[str, str | int | float | bool]
 
 
-class Lu(BaseModel):
+class Out(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
-class ExecutionResume(Lu):
+class RunSummary(Out):
     id: int
-    etat: Etat
-    parametres: Parametres
-    graine: int | None
-    commit_git: str | None
-    empreinte_corpus: str | None
-    demande_le: str
-    debut: str | None
-    fin: str | None
-    erreur: str | None
+    state: State
+    parameters: Parameters
+    seed: int | None
+    git_commit: str | None
+    corpus_fingerprint: str | None
+    requested_at: str
+    started_at: str | None
+    finished_at: str | None
+    error: str | None
 
 
-class MesureLue(BaseModel):
-    nom: str
-    valeur: float
-    unite: str | None
+class MeasureOut(BaseModel):
+    name: str
+    value: float
+    unit: str | None
     convention: str | None
 
 
-class PisteResume(Lu):
+class LeadSummary(Out):
     slug: str
-    titre: str
-    famille: str
-    origine: str
-    statut: Statut
-    cree_le: str
-    derniere: ExecutionResume | None
-    mesures: list[MesureLue]  # de la dernière exécution terminée
+    title: str
+    family: str
+    origin: str
+    status: Status
+    created_at: str
+    latest: RunSummary | None
+    measures: list[MeasureOut]  # from the latest completed run
 
 
-class PisteDetail(Lu):
+class LeadDetail(Out):
     slug: str
-    titre: str
-    hypothese: str
-    famille: str
-    origine: str
-    statut: Statut
+    title: str
+    hypothesis: str
+    family: str
+    origin: str
+    status: Status
     conclusion: str | None
-    parametres: Parametres
-    cree_le: str
-    executions: list[ExecutionResume]
+    parameters: Parameters
+    created_at: str
+    runs: list[RunSummary]
 
 
-class GraphiqueLu(BaseModel):
+class ChartOut(BaseModel):
     id: int
-    type: formats.TypeGraphique
-    titre: str
-    options: formats.OptionsGraphique
+    type: formats.ChartType
+    title: str
+    options: formats.ChartOptions
 
 
-class _ResultatLu(BaseModel):
+class _ResultOut(BaseModel):
     id: int
-    nom: str
-    graphiques: list[GraphiqueLu]
-    types_possibles: list[formats.TypeGraphique]
+    name: str
+    charts: list[ChartOut]
+    possible_types: list[formats.ChartType]
 
 
-class SerieLue(_ResultatLu):
-    format: Literal["serie"]
-    donnees: formats.DonneesSerie
+class SeriesOut(_ResultOut):
+    format: Literal["series"]
+    data: formats.SeriesData
 
 
-class DistributionLue(_ResultatLu):
+class DistributionOut(_ResultOut):
     format: Literal["distribution"]
-    donnees: formats.DonneesDistribution
+    data: formats.DistributionData
 
 
-class MatriceLue(_ResultatLu):
-    format: Literal["matrice"]
-    donnees: formats.DonneesMatrice
+class MatrixOut(_ResultOut):
+    format: Literal["matrix"]
+    data: formats.MatrixData
 
 
-class PointsLus(_ResultatLu):
+class PointsOut(_ResultOut):
     format: Literal["points"]
-    donnees: formats.DonneesPoints
+    data: formats.PointsData
 
 
-class ReseauLu(_ResultatLu):
-    format: Literal["reseau"]
-    donnees: formats.DonneesReseau
+class NetworkOut(_ResultOut):
+    format: Literal["network"]
+    data: formats.NetworkData
 
 
-class TableauLu(_ResultatLu):
-    format: Literal["tableau"]
-    donnees: formats.DonneesTableau
+class TableOut(_ResultOut):
+    format: Literal["table"]
+    data: formats.TableData
 
 
-class PassagesLus(_ResultatLu):
+class PassagesOut(_ResultOut):
     format: Literal["passages"]
-    donnees: formats.DonneesPassages
+    data: formats.PassagesData
 
 
-ResultatLu = Annotated[
-    SerieLue | DistributionLue | MatriceLue | PointsLus | ReseauLu | TableauLu | PassagesLus,
+ResultOut = Annotated[
+    SeriesOut | DistributionOut | MatrixOut | PointsOut | NetworkOut | TableOut | PassagesOut,
     Field(discriminator="format"),
 ]
 
 
-class ExecutionDetail(ExecutionResume):
-    mesures: list[MesureLue]
-    resultats: list[ResultatLu]
+class RunDetail(RunSummary):
+    measures: list[MeasureOut]
+    results: list[ResultOut]
 
 
-class Demande(BaseModel):
+class RunRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    parametres: Parametres = {}
-    graine: int | None = Field(default=None, ge=0)
+    parameters: Parameters = {}
+    seed: int | None = Field(default=None, ge=0)
 
 
-class LigneComparaison(BaseModel):
+class ComparisonRow(BaseModel):
     slug: str
-    titre: str
-    execution_id: int
-    derniere: bool  # dernière exécution terminée de la piste
-    fin: str | None
-    parametres: Parametres
+    title: str
+    run_id: int
+    latest: bool  # latest completed run of the lead
+    finished_at: str | None
+    parameters: Parameters
     convention: str | None
-    valeur: float
-    unite: str | None
+    value: float
+    unit: str | None
 
 
-class ConventionLue(Lu):
+class ConventionOut(Out):
     code: str
-    texte: str
-    regles: Regles
+    text: str
+    rules: Rules
 
 
-class SourateLue(Lu):
-    numero: int
-    nom_ar: str
-    nom_fr: str
-    periode: Literal["mecquoise", "medinoise"]
-    ordre_revelation: int
-    ouverture: str | None
+class SurahOut(Out):
+    number: int
+    name_ar: str
+    name_en: str
+    period: Literal["meccan", "medinan"]
+    revelation_order: int
+    opening: str | None
 
 
-class VersetLu(BaseModel):
-    sourate: int
-    numero: int
-    contenu: str
+class VerseOut(BaseModel):
+    surah: int
+    number: int
+    content: str
     basmala: str | None
-    surlignes: list[int]  # positions, dans contenu, des signes à surligner
-    surlignes_basmala: list[int]
+    highlights: list[int]  # positions, in content, of the signs to highlight
+    basmala_highlights: list[int]
 
 
-class CompteLu(BaseModel):
-    lettre: str
+class LetterCountOut(BaseModel):
+    letter: str
     n: int
-    n_ouverture: int
+    n_opening: int
 
 
-class PageSourate(BaseModel):
-    sourate: SourateLue
+class SurahPage(BaseModel):
+    surah: SurahOut
     convention: str
     source: str
     source_url: str
-    licence: str
-    versets: list[VersetLu]
-    comptes: list[CompteLu]
+    license: str
+    verses: list[VerseOut]
+    counts: list[LetterCountOut]
 
 
-class MotLu(BaseModel):
+class WordOut(BaseModel):
     position: int
-    forme: str
+    form: str
 
 
-class PassageLu(BaseModel):
-    texte: str
-    sourate: int
-    verset: int
-    mots: list[MotLu]
+class PassageOut(BaseModel):
+    text: str
+    surah: int
+    verse: int
+    words: list[WordOut]
 
 
-class EtatOutil(BaseModel):
-    worker_actif: bool
-    en_attente: int
-    en_cours: int
+class ToolStatus(BaseModel):
+    worker_active: bool
+    pending: int
+    running: int

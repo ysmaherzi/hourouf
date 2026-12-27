@@ -2,105 +2,105 @@ import { queryOptions } from '@tanstack/react-query'
 import type { components } from './types'
 
 type S = components['schemas']
-export type PisteResume = S['PisteResume']
-export type PisteDetail = S['PisteDetail']
-export type ExecutionResume = S['ExecutionResume']
-export type ExecutionDetail = S['ExecutionDetail']
-export type Resultat = ExecutionDetail['resultats'][number]
-export type ResultatDe<F extends Resultat['format']> = Extract<Resultat, { format: F }>
-export type GraphiqueLu = S['GraphiqueLu']
-export type TypeGraphique = GraphiqueLu['type']
-export type Options = S['OptionsGraphique']
-export type Convention = S['ConventionLue']
-export type Regles = S['Regles']
-export type Parametres = PisteDetail['parametres']
-export type LigneComparaison = S['LigneComparaison']
+export type LeadSummary = S['LeadSummary']
+export type LeadDetail = S['LeadDetail']
+export type RunSummary = S['RunSummary']
+export type RunDetail = S['RunDetail']
+export type Result = RunDetail['results'][number]
+export type ResultOf<F extends Result['format']> = Extract<Result, { format: F }>
+export type Chart = S['ChartOut']
+export type ChartType = Chart['type']
+export type Options = S['ChartOptions']
+export type Convention = S['ConventionOut']
+export type Rules = S['Rules']
+export type Parameters = LeadDetail['parameters']
+export type ComparisonRow = S['ComparisonRow']
 
-async function appeler<T>(url: string, init?: RequestInit): Promise<T> {
-  const reponse = await fetch(url, init).catch(() => {
-    throw new Error("L'API ne répond pas.")
+async function call<T>(url: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(url, init).catch(() => {
+    throw new Error('The API is not responding.')
   })
-  if (!reponse.ok) {
-    const corps = await reponse.json().catch(() => null)
-    const detail = corps?.detail
+  if (!response.ok) {
+    const body = await response.json().catch(() => null)
+    const detail = body?.detail
     throw new Error(
       typeof detail === 'string'
         ? detail
         : Array.isArray(detail)
-          ? detail.map((d) => d.msg).join(' ; ')
-          : `L'API ne répond pas correctement (${reponse.status}).`,
+          ? detail.map((d) => d.msg).join('; ')
+          : `The API is not responding properly (${response.status}).`,
     )
   }
-  return reponse.json()
+  return response.json()
 }
 
-const enCalcul = (e?: { etat: string } | null) => e?.etat === 'en_attente' || e?.etat === 'en_cours'
+const inProgress = (r?: { state: string } | null) =>
+  r?.state === 'pending' || r?.state === 'running'
 
-export const requetes = {
-  etat: queryOptions({
-    queryKey: ['etat'],
-    queryFn: () => appeler<S['EtatOutil']>('/api/etat'),
+export const queries = {
+  status: queryOptions({
+    queryKey: ['status'],
+    queryFn: () => call<S['ToolStatus']>('/api/status'),
     refetchInterval: 3000,
   }),
-  // Rafraîchie aussi au repos : une piste peut être ajoutée ou lancée hors du site.
-  pistes: queryOptions({
-    queryKey: ['pistes'],
-    queryFn: () => appeler<PisteResume[]>('/api/pistes'),
-    refetchInterval: (q) => (q.state.data?.some((p) => enCalcul(p.derniere)) ? 1000 : 5000),
+  // Also refreshed when idle: a lead can be added or launched outside the site.
+  leads: queryOptions({
+    queryKey: ['leads'],
+    queryFn: () => call<LeadSummary[]>('/api/leads'),
+    refetchInterval: (q) => (q.state.data?.some((l) => inProgress(l.latest)) ? 1000 : 5000),
   }),
-  piste: (slug: string) =>
+  lead: (slug: string) =>
     queryOptions({
-      queryKey: ['piste', slug],
-      queryFn: () => appeler<PisteDetail>(`/api/pistes/${encodeURIComponent(slug)}`),
-      refetchInterval: (q) => (q.state.data?.executions.some(enCalcul) ? 1000 : 5000),
+      queryKey: ['lead', slug],
+      queryFn: () => call<LeadDetail>(`/api/leads/${encodeURIComponent(slug)}`),
+      refetchInterval: (q) => (q.state.data?.runs.some(inProgress) ? 1000 : 5000),
     }),
-  execution: (id: number) =>
+  run: (id: number) =>
     queryOptions({
-      queryKey: ['execution', id],
-      queryFn: () => appeler<ExecutionDetail>(`/api/executions/${id}`),
-      staleTime: Infinity, // une exécution terminée ne change plus
+      queryKey: ['run', id],
+      queryFn: () => call<RunDetail>(`/api/runs/${id}`),
+      staleTime: Infinity, // a completed run never changes
     }),
-  nomsMesures: queryOptions({
-    queryKey: ['mesures'],
-    queryFn: () => appeler<string[]>('/api/mesures'),
+  measureNames: queryOptions({
+    queryKey: ['measures'],
+    queryFn: () => call<string[]>('/api/measures'),
   }),
-  mesure: (nom: string) =>
+  measure: (name: string) =>
     queryOptions({
-      queryKey: ['mesures', nom],
-      queryFn: () => appeler<LigneComparaison[]>(`/api/mesures/${encodeURIComponent(nom)}`),
+      queryKey: ['measures', name],
+      queryFn: () => call<ComparisonRow[]>(`/api/measures/${encodeURIComponent(name)}`),
     }),
   conventions: queryOptions({
     queryKey: ['conventions'],
-    queryFn: () => appeler<Convention[]>('/api/conventions'),
+    queryFn: () => call<Convention[]>('/api/conventions'),
     staleTime: Infinity,
   }),
-  sourates: queryOptions({
-    queryKey: ['sourates'],
-    queryFn: () => appeler<S['SourateLue'][]>('/api/sourates'),
+  surahs: queryOptions({
+    queryKey: ['surahs'],
+    queryFn: () => call<S['SurahOut'][]>('/api/surahs'),
     staleTime: Infinity,
   }),
-  sourate: (numero: number, convention?: string, lettres = '') =>
+  surah: (number: number, convention?: string, letters = '') =>
     queryOptions({
-      queryKey: ['sourate', numero, convention, lettres],
+      queryKey: ['surah', number, convention, letters],
       queryFn: () => {
-        const q = new URLSearchParams({ lettres })
+        const q = new URLSearchParams({ letters })
         if (convention) q.set('convention', convention)
-        return appeler<S['PageSourate']>(`/api/corpus/${numero}?${q}`)
+        return call<S['SurahPage']>(`/api/corpus/${number}?${q}`)
       },
-      placeholderData: (avant) => (avant?.sourate.numero === numero ? avant : undefined),
+      placeholderData: (previous) => (previous?.surah.number === number ? previous : undefined),
     }),
-  passages: (texte: string, refs: string) =>
+  passages: (text: string, refs: string) =>
     queryOptions({
-      queryKey: ['passages', texte, refs],
-      queryFn: () =>
-        appeler<S['PassageLu'][]>(`/api/passages?${new URLSearchParams({ texte, refs })}`),
+      queryKey: ['passages', text, refs],
+      queryFn: () => call<S['PassageOut'][]>(`/api/passages?${new URLSearchParams({ text, refs })}`),
       staleTime: Infinity,
     }),
 }
 
-export const lancer = (slug: string, corps: { parametres: Parametres; graine?: number }) =>
-  appeler<ExecutionResume>(`/api/pistes/${encodeURIComponent(slug)}/executions`, {
+export const launch = (slug: string, body: { parameters: Parameters; seed?: number }) =>
+  call<RunSummary>(`/api/leads/${encodeURIComponent(slug)}/runs`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(corps),
+    body: JSON.stringify(body),
   })

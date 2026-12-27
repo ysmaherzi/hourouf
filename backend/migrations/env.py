@@ -1,9 +1,9 @@
 from alembic import context
 
-from backend.base import moteur
-from backend.modeles import Base
+from backend.db import engine
+from backend.models import Base
 
-with moteur.connect() as connexion:
-    context.configure(connection=connexion, target_metadata=Base.metadata, render_as_batch=True)
+with engine.connect() as connection:
+    context.configure(connection=connection, target_metadata=Base.metadata, render_as_batch=True)
     with context.begin_transaction():
         context.run_migrations()

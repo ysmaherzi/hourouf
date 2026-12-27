@@ -4,6 +4,6 @@ __pycache__/
 .ruff_cache/
 .DS_Store
 data/
-# Licence non indiquée ou téléchargement manuel : à ne pas publier.
+# License not stated, or manual download: do not publish.
 sources/kfgqpc/
 sources/qac/

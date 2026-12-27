@@ -1,4 +1,4 @@
-"""API du site : `uvicorn backend.api:app`. Elle lit la base et y dépose des demandes de calcul."""
+"""Site API: `uvicorn backend.api:app`. It reads the database and queues computation requests."""
 
 import re
 from typing import Annotated
@@ -7,189 +7,182 @@ from fastapi import Depends, FastAPI, HTTPException, Query
 from sqlalchemy import func, select, tuple_
 from sqlalchemy.orm import Session, selectinload
 
-from backend import base
+from backend import db
 from backend.api import schemas as S
-from backend.corpus import lettres as L
-from backend.corpus.acces import CONVENTION_DEFAUT
-from backend.demandes import DemandeInvalide, demander
-from backend.formats import GRAPHES_POSSIBLES
-from backend.modeles import (
-    CompteLettre,
+from backend.corpus import letters as L
+from backend.corpus.access import DEFAULT_CONVENTION
+from backend.formats import POSSIBLE_CHARTS
+from backend.models import (
     Convention,
-    Execution,
-    Mesure,
-    Mot,
-    Ouverture,
-    Piste,
-    Resultat,
-    Sourate,
-    Texte,
-    Verset,
+    Lead,
+    LetterCount,
+    Measure,
+    Opening,
+    Result,
+    Run,
+    Surah,
+    Text,
+    Verse,
+    Word,
 )
-from backend.worker import verrou
+from backend.queue import InvalidRequest, enqueue
+from backend.worker import lock
 
 app = FastAPI(title="Hourouf", generate_unique_id_function=lambda route: route.name)
 
 
 def _session():
-    with base.ouvrir_session() as session:
+    with db.open_session() as session:
         yield session
 
 
-Base = Annotated[Session, Depends(_session)]
+Db = Annotated[Session, Depends(_session)]
 
 
-def _mesure(m: Mesure) -> S.MesureLue:
-    return S.MesureLue(
-        nom=m.nom,
-        valeur=m.valeur,
-        unite=m.unite,
+def _measure(m: Measure) -> S.MeasureOut:
+    return S.MeasureOut(
+        name=m.name,
+        value=m.value,
+        unit=m.unit,
         convention=m.convention.code if m.convention else None,
     )
 
 
-def _piste(session: Session, slug: str) -> Piste:
-    piste = session.scalar(select(Piste).where(Piste.slug == slug))
-    if piste is None:
-        raise HTTPException(404, f"Piste inconnue : {slug}")
-    return piste
+def _lead(session: Session, slug: str) -> Lead:
+    lead = session.scalar(select(Lead).where(Lead.slug == slug))
+    if lead is None:
+        raise HTTPException(404, f"Unknown lead: {slug}")
+    return lead
 
 
-def _dernieres(session: Session, *conditions) -> list[int]:
-    """Id de la dernière exécution de chaque piste."""
-    return list(
-        session.scalars(
-            select(func.max(Execution.id)).where(*conditions).group_by(Execution.piste_id)
-        )
+def _latest(session: Session, *conditions) -> list[int]:
+    """Id of the latest run of each lead."""
+    return list(session.scalars(select(func.max(Run.id)).where(*conditions).group_by(Run.lead_id)))
+
+
+# --- Leads and runs ----------------------------------------------------------
+
+
+@app.get("/api/status")
+def read_status(session: Db) -> S.ToolStatus:
+    n = dict(session.execute(select(Run.state, func.count()).group_by(Run.state)).all())
+    return S.ToolStatus(
+        worker_active=lock.worker_active(),
+        pending=n.get("pending", 0),
+        running=n.get("running", 0),
     )
 
 
-# --- Pistes et exécutions ----------------------------------------------------
-
-
-@app.get("/api/etat")
-def lire_etat(session: Base) -> S.EtatOutil:
-    n = dict(session.execute(select(Execution.etat, func.count()).group_by(Execution.etat)).all())
-    return S.EtatOutil(
-        worker_actif=verrou.worker_actif(),
-        en_attente=n.get("en_attente", 0),
-        en_cours=n.get("en_cours", 0),
-    )
-
-
-@app.get("/api/pistes")
-def lister_pistes(session: Base) -> list[S.PisteResume]:
-    dernieres = {
-        e.piste_id: e
-        for e in session.scalars(select(Execution).where(Execution.id.in_(_dernieres(session))))
+@app.get("/api/leads")
+def list_leads(session: Db) -> list[S.LeadSummary]:
+    latest = {
+        r.lead_id: r for r in session.scalars(select(Run).where(Run.id.in_(_latest(session))))
     }
-    terminees = {
-        e.piste_id: e
-        for e in session.scalars(
-            select(Execution)
-            .where(Execution.id.in_(_dernieres(session, Execution.etat == "terminee")))
-            .options(selectinload(Execution.mesures).selectinload(Mesure.convention))
+    done = {
+        r.lead_id: r
+        for r in session.scalars(
+            select(Run)
+            .where(Run.id.in_(_latest(session, Run.state == "done")))
+            .options(selectinload(Run.measures).selectinload(Measure.convention))
         )
     }
     return [
-        S.PisteResume(
-            slug=p.slug,
-            titre=p.titre,
-            famille=p.famille,
-            origine=p.origine,
-            statut=p.statut,
-            cree_le=p.cree_le,
-            derniere=dernieres.get(p.id),
-            mesures=[_mesure(m) for m in terminees[p.id].mesures] if p.id in terminees else [],
+        S.LeadSummary(
+            slug=lead.slug,
+            title=lead.title,
+            family=lead.family,
+            origin=lead.origin,
+            status=lead.status,
+            created_at=lead.created_at,
+            latest=latest.get(lead.id),
+            measures=[_measure(m) for m in done[lead.id].measures] if lead.id in done else [],
         )
-        for p in session.scalars(select(Piste).order_by(Piste.titre))
+        for lead in session.scalars(select(Lead).order_by(Lead.title))
     ]
 
 
-@app.get("/api/pistes/{slug}")
-def lire_piste(slug: str, session: Base) -> S.PisteDetail:
-    piste = _piste(session, slug)
-    executions = session.scalars(
-        select(Execution).where(Execution.piste_id == piste.id).order_by(Execution.id.desc())
-    ).all()
-    champs = {c: getattr(piste, c) for c in S.PisteDetail.model_fields if c != "executions"}
-    return S.PisteDetail(**champs, executions=executions)
+@app.get("/api/leads/{slug}")
+def read_lead(slug: str, session: Db) -> S.LeadDetail:
+    lead = _lead(session, slug)
+    runs = session.scalars(select(Run).where(Run.lead_id == lead.id).order_by(Run.id.desc())).all()
+    fields = {f: getattr(lead, f) for f in S.LeadDetail.model_fields if f != "runs"}
+    return S.LeadDetail(**fields, runs=runs)
 
 
-@app.post("/api/pistes/{slug}/executions", status_code=201)
-def lancer_piste(slug: str, demande: S.Demande, session: Base) -> S.ExecutionResume:
+@app.post("/api/leads/{slug}/runs", status_code=201)
+def launch_lead(slug: str, request: S.RunRequest, session: Db) -> S.RunSummary:
     try:
-        execution = demander(session, _piste(session, slug), demande.parametres, demande.graine)
-    except DemandeInvalide as e:
+        run = enqueue(session, _lead(session, slug), request.parameters, request.seed)
+    except InvalidRequest as e:
         raise HTTPException(422, str(e)) from e
     session.commit()
-    return S.ExecutionResume.model_validate(execution)
+    return S.RunSummary.model_validate(run)
 
 
-@app.get("/api/executions/{execution_id}")
-def lire_execution(execution_id: int, session: Base) -> S.ExecutionDetail:
-    execution = session.scalar(
-        select(Execution)
-        .where(Execution.id == execution_id)
+@app.get("/api/runs/{run_id}")
+def read_run(run_id: int, session: Db) -> S.RunDetail:
+    run = session.scalar(
+        select(Run)
+        .where(Run.id == run_id)
         .options(
-            selectinload(Execution.mesures).selectinload(Mesure.convention),
-            selectinload(Execution.resultats).selectinload(Resultat.graphiques),
+            selectinload(Run.measures).selectinload(Measure.convention),
+            selectinload(Run.results).selectinload(Result.charts),
         )
     )
-    if execution is None:
-        raise HTTPException(404, f"Exécution inconnue : {execution_id}")
-    return S.ExecutionDetail(
-        **S.ExecutionResume.model_validate(execution).model_dump(),
-        mesures=[_mesure(m) for m in execution.mesures],
-        resultats=[
+    if run is None:
+        raise HTTPException(404, f"Unknown run: {run_id}")
+    return S.RunDetail(
+        **S.RunSummary.model_validate(run).model_dump(),
+        measures=[_measure(m) for m in run.measures],
+        results=[
             {
                 "id": r.id,
-                "nom": r.nom,
+                "name": r.name,
                 "format": r.format,
-                "donnees": r.donnees,
-                "types_possibles": GRAPHES_POSSIBLES[r.format],
-                "graphiques": [
-                    {"id": g.id, "type": g.type, "titre": g.titre, "options": g.options}
-                    for g in r.graphiques
+                "data": r.data,
+                "possible_types": POSSIBLE_CHARTS[r.format],
+                "charts": [
+                    {"id": c.id, "type": c.type, "title": c.title, "options": c.options}
+                    for c in r.charts
                 ],
             }
-            for r in execution.resultats
+            for r in run.results
         ],
     )
 
 
-# --- Comparaison -------------------------------------------------------------
+# --- Comparison --------------------------------------------------------------
 
 
-@app.get("/api/mesures")
-def lister_noms_mesures(session: Base) -> list[str]:
-    return list(session.scalars(select(Mesure.nom).distinct().order_by(Mesure.nom)))
+@app.get("/api/measures")
+def list_measure_names(session: Db) -> list[str]:
+    return list(session.scalars(select(Measure.name).distinct().order_by(Measure.name)))
 
 
-@app.get("/api/mesures/{nom}")
-def comparer_mesure(nom: str, session: Base) -> list[S.LigneComparaison]:
-    dernieres = set(_dernieres(session, Execution.etat == "terminee"))
-    lignes = session.execute(
-        select(Mesure, Execution, Piste, Convention.code)
-        .join(Execution, Mesure.execution_id == Execution.id)
-        .join(Piste, Execution.piste_id == Piste.id)
-        .outerjoin(Convention, Mesure.convention_id == Convention.id)
-        .where(Mesure.nom == nom)
-        .order_by(Piste.titre, Execution.id.desc(), Mesure.id)
+@app.get("/api/measures/{name}")
+def compare_measure(name: str, session: Db) -> list[S.ComparisonRow]:
+    latest = set(_latest(session, Run.state == "done"))
+    rows = session.execute(
+        select(Measure, Run, Lead, Convention.code)
+        .join(Run, Measure.run_id == Run.id)
+        .join(Lead, Run.lead_id == Lead.id)
+        .outerjoin(Convention, Measure.convention_id == Convention.id)
+        .where(Measure.name == name)
+        .order_by(Lead.title, Run.id.desc(), Measure.id)
     )
     return [
-        S.LigneComparaison(
-            slug=p.slug,
-            titre=p.titre,
-            execution_id=e.id,
-            derniere=e.id in dernieres,
-            fin=e.fin,
-            parametres=e.parametres,
+        S.ComparisonRow(
+            slug=lead.slug,
+            title=lead.title,
+            run_id=run.id,
+            latest=run.id in latest,
+            finished_at=run.finished_at,
+            parameters=run.parameters,
             convention=code,
-            valeur=m.valeur,
-            unite=m.unite,
+            value=m.value,
+            unit=m.unit,
         )
-        for m, e, p, code in lignes
+        for m, run, lead, code in rows
     ]
 
 
@@ -197,101 +190,99 @@ def comparer_mesure(nom: str, session: Base) -> list[S.LigneComparaison]:
 
 
 @app.get("/api/conventions")
-def lister_conventions(session: Base) -> list[S.ConventionLue]:
+def list_conventions(session: Db) -> list[S.ConventionOut]:
     return [
-        S.ConventionLue(code=c.code, texte=texte, regles=L.Regles(**c.regles))
-        for c, texte in session.execute(
-            select(Convention, Texte.code).join(Texte).order_by(Convention.id)
+        S.ConventionOut(code=c.code, text=text, rules=L.Rules(**c.rules))
+        for c, text in session.execute(
+            select(Convention, Text.code).join(Text).order_by(Convention.id)
         )
     ]
 
 
-def _sourates(session: Session, *conditions) -> list[S.SourateLue]:
-    ouvertures: dict[int, str] = {}
-    for o in session.scalars(select(Ouverture).order_by(Ouverture.sourate, Ouverture.position)):
-        ouvertures[o.sourate] = ouvertures.get(o.sourate, "") + o.lettre
+def _surahs(session: Session, *conditions) -> list[S.SurahOut]:
+    openings: dict[int, str] = {}
+    for o in session.scalars(select(Opening).order_by(Opening.surah, Opening.position)):
+        openings[o.surah] = openings.get(o.surah, "") + o.letter
     return [
-        S.SourateLue(
-            numero=s.numero,
-            nom_ar=s.nom_ar,
-            nom_fr=s.nom_fr,
-            periode=s.periode,
-            ordre_revelation=s.ordre_revelation,
-            ouverture=ouvertures.get(s.numero),
+        S.SurahOut(
+            number=s.number,
+            name_ar=s.name_ar,
+            name_en=s.name_en,
+            period=s.period,
+            revelation_order=s.revelation_order,
+            opening=openings.get(s.number),
         )
-        for s in session.scalars(select(Sourate).where(*conditions).order_by(Sourate.numero))
+        for s in session.scalars(select(Surah).where(*conditions).order_by(Surah.number))
     ]
 
 
-@app.get("/api/sourates")
-def lister_sourates(session: Base) -> list[S.SourateLue]:
-    return _sourates(session)
+@app.get("/api/surahs")
+def list_surahs(session: Db) -> list[S.SurahOut]:
+    return _surahs(session)
 
 
-@app.get("/api/corpus/{sourate}")
-def lire_sourate(
-    sourate: int, session: Base, convention: str = CONVENTION_DEFAUT, lettres: str = ""
-) -> S.PageSourate:
-    trouvees = _sourates(session, Sourate.numero == sourate)
-    choisie = session.scalar(select(Convention).where(Convention.code == convention))
-    if not trouvees or choisie is None:
-        raise HTTPException(404, "Sourate ou convention inconnue")
-    table = L.Regles(**choisie.regles).table()
-    source = choisie.texte.source
-    return S.PageSourate(
-        sourate=trouvees[0],
+@app.get("/api/corpus/{surah}")
+def read_surah(
+    surah: int, session: Db, convention: str = DEFAULT_CONVENTION, letters: str = ""
+) -> S.SurahPage:
+    found = _surahs(session, Surah.number == surah)
+    chosen = session.scalar(select(Convention).where(Convention.code == convention))
+    if not found or chosen is None:
+        raise HTTPException(404, "Unknown surah or convention")
+    table = L.Rules(**chosen.rules).table()
+    source = chosen.text.source
+    return S.SurahPage(
+        surah=found[0],
         convention=convention,
-        source=source.nom,
+        source=source.name,
         source_url=source.url,
-        licence=source.licence,
-        versets=[
-            S.VersetLu(
-                sourate=v.sourate,
-                numero=v.numero,
-                contenu=v.contenu,
+        license=source.license,
+        verses=[
+            S.VerseOut(
+                surah=v.surah,
+                number=v.number,
+                content=v.content,
                 basmala=v.basmala,
-                surlignes=L.indices(v.contenu, lettres, table),
-                surlignes_basmala=(
-                    L.indices(v.basmala, lettres, table)
-                    if v.basmala and choisie.regles["basmala"]
+                highlights=L.indices(v.content, letters, table),
+                basmala_highlights=(
+                    L.indices(v.basmala, letters, table)
+                    if v.basmala and chosen.rules["basmala"]
                     else []
                 ),
             )
             for v in session.scalars(
-                select(Verset)
-                .where(Verset.texte_id == choisie.texte_id, Verset.sourate == sourate)
-                .order_by(Verset.numero)
+                select(Verse)
+                .where(Verse.text_id == chosen.text_id, Verse.surah == surah)
+                .order_by(Verse.number)
             )
         ],
-        comptes=[
-            S.CompteLu(lettre=c.lettre, n=c.n, n_ouverture=c.n_ouverture)
+        counts=[
+            S.LetterCountOut(letter=c.letter, n=c.n, n_opening=c.n_opening)
             for c in session.scalars(
-                select(CompteLettre)
-                .where(CompteLettre.convention_id == choisie.id, CompteLettre.sourate == sourate)
-                .order_by(CompteLettre.n.desc())
+                select(LetterCount)
+                .where(LetterCount.convention_id == chosen.id, LetterCount.surah == surah)
+                .order_by(LetterCount.n.desc())
             )
         ],
     )
 
 
 @app.get("/api/passages")
-def lire_passages(
-    session: Base, texte: str, refs: Annotated[str, Query(description="ex. 2:1,50:3")]
-) -> list[S.PassageLu]:
+def read_passages(
+    session: Db, text: str, refs: Annotated[str, Query(description="e.g. 2:1,50:3")]
+) -> list[S.PassageOut]:
     if not re.fullmatch(r"\d{1,3}:\d{1,3}(,\d{1,3}:\d{1,3})*", refs):
-        raise HTTPException(422, "refs attend une liste de sourate:verset")
-    cles = [tuple(map(int, ref.split(":"))) for ref in refs.split(",")]
-    lignes = session.execute(
-        select(Verset.sourate, Verset.numero, Mot.position, Mot.forme)
-        .join(Mot, Mot.verset_id == Verset.id)
-        .join(Texte, Verset.texte_id == Texte.id)
-        .where(Texte.code == texte, tuple_(Verset.sourate, Verset.numero).in_(cles))
-        .order_by(Verset.sourate, Verset.numero, Mot.position)
+        raise HTTPException(422, "refs expects a list of surah:verse")
+    keys = [tuple(map(int, ref.split(":"))) for ref in refs.split(",")]
+    rows = session.execute(
+        select(Verse.surah, Verse.number, Word.position, Word.form)
+        .join(Word, Word.verse_id == Verse.id)
+        .join(Text, Verse.text_id == Text.id)
+        .where(Text.code == text, tuple_(Verse.surah, Verse.number).in_(keys))
+        .order_by(Verse.surah, Verse.number, Word.position)
     )
-    passages: dict[tuple[int, int], S.PassageLu] = {}
-    for s, v, position, forme in lignes:
-        passage = passages.setdefault(
-            (s, v), S.PassageLu(texte=texte, sourate=s, verset=v, mots=[])
-        )
-        passage.mots.append(S.MotLu(position=position, forme=forme))
+    passages: dict[tuple[int, int], S.PassageOut] = {}
+    for s, v, position, form in rows:
+        passage = passages.setdefault((s, v), S.PassageOut(text=text, surah=s, verse=v, words=[]))
+        passage.words.append(S.WordOut(position=position, form=form))
     return list(passages.values())

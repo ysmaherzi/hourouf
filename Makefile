@@ -1,17 +1,17 @@
 PY = .venv/bin/python
 OPENAPI = frontend/node_modules/.tmp/openapi.json
 
-.PHONY: aide installer corpus warsh dev api worker site types test verifier
+.PHONY: help install corpus warsh dev api worker site types test check
 
-aide:
-	@echo "make installer   dépendances, base et corpus (une fois)"
-	@echo "make dev         site, API et worker : http://localhost:5173"
-	@echo "make corpus      reconstruit le corpus depuis sources/"
-	@echo "make warsh       télécharge la lecture Warsh (usage local) puis reconstruit le corpus"
-	@echo "make types       types TypeScript de l'API"
-	@echo "make verifier    tests, style et compilation du site"
+help:
+	@echo "make install   dependencies, database and corpus (once)"
+	@echo "make dev       site, API and worker: http://localhost:5173"
+	@echo "make corpus    rebuild the corpus from sources/"
+	@echo "make warsh     download the Warsh reading (local use), then rebuild the corpus"
+	@echo "make types     TypeScript types of the API"
+	@echo "make check     tests, style and site build"
 
-installer:
+install:
 	test -d .venv || python3 -m venv .venv
 	.venv/bin/pip install -q -r requirements.txt
 	cd frontend && npm ci
@@ -37,7 +37,7 @@ worker:
 site:
 	cd frontend && npm run dev
 
-# openapi-typescript demande TypeScript 5 : il est lancé à part des dépendances du site.
+# openapi-typescript needs TypeScript 5: it runs apart from the site dependencies.
 types:
 	mkdir -p $(dir $(OPENAPI))
 	$(PY) -c "import json; from backend.api import app; print(json.dumps(app.openapi()))" > $(OPENAPI)
@@ -46,7 +46,7 @@ types:
 test:
 	$(PY) -m pytest -q
 
-verifier: test
-	.venv/bin/ruff check backend pistes tests
-	.venv/bin/ruff format --check backend pistes tests
+check: test
+	.venv/bin/ruff check backend leads tests
+	.venv/bin/ruff format --check backend leads tests
 	cd frontend && npm run lint && npm run build

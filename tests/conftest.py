@@ -1,42 +1,42 @@
-"""Tests sur une base temporaire : data/hourouf.db n'est jamais touchée."""
+"""Tests run on a temporary database: data/hourouf.db is never touched."""
 
 import os
 import tempfile
 from pathlib import Path
 
-_dossier = tempfile.TemporaryDirectory(prefix="hourouf-tests-")
-os.environ["HOUROUF_DB"] = str(Path(_dossier.name) / "test.db")
-os.environ["HOUROUF_PISTES"] = str(Path(_dossier.name) / "pistes")
+_folder = tempfile.TemporaryDirectory(prefix="hourouf-tests-")
+os.environ["HOUROUF_DB"] = str(Path(_folder.name) / "test.db")
+os.environ["HOUROUF_LEADS"] = str(Path(_folder.name) / "leads")
 
 import pytest
 
-from backend import base
+from backend import db
 from backend.corpus import importer
 
 
 @pytest.fixture(scope="session", autouse=True)
-def corpus_en_base():
-    base.DOSSIER_PISTES.mkdir()
-    importer.migrer()
-    with base.ouvrir_session() as s, s.begin():
-        importer.importer(s)
+def corpus_in_db():
+    db.LEADS_DIR.mkdir()
+    importer.migrate()
+    with db.open_session() as s, s.begin():
+        importer.import_corpus(s)
 
 
 @pytest.fixture
 def session():
-    with base.ouvrir_session() as s:
+    with db.open_session() as s:
         yield s
 
 
 @pytest.fixture
-def ecrire_piste():
-    def ecrire(slug: str, corps: str, parametres: str = "{}"):
-        (base.DOSSIER_PISTES / f"{slug}.py").write_text(
+def write_lead():
+    def write(slug: str, body: str, parameters: str = "{}"):
+        (db.LEADS_DIR / f"{slug}.py").write_text(
             "from backend.formats import *\n"
-            f"PISTE = Piste(titre='{slug}', hypothese='h', famille='test', origine='claude',"
-            f" parametres={parametres})\n"
-            f"def calculer(corpus, parametres):\n    {corps}\n",
+            f"LEAD = Lead(title='{slug}', hypothesis='h', family='test', origin='claude',"
+            f" parameters={parameters})\n"
+            f"def compute(corpus, parameters):\n    {body}\n",
             encoding="utf-8",
         )
 
-    return ecrire
+    return write

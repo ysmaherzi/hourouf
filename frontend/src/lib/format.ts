@@ -1,52 +1,42 @@
-const courant = new Intl.NumberFormat('fr-FR', { maximumSignificantDigits: 4 })
-const entier = new Intl.NumberFormat('fr-FR')
-const scientifique = new Intl.NumberFormat('fr-FR', {
+const standard = new Intl.NumberFormat('en', { maximumSignificantDigits: 4 })
+const integer = new Intl.NumberFormat('en')
+const scientific = new Intl.NumberFormat('en', {
   notation: 'scientific',
   maximumSignificantDigits: 3,
 })
 
-export function nombre(v: number | null | undefined, unite?: string | null): string {
+export function formatNumber(v: number | null | undefined, unit?: string | null): string {
   if (v == null) return '–'
-  const texte = Number.isInteger(v)
-    ? entier.format(v)
+  const text = Number.isInteger(v)
+    ? integer.format(v)
     : Math.abs(v) < 0.001
-      ? scientifique.format(v)
-      : courant.format(v)
-  return unite ? `${texte} ${unite}` : texte
+      ? scientific.format(v)
+      : standard.format(v)
+  return unit ? `${text} ${unit}` : text
 }
 
-const horloge = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'short', timeStyle: 'medium' })
-export const date = (iso: string | null | undefined) => (iso ? horloge.format(new Date(iso)) : '–')
+const clock = new Intl.DateTimeFormat('en-GB', { dateStyle: 'short', timeStyle: 'medium' })
+export const formatDate = (iso: string | null | undefined) =>
+  iso ? clock.format(new Date(iso)) : '–'
 
-export function duree(debut?: string | null, fin?: string | null): string {
-  if (!debut || !fin) return '–'
-  return `${nombre((Date.parse(fin) - Date.parse(debut)) / 1000)} s`
+export function formatDuration(start?: string | null, end?: string | null): string {
+  if (!start || !end) return '–'
+  return `${formatNumber((Date.parse(end) - Date.parse(start)) / 1000)} s`
 }
 
-// Les noms enregistrés sont sans accents ; on les rétablit à l'affichage.
-const ACCENTS: Record<string, string> = {
-  frequence: 'fréquence',
-  phonetique: 'phonétique',
-  concernees: 'concernées',
-  correlation: 'corrélation',
-  ecart: 'écart',
-  ecarts: 'écarts',
-  numero: 'numéro',
+/** "rate_surah_50" → "Rate surah 50" */
+export function label(name: string): string {
+  if (name === 'p_value') return 'p-value'
+  const text = name.replaceAll('_', ' ')
+  return text.charAt(0).toUpperCase() + text.slice(1)
 }
 
-/** « taux_sourate_50 » → « Taux sourate 50 » */
-export function libelle(nom: string): string {
-  if (nom === 'p_valeur') return 'p-valeur'
-  const texte = nom
-    .split('_')
-    .map((mot) => ACCENTS[mot] ?? mot)
-    .join(' ')
-  return texte.charAt(0).toUpperCase() + texte.slice(1)
+/** Parameters of a run, without the convention, which is shown separately. */
+export function describeParameters(parameters: Record<string, unknown>): string {
+  return Object.entries(parameters)
+    .filter(([name]) => name !== 'convention')
+    .map(([name, v]) => `${label(name)}: ${v}`)
+    .join(' · ')
 }
 
-export const STATUTS = { proposee: 'Proposée', retenue: 'Retenue', ecartee: 'Écartée' }
-export const ORIGINES: Record<string, string> = {
-  claude: 'Claude',
-  litterature: 'Littérature',
-  utilisateur: 'Utilisateur',
-}
+export const STATUSES = { proposed: 'Proposed', kept: 'Kept', rejected: 'Rejected' }

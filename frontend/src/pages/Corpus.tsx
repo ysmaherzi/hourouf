@@ -1,120 +1,123 @@
 import { useQuery } from '@tanstack/react-query'
 import { getRouteApi } from '@tanstack/react-router'
 import { useEffect, type ReactNode } from 'react'
-import { requetes } from '@/api/client'
-import { ChoixConvention, nomTexte } from '@/composants/ChoixConvention'
-import { Attente, Champ, Choix } from '@/composants/divers'
-import { nombre } from '@/lib/format'
+import { queries } from '@/api/client'
+import { Field, Select, Waiting } from '@/components/common'
+import { ConventionPicker, textName } from '@/components/ConventionPicker'
+import { formatNumber, label } from '@/lib/format'
 import { Button } from '@/ui/button'
 
-const route = getRouteApi('/corpus/$sourate')
-const SIGNE = /\p{M}/u
+const route = getRouteApi('/corpus/$surah')
+const MARK = /\p{M}/u
 
-/** Surligne des lettres avec leurs voyelles, sans couper les ligatures entre lettres. */
-function Surligne({ texte, positions }: { texte: string; positions: number[] }) {
-  const morceaux: ReactNode[] = []
-  let fin = 0
-  for (const debut of positions) {
-    if (debut < fin) continue // alif suscrit déjà pris avec la lettre qui le porte
-    let suite = debut + 1
-    while (suite < texte.length && SIGNE.test(texte[suite])) suite++
-    if (debut > fin) morceaux.push(texte.slice(fin, debut))
-    morceaux.push(
-      <span key={debut} className="surligne">
-        {texte.slice(debut, suite)}
+/** Highlights letters with their vowels, without breaking the joins between letters. */
+function Highlighted({ text, positions }: { text: string; positions: number[] }) {
+  const parts: ReactNode[] = []
+  let end = 0
+  for (const start of positions) {
+    if (start < end) continue // dagger alif already taken with the letter that carries it
+    let next = start + 1
+    while (next < text.length && MARK.test(text[next])) next++
+    if (start > end) parts.push(text.slice(end, start))
+    parts.push(
+      <span key={start} className="highlight">
+        {text.slice(start, next)}
       </span>,
     )
-    fin = suite
+    end = next
   }
-  morceaux.push(texte.slice(fin))
-  return morceaux
+  parts.push(text.slice(end))
+  return parts
 }
 
 export function Corpus() {
-  const { sourate } = route.useParams()
-  const { convention, lettres } = route.useSearch()
-  const naviguer = route.useNavigate()
-  const numero = Number(sourate)
-  const { data: sourates } = useQuery(requetes.sourates)
-  const ouverture = sourates?.find((s) => s.numero === numero)?.ouverture ?? ''
-  // Sans choix explicite, on surligne les lettres d'ouverture de la sourate.
-  const choisies = lettres ?? ouverture
+  const { surah } = route.useParams()
+  const { convention, letters } = route.useSearch()
+  const navigate = route.useNavigate()
+  const number = Number(surah)
+  const { data: surahs } = useQuery(queries.surahs)
+  const opening = surahs?.find((s) => s.number === number)?.opening ?? ''
+  // Without an explicit choice, the opening letters of the surah are highlighted.
+  const chosen = letters ?? opening
   const { data: page, error } = useQuery({
-    ...requetes.sourate(numero, convention, choisies),
-    enabled: sourates !== undefined,
+    ...queries.surah(number, convention, chosen),
+    enabled: surahs !== undefined,
   })
-  const changer = (maj: { convention?: string; lettres?: string }) =>
-    void naviguer({ search: (avant) => ({ ...avant, ...maj }), replace: true })
+  const change = (update: { convention?: string; letters?: string }) =>
+    void navigate({ search: (previous) => ({ ...previous, ...update }), replace: true })
 
-  const chargee = page !== undefined
+  const loaded = page !== undefined
   useEffect(() => {
-    if (chargee && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
-  }, [chargee, numero])
+    if (loaded && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
+  }, [loaded, number])
 
-  const basculer = (lettre: string) =>
-    changer({
-      lettres: choisies.includes(lettre) ? choisies.replaceAll(lettre, '') : choisies + lettre,
+  const toggle = (letter: string) =>
+    change({
+      letters: chosen.includes(letter) ? chosen.replaceAll(letter, '') : chosen + letter,
     })
-  const basmala = page?.versets[0]?.basmala
-  const total = page?.comptes.reduce((s, c) => s + c.n, 0) ?? 0
+  const basmala = page?.verses[0]?.basmala
+  const total = page?.counts.reduce((sum, c) => sum + c.n, 0) ?? 0
 
   return (
     <>
       <div className="flex flex-wrap items-end gap-3">
-        <Choix
-          nom="Sourate"
-          id="sourate"
-          valeur={sourate}
-          options={(sourates ?? []).map(
+        <Select
+          name="Surah"
+          id="surah"
+          value={surah}
+          options={(surahs ?? []).map(
             (s) =>
-              [String(s.numero), `${s.numero}. ${s.nom_fr}${s.ouverture ? ` (${s.ouverture})` : ''}`] as const,
+              [
+                String(s.number),
+                `${s.number}. ${s.name_en}${s.opening ? ` (${s.opening})` : ''}`,
+              ] as const,
           )}
-          surChoix={(s) =>
-            void naviguer({ params: { sourate: s }, search: (a) => ({ ...a, lettres: undefined }) })
+          onChoose={(s) =>
+            void navigate({ params: { surah: s }, search: (p) => ({ ...p, letters: undefined }) })
           }
         />
-        <ChoixConvention valeur={convention} surChoix={(c) => changer({ convention: c })} />
+        <ConventionPicker value={convention} onChoose={(c) => change({ convention: c })} />
       </div>
       {!page ? (
-        <Attente erreur={error} />
+        <Waiting error={error} />
       ) : (
         <div className="grid items-start gap-8 lg:grid-cols-[1fr_19rem]">
           <article>
             <header className="mb-4 flex items-baseline justify-between gap-4">
               <h1 className="text-2xl font-semibold">
-                {page.sourate.numero}. {page.sourate.nom_fr}
+                {page.surah.number}. {page.surah.name_en}
               </h1>
-              <span dir="rtl" lang="ar" className="coran text-2xl">
-                {page.sourate.nom_ar}
+              <span dir="rtl" lang="ar" className="quran text-2xl">
+                {page.surah.name_ar}
               </span>
             </header>
             <p className="mb-6 text-sm text-muted-foreground">
-              {page.sourate.periode === 'mecquoise' ? 'Mecquoise' : 'Médinoise'} ·{' '}
-              {page.sourate.ordre_revelation}ᵉ dans l'ordre de révélation · {page.versets.length} versets
+              {label(page.surah.period)} · no. {page.surah.revelation_order} in revelation order ·{' '}
+              {page.verses.length} verses
             </p>
             {basmala && (
-              <p dir="rtl" lang="ar" className="coran mb-4 text-center text-2xl">
-                <Surligne texte={basmala} positions={page.versets[0].surlignes_basmala} />
+              <p dir="rtl" lang="ar" className="quran mb-4 text-center text-2xl">
+                <Highlighted text={basmala} positions={page.verses[0].basmala_highlights} />
               </p>
             )}
             <ol className="divide-y">
-              {page.versets.map((v) => (
+              {page.verses.map((v) => (
                 <li
-                  key={v.numero}
-                  id={`v${v.numero}`}
+                  key={v.number}
+                  id={`v${v.number}`}
                   className="flex scroll-mt-20 items-baseline gap-4 py-2 target:bg-muted"
                 >
                   <span className="w-8 shrink-0 text-xs text-muted-foreground tabular-nums">
-                    {v.numero}
+                    {v.number}
                   </span>
-                  <p dir="rtl" lang="ar" className="coran grow text-2xl">
-                    <Surligne texte={v.contenu} positions={v.surlignes} />
+                  <p dir="rtl" lang="ar" className="quran grow text-2xl">
+                    <Highlighted text={v.content} positions={v.highlights} />
                   </p>
                 </li>
               ))}
             </ol>
             <p className="mt-6 text-xs text-muted-foreground">
-              Texte : {nomTexte(page.convention.split('.')[0])}, {page.source}, licence {page.licence}.{' '}
+              Text: {textName(page.convention.split('.')[0])}, {page.source}, license {page.license}.{' '}
               <a href={page.source_url} className="underline" target="_blank" rel="noreferrer">
                 {page.source_url}
               </a>
@@ -122,45 +125,45 @@ export function Corpus() {
           </article>
           <aside className="flex flex-col gap-3 lg:sticky lg:top-20">
             <div className="flex items-center justify-between">
-              <h2 className="font-semibold">Lettres</h2>
+              <h2 className="font-semibold">Letters</h2>
               <span className="flex gap-1">
-                {choisies && (
-                  <Button size="xs" variant="ghost" onClick={() => changer({ lettres: '' })}>
-                    Effacer
+                {chosen && (
+                  <Button size="xs" variant="ghost" onClick={() => change({ letters: '' })}>
+                    Clear
                   </Button>
                 )}
-                {ouverture && choisies !== ouverture && (
-                  <Button size="xs" variant="ghost" onClick={() => changer({ lettres: undefined })}>
-                    Ouverture
+                {opening && chosen !== opening && (
+                  <Button size="xs" variant="ghost" onClick={() => change({ letters: undefined })}>
+                    Opening
                   </Button>
                 )}
               </span>
             </div>
-            <Champ nom="Lettres surlignées" id="lettres">
-              <output id="lettres" dir="rtl" lang="ar" className="min-h-7 text-lg">
-                {[...choisies].join(' ') || '–'}
+            <Field name="Highlighted letters" id="letters">
+              <output id="letters" dir="rtl" lang="ar" className="min-h-7 text-lg">
+                {[...chosen].join(' ') || '–'}
               </output>
-            </Champ>
+            </Field>
             <ul className="grid grid-cols-4 gap-1.5">
-              {page.comptes.map((c) => (
-                <li key={c.lettre}>
+              {page.counts.map((c) => (
+                <li key={c.letter}>
                   <Button
-                    variant={choisies.includes(c.lettre) ? 'default' : 'outline'}
-                    aria-pressed={choisies.includes(c.lettre)}
-                    title={`${nombre(total ? (100 * c.n) / total : 0)} % des lettres${c.n_ouverture ? `, dont ${c.n_ouverture} en ouverture` : ''}`}
+                    variant={chosen.includes(c.letter) ? 'default' : 'outline'}
+                    aria-pressed={chosen.includes(c.letter)}
+                    title={`${formatNumber(total ? (100 * c.n) / total : 0)}% of letters${c.n_opening ? `, ${c.n_opening} of them in the opening` : ''}`}
                     className="h-auto w-full flex-col gap-0 py-1"
-                    onClick={() => basculer(c.lettre)}
+                    onClick={() => toggle(c.letter)}
                   >
                     <span lang="ar" className="text-lg leading-7">
-                      {c.lettre}
+                      {c.letter}
                     </span>
-                    <span className="text-xs tabular-nums opacity-80">{nombre(c.n)}</span>
+                    <span className="text-xs tabular-nums opacity-80">{formatNumber(c.n)}</span>
                   </Button>
                 </li>
               ))}
             </ul>
             <p className="text-xs text-muted-foreground">
-              {nombre(total)} lettres, ouverture comprise. Cliquez sur une lettre pour la surligner.
+              {formatNumber(total)} letters, opening included. Click a letter to highlight it.
             </p>
           </aside>
         </div>

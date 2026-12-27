@@ -4,15 +4,15 @@
  */
 
 export interface paths {
-    "/api/etat": {
+    "/api/status": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Lire Etat */
-        get: operations["lire_etat"];
+        /** Read Status */
+        get: operations["read_status"];
         put?: never;
         post?: never;
         delete?: never;
@@ -21,15 +21,15 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/pistes": {
+    "/api/leads": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Lister Pistes */
-        get: operations["lister_pistes"];
+        /** List Leads */
+        get: operations["list_leads"];
         put?: never;
         post?: never;
         delete?: never;
@@ -38,15 +38,15 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/pistes/{slug}": {
+    "/api/leads/{slug}": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Lire Piste */
-        get: operations["lire_piste"];
+        /** Read Lead */
+        get: operations["read_lead"];
         put?: never;
         post?: never;
         delete?: never;
@@ -55,7 +55,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/pistes/{slug}/executions": {
+    "/api/leads/{slug}/runs": {
         parameters: {
             query?: never;
             header?: never;
@@ -64,23 +64,23 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Lancer Piste */
-        post: operations["lancer_piste"];
+        /** Launch Lead */
+        post: operations["launch_lead"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/executions/{execution_id}": {
+    "/api/runs/{run_id}": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Lire Execution */
-        get: operations["lire_execution"];
+        /** Read Run */
+        get: operations["read_run"];
         put?: never;
         post?: never;
         delete?: never;
@@ -89,15 +89,15 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/mesures": {
+    "/api/measures": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Lister Noms Mesures */
-        get: operations["lister_noms_mesures"];
+        /** List Measure Names */
+        get: operations["list_measure_names"];
         put?: never;
         post?: never;
         delete?: never;
@@ -106,15 +106,15 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/mesures/{nom}": {
+    "/api/measures/{name}": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Comparer Mesure */
-        get: operations["comparer_mesure"];
+        /** Compare Measure */
+        get: operations["compare_measure"];
         put?: never;
         post?: never;
         delete?: never;
@@ -130,8 +130,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Lister Conventions */
-        get: operations["lister_conventions"];
+        /** List Conventions */
+        get: operations["list_conventions"];
         put?: never;
         post?: never;
         delete?: never;
@@ -140,15 +140,15 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/sourates": {
+    "/api/surahs": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Lister Sourates */
-        get: operations["lister_sourates"];
+        /** List Surahs */
+        get: operations["list_surahs"];
         put?: never;
         post?: never;
         delete?: never;
@@ -157,15 +157,15 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/corpus/{sourate}": {
+    "/api/corpus/{surah}": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Lire Sourate */
-        get: operations["lire_sourate"];
+        /** Read Surah */
+        get: operations["read_surah"];
         put?: never;
         post?: never;
         delete?: never;
@@ -181,8 +181,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Lire Passages */
-        get: operations["lire_passages"];
+        /** Read Passages */
+        get: operations["read_passages"];
         put?: never;
         post?: never;
         delete?: never;
@@ -195,395 +195,289 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        /** CompteLu */
-        CompteLu: {
-            /** Lettre */
-            lettre: string;
-            /** N */
-            n: number;
-            /** N Ouverture */
-            n_ouverture: number;
-        };
-        /** ConventionLue */
-        ConventionLue: {
-            /** Code */
-            code: string;
-            /** Texte */
-            texte: string;
-            regles: components["schemas"]["Regles"];
-        };
-        /** Demande */
-        Demande: {
+        /** ChartOptions */
+        ChartOptions: {
+            /** X Label */
+            x_label?: string | null;
+            /** Y Label */
+            y_label?: string | null;
+            /** Unit */
+            unit?: string | null;
             /**
-             * Parametres
-             * @default {}
+             * Stacked
+             * @default false
              */
-            parametres: {
-                [key: string]: string | number | boolean;
-            };
-            /** Graine */
-            graine?: number | null;
+            stacked: boolean;
+            /** Midpoint */
+            midpoint?: number | null;
         };
-        /** DistributionLue */
-        DistributionLue: {
-            /** Id */
-            id: number;
-            /** Nom */
-            nom: string;
-            /** Graphiques */
-            graphiques: components["schemas"]["GraphiqueLu"][];
-            /** Types Possibles */
-            types_possibles: ("barres" | "courbe" | "radar" | "histogramme" | "chaleur" | "nuage" | "reseau" | "tableau" | "passages")[];
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            format: "distribution";
-            donnees: components["schemas"]["DonneesDistribution"];
-        };
-        /** DonneesDistribution */
-        DonneesDistribution: {
-            /** Bornes */
-            bornes: number[];
-            /** Effectifs */
-            effectifs: number[];
-            /** Observe */
-            observe?: number | null;
-        };
-        /** DonneesMatrice */
-        DonneesMatrice: {
-            /** Lignes */
-            lignes: string[];
-            /** Colonnes */
-            colonnes: string[];
-            /** Valeurs */
-            valeurs: (number | null)[][];
-        };
-        /** DonneesPassages */
-        DonneesPassages: {
-            /** Passages */
-            passages: components["schemas"]["Passage"][];
-        };
-        /** DonneesPoints */
-        DonneesPoints: {
-            /** Points */
-            points: components["schemas"]["Point"][];
-        };
-        /** DonneesReseau */
-        DonneesReseau: {
-            /** Noeuds */
-            noeuds: components["schemas"]["Noeud"][];
-            /** Liens */
-            liens: components["schemas"]["Lien"][];
-        };
-        /** DonneesSerie */
-        DonneesSerie: {
-            /** X */
-            x: (string | number)[];
-            /** Series */
-            series: components["schemas"]["Trace"][];
-        };
-        /** DonneesTableau */
-        DonneesTableau: {
-            /** Colonnes */
-            colonnes: string[];
-            /** Lignes */
-            lignes: (string | number | boolean | null)[][];
-        };
-        /** EtatOutil */
-        EtatOutil: {
-            /** Worker Actif */
-            worker_actif: boolean;
-            /** En Attente */
-            en_attente: number;
-            /** En Cours */
-            en_cours: number;
-        };
-        /** ExecutionDetail */
-        ExecutionDetail: {
-            /** Id */
-            id: number;
-            /**
-             * Etat
-             * @enum {string}
-             */
-            etat: "en_attente" | "en_cours" | "terminee" | "erreur";
-            /** Parametres */
-            parametres: {
-                [key: string]: string | number | boolean;
-            };
-            /** Graine */
-            graine: number | null;
-            /** Commit Git */
-            commit_git: string | null;
-            /** Empreinte Corpus */
-            empreinte_corpus: string | null;
-            /** Demande Le */
-            demande_le: string;
-            /** Debut */
-            debut: string | null;
-            /** Fin */
-            fin: string | null;
-            /** Erreur */
-            erreur: string | null;
-            /** Mesures */
-            mesures: components["schemas"]["MesureLue"][];
-            /** Resultats */
-            resultats: (components["schemas"]["SerieLue"] | components["schemas"]["DistributionLue"] | components["schemas"]["MatriceLue"] | components["schemas"]["PointsLus"] | components["schemas"]["ReseauLu"] | components["schemas"]["TableauLu"] | components["schemas"]["PassagesLus"])[];
-        };
-        /** ExecutionResume */
-        ExecutionResume: {
-            /** Id */
-            id: number;
-            /**
-             * Etat
-             * @enum {string}
-             */
-            etat: "en_attente" | "en_cours" | "terminee" | "erreur";
-            /** Parametres */
-            parametres: {
-                [key: string]: string | number | boolean;
-            };
-            /** Graine */
-            graine: number | null;
-            /** Commit Git */
-            commit_git: string | null;
-            /** Empreinte Corpus */
-            empreinte_corpus: string | null;
-            /** Demande Le */
-            demande_le: string;
-            /** Debut */
-            debut: string | null;
-            /** Fin */
-            fin: string | null;
-            /** Erreur */
-            erreur: string | null;
-        };
-        /** GraphiqueLu */
-        GraphiqueLu: {
+        /** ChartOut */
+        ChartOut: {
             /** Id */
             id: number;
             /**
              * Type
              * @enum {string}
              */
-            type: "barres" | "courbe" | "radar" | "histogramme" | "chaleur" | "nuage" | "reseau" | "tableau" | "passages";
-            /** Titre */
-            titre: string;
-            options: components["schemas"]["OptionsGraphique"];
+            type: "bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages";
+            /** Title */
+            title: string;
+            options: components["schemas"]["ChartOptions"];
+        };
+        /** ComparisonRow */
+        ComparisonRow: {
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+            /** Run Id */
+            run_id: number;
+            /** Latest */
+            latest: boolean;
+            /** Finished At */
+            finished_at: string | null;
+            /** Parameters */
+            parameters: {
+                [key: string]: string | number | boolean;
+            };
+            /** Convention */
+            convention: string | null;
+            /** Value */
+            value: number;
+            /** Unit */
+            unit: string | null;
+        };
+        /** ConventionOut */
+        ConventionOut: {
+            /** Code */
+            code: string;
+            /** Text */
+            text: string;
+            rules: components["schemas"]["Rules"];
+        };
+        /** DistributionData */
+        DistributionData: {
+            /** Edges */
+            edges: number[];
+            /** Counts */
+            counts: number[];
+            /** Observed */
+            observed?: number | null;
+        };
+        /** DistributionOut */
+        DistributionOut: {
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            /** Charts */
+            charts: components["schemas"]["ChartOut"][];
+            /** Possible Types */
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages")[];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            format: "distribution";
+            data: components["schemas"]["DistributionData"];
         };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
-        /** Lien */
-        Lien: {
-            /** Source */
-            source: string;
-            /** Cible */
-            cible: string;
-            /**
-             * Poids
-             * @default 1
-             */
-            poids: number;
-        };
-        /** LigneComparaison */
-        LigneComparaison: {
+        /** LeadDetail */
+        LeadDetail: {
             /** Slug */
             slug: string;
-            /** Titre */
-            titre: string;
-            /** Execution Id */
-            execution_id: number;
-            /** Derniere */
-            derniere: boolean;
-            /** Fin */
-            fin: string | null;
-            /** Parametres */
-            parametres: {
+            /** Title */
+            title: string;
+            /** Hypothesis */
+            hypothesis: string;
+            /** Family */
+            family: string;
+            /** Origin */
+            origin: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "proposed" | "kept" | "rejected";
+            /** Conclusion */
+            conclusion: string | null;
+            /** Parameters */
+            parameters: {
                 [key: string]: string | number | boolean;
             };
-            /** Convention */
-            convention: string | null;
-            /** Valeur */
-            valeur: number;
-            /** Unite */
-            unite: string | null;
+            /** Created At */
+            created_at: string;
+            /** Runs */
+            runs: components["schemas"]["RunSummary"][];
         };
-        /** MatriceLue */
-        MatriceLue: {
+        /** LeadSummary */
+        LeadSummary: {
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+            /** Family */
+            family: string;
+            /** Origin */
+            origin: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "proposed" | "kept" | "rejected";
+            /** Created At */
+            created_at: string;
+            latest: components["schemas"]["RunSummary"] | null;
+            /** Measures */
+            measures: components["schemas"]["MeasureOut"][];
+        };
+        /** LetterCountOut */
+        LetterCountOut: {
+            /** Letter */
+            letter: string;
+            /** N */
+            n: number;
+            /** N Opening */
+            n_opening: number;
+        };
+        /** Link */
+        Link: {
+            /** Source */
+            source: string;
+            /** Target */
+            target: string;
+            /**
+             * Weight
+             * @default 1
+             */
+            weight: number;
+        };
+        /** MatrixData */
+        MatrixData: {
+            /** Rows */
+            rows: string[];
+            /** Columns */
+            columns: string[];
+            /** Values */
+            values: (number | null)[][];
+        };
+        /** MatrixOut */
+        MatrixOut: {
             /** Id */
             id: number;
-            /** Nom */
-            nom: string;
-            /** Graphiques */
-            graphiques: components["schemas"]["GraphiqueLu"][];
-            /** Types Possibles */
-            types_possibles: ("barres" | "courbe" | "radar" | "histogramme" | "chaleur" | "nuage" | "reseau" | "tableau" | "passages")[];
+            /** Name */
+            name: string;
+            /** Charts */
+            charts: components["schemas"]["ChartOut"][];
+            /** Possible Types */
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages")[];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
-            format: "matrice";
-            donnees: components["schemas"]["DonneesMatrice"];
+            format: "matrix";
+            data: components["schemas"]["MatrixData"];
         };
-        /** MesureLue */
-        MesureLue: {
-            /** Nom */
-            nom: string;
-            /** Valeur */
-            valeur: number;
-            /** Unite */
-            unite: string | null;
+        /** MeasureOut */
+        MeasureOut: {
+            /** Name */
+            name: string;
+            /** Value */
+            value: number;
+            /** Unit */
+            unit: string | null;
             /** Convention */
             convention: string | null;
         };
-        /** MotLu */
-        MotLu: {
-            /** Position */
-            position: number;
-            /** Forme */
-            forme: string;
+        /** NetworkData */
+        NetworkData: {
+            /** Nodes */
+            nodes: components["schemas"]["Node"][];
+            /** Links */
+            links: components["schemas"]["Link"][];
         };
-        /** Noeud */
-        Noeud: {
+        /** NetworkOut */
+        NetworkOut: {
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            /** Charts */
+            charts: components["schemas"]["ChartOut"][];
+            /** Possible Types */
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages")[];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            format: "network";
+            data: components["schemas"]["NetworkData"];
+        };
+        /** Node */
+        Node: {
             /** Id */
             id: string;
             /**
-             * Poids
+             * Weight
              * @default 1
              */
-            poids: number;
+            weight: number;
             /**
-             * Groupe
+             * Group
              * @default
              */
-            groupe: string;
-        };
-        /** OptionsGraphique */
-        OptionsGraphique: {
-            /** Axe X */
-            axe_x?: string | null;
-            /** Axe Y */
-            axe_y?: string | null;
-            /** Unite */
-            unite?: string | null;
-            /**
-             * Empile
-             * @default false
-             */
-            empile: boolean;
-            /** Milieu */
-            milieu?: number | null;
-        };
-        /** PageSourate */
-        PageSourate: {
-            sourate: components["schemas"]["SourateLue"];
-            /** Convention */
-            convention: string;
-            /** Source */
-            source: string;
-            /** Source Url */
-            source_url: string;
-            /** Licence */
-            licence: string;
-            /** Versets */
-            versets: components["schemas"]["VersetLu"][];
-            /** Comptes */
-            comptes: components["schemas"]["CompteLu"][];
+            group: string;
         };
         /** Passage */
         Passage: {
-            /** Texte */
-            texte: string;
-            /** Sourate */
-            sourate: number;
-            /** Verset */
-            verset: number;
+            /** Text */
+            text: string;
+            /** Surah */
+            surah: number;
+            /** Verse */
+            verse: number;
             /**
-             * Mots
+             * Words
              * @default []
              */
-            mots: number[];
+            words: number[];
         };
-        /** PassageLu */
-        PassageLu: {
-            /** Texte */
-            texte: string;
-            /** Sourate */
-            sourate: number;
-            /** Verset */
-            verset: number;
-            /** Mots */
-            mots: components["schemas"]["MotLu"][];
+        /** PassageOut */
+        PassageOut: {
+            /** Text */
+            text: string;
+            /** Surah */
+            surah: number;
+            /** Verse */
+            verse: number;
+            /** Words */
+            words: components["schemas"]["WordOut"][];
         };
-        /** PassagesLus */
-        PassagesLus: {
+        /** PassagesData */
+        PassagesData: {
+            /** Passages */
+            passages: components["schemas"]["Passage"][];
+        };
+        /** PassagesOut */
+        PassagesOut: {
             /** Id */
             id: number;
-            /** Nom */
-            nom: string;
-            /** Graphiques */
-            graphiques: components["schemas"]["GraphiqueLu"][];
-            /** Types Possibles */
-            types_possibles: ("barres" | "courbe" | "radar" | "histogramme" | "chaleur" | "nuage" | "reseau" | "tableau" | "passages")[];
+            /** Name */
+            name: string;
+            /** Charts */
+            charts: components["schemas"]["ChartOut"][];
+            /** Possible Types */
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages")[];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
             format: "passages";
-            donnees: components["schemas"]["DonneesPassages"];
-        };
-        /** PisteDetail */
-        PisteDetail: {
-            /** Slug */
-            slug: string;
-            /** Titre */
-            titre: string;
-            /** Hypothese */
-            hypothese: string;
-            /** Famille */
-            famille: string;
-            /** Origine */
-            origine: string;
-            /**
-             * Statut
-             * @enum {string}
-             */
-            statut: "proposee" | "retenue" | "ecartee";
-            /** Conclusion */
-            conclusion: string | null;
-            /** Parametres */
-            parametres: {
-                [key: string]: string | number | boolean;
-            };
-            /** Cree Le */
-            cree_le: string;
-            /** Executions */
-            executions: components["schemas"]["ExecutionResume"][];
-        };
-        /** PisteResume */
-        PisteResume: {
-            /** Slug */
-            slug: string;
-            /** Titre */
-            titre: string;
-            /** Famille */
-            famille: string;
-            /** Origine */
-            origine: string;
-            /**
-             * Statut
-             * @enum {string}
-             */
-            statut: "proposee" | "retenue" | "ecartee";
-            /** Cree Le */
-            cree_le: string;
-            derniere: components["schemas"]["ExecutionResume"] | null;
-            /** Mesures */
-            mesures: components["schemas"]["MesureLue"][];
+            data: components["schemas"]["PassagesData"];
         };
         /** Point */
         Point: {
@@ -592,46 +486,51 @@ export interface components {
             /** Y */
             y: number;
             /**
-             * Etiquette
+             * Label
              * @default
              */
-            etiquette: string;
+            label: string;
             /**
-             * Groupe
+             * Group
              * @default
              */
-            groupe: string;
+            group: string;
         };
-        /** PointsLus */
-        PointsLus: {
+        /** PointsData */
+        PointsData: {
+            /** Points */
+            points: components["schemas"]["Point"][];
+        };
+        /** PointsOut */
+        PointsOut: {
             /** Id */
             id: number;
-            /** Nom */
-            nom: string;
-            /** Graphiques */
-            graphiques: components["schemas"]["GraphiqueLu"][];
-            /** Types Possibles */
-            types_possibles: ("barres" | "courbe" | "radar" | "histogramme" | "chaleur" | "nuage" | "reseau" | "tableau" | "passages")[];
+            /** Name */
+            name: string;
+            /** Charts */
+            charts: components["schemas"]["ChartOut"][];
+            /** Possible Types */
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages")[];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
             format: "points";
-            donnees: components["schemas"]["DonneesPoints"];
+            data: components["schemas"]["PointsData"];
         };
-        /** Regles */
-        Regles: {
+        /** Rules */
+        Rules: {
             /**
              * Hamza
-             * @default support
+             * @default seat
              * @enum {string}
              */
-            hamza: "support" | "distincte" | "alif";
+            hamza: "seat" | "separate" | "alif";
             /**
-             * Alif Suscrit
+             * Dagger Alif
              * @default false
              */
-            alif_suscrit: boolean;
+            dagger_alif: boolean;
             /**
              * Ta Marbuta
              * @default ta
@@ -644,79 +543,173 @@ export interface components {
              */
             basmala: boolean;
         };
-        /** ReseauLu */
-        ReseauLu: {
+        /** RunDetail */
+        RunDetail: {
             /** Id */
             id: number;
-            /** Nom */
-            nom: string;
-            /** Graphiques */
-            graphiques: components["schemas"]["GraphiqueLu"][];
-            /** Types Possibles */
-            types_possibles: ("barres" | "courbe" | "radar" | "histogramme" | "chaleur" | "nuage" | "reseau" | "tableau" | "passages")[];
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "pending" | "running" | "done" | "error";
+            /** Parameters */
+            parameters: {
+                [key: string]: string | number | boolean;
+            };
+            /** Seed */
+            seed: number | null;
+            /** Git Commit */
+            git_commit: string | null;
+            /** Corpus Fingerprint */
+            corpus_fingerprint: string | null;
+            /** Requested At */
+            requested_at: string;
+            /** Started At */
+            started_at: string | null;
+            /** Finished At */
+            finished_at: string | null;
+            /** Error */
+            error: string | null;
+            /** Measures */
+            measures: components["schemas"]["MeasureOut"][];
+            /** Results */
+            results: (components["schemas"]["SeriesOut"] | components["schemas"]["DistributionOut"] | components["schemas"]["MatrixOut"] | components["schemas"]["PointsOut"] | components["schemas"]["NetworkOut"] | components["schemas"]["TableOut"] | components["schemas"]["PassagesOut"])[];
+        };
+        /** RunRequest */
+        RunRequest: {
+            /**
+             * Parameters
+             * @default {}
+             */
+            parameters: {
+                [key: string]: string | number | boolean;
+            };
+            /** Seed */
+            seed?: number | null;
+        };
+        /** RunSummary */
+        RunSummary: {
+            /** Id */
+            id: number;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "pending" | "running" | "done" | "error";
+            /** Parameters */
+            parameters: {
+                [key: string]: string | number | boolean;
+            };
+            /** Seed */
+            seed: number | null;
+            /** Git Commit */
+            git_commit: string | null;
+            /** Corpus Fingerprint */
+            corpus_fingerprint: string | null;
+            /** Requested At */
+            requested_at: string;
+            /** Started At */
+            started_at: string | null;
+            /** Finished At */
+            finished_at: string | null;
+            /** Error */
+            error: string | null;
+        };
+        /** SeriesData */
+        SeriesData: {
+            /** X */
+            x: (string | number)[];
+            /** Series */
+            series: components["schemas"]["Trace"][];
+        };
+        /** SeriesOut */
+        SeriesOut: {
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            /** Charts */
+            charts: components["schemas"]["ChartOut"][];
+            /** Possible Types */
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages")[];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
-            format: "reseau";
-            donnees: components["schemas"]["DonneesReseau"];
+            format: "series";
+            data: components["schemas"]["SeriesData"];
         };
-        /** SerieLue */
-        SerieLue: {
+        /** SurahOut */
+        SurahOut: {
+            /** Number */
+            number: number;
+            /** Name Ar */
+            name_ar: string;
+            /** Name En */
+            name_en: string;
+            /**
+             * Period
+             * @enum {string}
+             */
+            period: "meccan" | "medinan";
+            /** Revelation Order */
+            revelation_order: number;
+            /** Opening */
+            opening: string | null;
+        };
+        /** SurahPage */
+        SurahPage: {
+            surah: components["schemas"]["SurahOut"];
+            /** Convention */
+            convention: string;
+            /** Source */
+            source: string;
+            /** Source Url */
+            source_url: string;
+            /** License */
+            license: string;
+            /** Verses */
+            verses: components["schemas"]["VerseOut"][];
+            /** Counts */
+            counts: components["schemas"]["LetterCountOut"][];
+        };
+        /** TableData */
+        TableData: {
+            /** Columns */
+            columns: string[];
+            /** Rows */
+            rows: (string | number | boolean | null)[][];
+        };
+        /** TableOut */
+        TableOut: {
             /** Id */
             id: number;
-            /** Nom */
-            nom: string;
-            /** Graphiques */
-            graphiques: components["schemas"]["GraphiqueLu"][];
-            /** Types Possibles */
-            types_possibles: ("barres" | "courbe" | "radar" | "histogramme" | "chaleur" | "nuage" | "reseau" | "tableau" | "passages")[];
+            /** Name */
+            name: string;
+            /** Charts */
+            charts: components["schemas"]["ChartOut"][];
+            /** Possible Types */
+            possible_types: ("bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages")[];
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
-            format: "serie";
-            donnees: components["schemas"]["DonneesSerie"];
+            format: "table";
+            data: components["schemas"]["TableData"];
         };
-        /** SourateLue */
-        SourateLue: {
-            /** Numero */
-            numero: number;
-            /** Nom Ar */
-            nom_ar: string;
-            /** Nom Fr */
-            nom_fr: string;
-            /**
-             * Periode
-             * @enum {string}
-             */
-            periode: "mecquoise" | "medinoise";
-            /** Ordre Revelation */
-            ordre_revelation: number;
-            /** Ouverture */
-            ouverture: string | null;
-        };
-        /** TableauLu */
-        TableauLu: {
-            /** Id */
-            id: number;
-            /** Nom */
-            nom: string;
-            /** Graphiques */
-            graphiques: components["schemas"]["GraphiqueLu"][];
-            /** Types Possibles */
-            types_possibles: ("barres" | "courbe" | "radar" | "histogramme" | "chaleur" | "nuage" | "reseau" | "tableau" | "passages")[];
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            format: "tableau";
-            donnees: components["schemas"]["DonneesTableau"];
+        /** ToolStatus */
+        ToolStatus: {
+            /** Worker Active */
+            worker_active: boolean;
+            /** Pending */
+            pending: number;
+            /** Running */
+            running: number;
         };
         /** Trace */
         Trace: {
-            /** Nom */
-            nom: string;
+            /** Name */
+            name: string;
             /** Y */
             y: (number | null)[];
         };
@@ -733,20 +726,27 @@ export interface components {
             /** Context */
             ctx?: Record<string, never>;
         };
-        /** VersetLu */
-        VersetLu: {
-            /** Sourate */
-            sourate: number;
-            /** Numero */
-            numero: number;
-            /** Contenu */
-            contenu: string;
+        /** VerseOut */
+        VerseOut: {
+            /** Surah */
+            surah: number;
+            /** Number */
+            number: number;
+            /** Content */
+            content: string;
             /** Basmala */
             basmala: string | null;
-            /** Surlignes */
-            surlignes: number[];
-            /** Surlignes Basmala */
-            surlignes_basmala: number[];
+            /** Highlights */
+            highlights: number[];
+            /** Basmala Highlights */
+            basmala_highlights: number[];
+        };
+        /** WordOut */
+        WordOut: {
+            /** Position */
+            position: number;
+            /** Form */
+            form: string;
         };
     };
     responses: never;
@@ -757,7 +757,7 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    lire_etat: {
+    read_status: {
         parameters: {
             query?: never;
             header?: never;
@@ -772,12 +772,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["EtatOutil"];
+                    "application/json": components["schemas"]["ToolStatus"];
                 };
             };
         };
     };
-    lister_pistes: {
+    list_leads: {
         parameters: {
             query?: never;
             header?: never;
@@ -792,12 +792,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PisteResume"][];
+                    "application/json": components["schemas"]["LeadSummary"][];
                 };
             };
         };
     };
-    lire_piste: {
+    read_lead: {
         parameters: {
             query?: never;
             header?: never;
@@ -814,7 +814,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PisteDetail"];
+                    "application/json": components["schemas"]["LeadDetail"];
                 };
             };
             /** @description Validation Error */
@@ -828,7 +828,7 @@ export interface operations {
             };
         };
     };
-    lancer_piste: {
+    launch_lead: {
         parameters: {
             query?: never;
             header?: never;
@@ -839,7 +839,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Demande"];
+                "application/json": components["schemas"]["RunRequest"];
             };
         };
         responses: {
@@ -849,7 +849,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ExecutionResume"];
+                    "application/json": components["schemas"]["RunSummary"];
                 };
             };
             /** @description Validation Error */
@@ -863,12 +863,12 @@ export interface operations {
             };
         };
     };
-    lire_execution: {
+    read_run: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                execution_id: number;
+                run_id: number;
             };
             cookie?: never;
         };
@@ -880,7 +880,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ExecutionDetail"];
+                    "application/json": components["schemas"]["RunDetail"];
                 };
             };
             /** @description Validation Error */
@@ -894,7 +894,7 @@ export interface operations {
             };
         };
     };
-    lister_noms_mesures: {
+    list_measure_names: {
         parameters: {
             query?: never;
             header?: never;
@@ -914,12 +914,12 @@ export interface operations {
             };
         };
     };
-    comparer_mesure: {
+    compare_measure: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                nom: string;
+                name: string;
             };
             cookie?: never;
         };
@@ -931,7 +931,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["LigneComparaison"][];
+                    "application/json": components["schemas"]["ComparisonRow"][];
                 };
             };
             /** @description Validation Error */
@@ -945,7 +945,7 @@ export interface operations {
             };
         };
     };
-    lister_conventions: {
+    list_conventions: {
         parameters: {
             query?: never;
             header?: never;
@@ -960,12 +960,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ConventionLue"][];
+                    "application/json": components["schemas"]["ConventionOut"][];
                 };
             };
         };
     };
-    lister_sourates: {
+    list_surahs: {
         parameters: {
             query?: never;
             header?: never;
@@ -980,20 +980,20 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SourateLue"][];
+                    "application/json": components["schemas"]["SurahOut"][];
                 };
             };
         };
     };
-    lire_sourate: {
+    read_surah: {
         parameters: {
             query?: {
                 convention?: string;
-                lettres?: string;
+                letters?: string;
             };
             header?: never;
             path: {
-                sourate: number;
+                surah: number;
             };
             cookie?: never;
         };
@@ -1005,7 +1005,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PageSourate"];
+                    "application/json": components["schemas"]["SurahPage"];
                 };
             };
             /** @description Validation Error */
@@ -1019,11 +1019,11 @@ export interface operations {
             };
         };
     };
-    lire_passages: {
+    read_passages: {
         parameters: {
             query: {
-                texte: string;
-                /** @description ex. 2:1,50:3 */
+                text: string;
+                /** @description e.g. 2:1,50:3 */
                 refs: string;
             };
             header?: never;
@@ -1038,7 +1038,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PassageLu"][];
+                    "application/json": components["schemas"]["PassageOut"][];
                 };
             };
             /** @description Validation Error */

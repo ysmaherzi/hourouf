@@ -130,17 +130,17 @@
 }
 
 @layer components {
-  /* Texte du Coran : police qui place correctement les signes de récitation. */
-  .coran {
+  /* Quran text: a font that places the recitation signs correctly. */
+  .quran {
     font-family: 'Amiri Quran', serif;
     line-height: 2.6;
   }
-  .surligne {
-    color: var(--surligne);
-    /* Bande limitée à la ligne : les signes hauts et bas débordent sinon sur les voisines. */
+  .highlight {
+    color: var(--highlight);
+    /* Band limited to the line: high and low signs would otherwise spill onto its neighbours. */
     background: linear-gradient(
       transparent 32%,
-      color-mix(in oklab, var(--surligne) 16%, transparent) 32% 78%,
+      color-mix(in oklab, var(--highlight) 16%, transparent) 32% 78%,
       transparent 78%
     );
   }
@@ -157,9 +157,9 @@
 }
 
 :root {
-  --surligne: #1757ac;
+  --highlight: #1757ac;
 }
 
 .dark {
-  --surligne: #6aabf1;
+  --highlight: #6aabf1;
 }

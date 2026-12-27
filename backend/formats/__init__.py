@@ -1,8 +1,8 @@
-"""Ce qu'une piste déclare et renvoie.
+"""What a lead declares and returns.
 
-`Piste`, `Mesure`, `Sortie`, puis un modèle `Donnees…` par format de résultat et
-une fonction du même nom que le format (`Serie`, `Matrice`…) pour l'écrire
-simplement. Tout est validé ici, avant d'entrer en base.
+`Lead`, `Measure`, `Output`, then one `…Data` model per result format and one
+function named after the format (`Series`, `Matrix`…) to write it easily.
+Everything is validated here, before it reaches the database.
 """
 
 import math
@@ -13,344 +13,334 @@ import pandas as pd
 from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
 
 
-def _natif(valeur: Any) -> Any:
-    """NumPy et pandas vers des types JSON ; NaN et infinis deviennent null."""
-    if isinstance(valeur, (np.ndarray, pd.Series, pd.Index)):
-        valeur = valeur.tolist()
-    elif isinstance(valeur, np.generic):
-        valeur = valeur.item()
-    if valeur is pd.NA or (isinstance(valeur, float) and not math.isfinite(valeur)):
+def _native(value: Any) -> Any:
+    """NumPy and pandas to JSON types; NaN and infinities become null."""
+    if isinstance(value, (np.ndarray, pd.Series, pd.Index)):
+        value = value.tolist()
+    elif isinstance(value, np.generic):
+        value = value.item()
+    if value is pd.NA or (isinstance(value, float) and not math.isfinite(value)):
         return None
-    if isinstance(valeur, (list, tuple, range)):
-        return [_natif(v) for v in valeur]
-    if isinstance(valeur, dict):
-        return {k: _natif(v) for k, v in valeur.items()}
-    return valeur
+    if isinstance(value, (list, tuple, range)):
+        return [_native(v) for v in value]
+    if isinstance(value, dict):
+        return {k: _native(v) for k, v in value.items()}
+    return value
 
 
-class Modele(BaseModel):
+class Model(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
-Nombre = float | None
-Cellule = str | int | float | bool | None
+Number = float | None
+Cell = str | int | float | bool | None
 
 
-# --- Données, une classe par format -----------------------------------------
+# --- Data, one class per format ---------------------------------------------
 
 
-class Trace(Modele):
-    nom: str
-    y: list[Nombre]
+class Trace(Model):
+    name: str
+    y: list[Number]
 
 
-class DonneesSerie(Modele):
+class SeriesData(Model):
     x: list[str | int | float]
     series: list[Trace] = Field(min_length=1)
 
     @model_validator(mode="after")
-    def _longueurs(self):
+    def _lengths(self):
         for s in self.series:
             if len(s.y) != len(self.x):
-                raise ValueError(f"série « {s.nom} » : {len(s.y)} valeurs pour {len(self.x)} x")
+                raise ValueError(f'series "{s.name}": {len(s.y)} values for {len(self.x)} x')
         return self
 
 
-class DonneesDistribution(Modele):
-    bornes: list[float]
-    effectifs: list[int]
-    observe: float | None = None
+class DistributionData(Model):
+    edges: list[float]
+    counts: list[int]
+    observed: float | None = None
 
     @model_validator(mode="after")
-    def _bornes(self):
-        if len(self.bornes) != len(self.effectifs) + 1:
-            raise ValueError("il faut une borne de plus que d'effectifs")
+    def _edges(self):
+        if len(self.edges) != len(self.counts) + 1:
+            raise ValueError("there must be one more edge than counts")
         return self
 
 
-class DonneesMatrice(Modele):
-    lignes: list[str]
-    colonnes: list[str]
-    valeurs: list[list[Nombre]]
+class MatrixData(Model):
+    rows: list[str]
+    columns: list[str]
+    values: list[list[Number]]
 
     @model_validator(mode="after")
-    def _taille(self):
-        if len(self.valeurs) != len(self.lignes) or any(
-            len(v) != len(self.colonnes) for v in self.valeurs
+    def _size(self):
+        if len(self.values) != len(self.rows) or any(
+            len(v) != len(self.columns) for v in self.values
         ):
-            raise ValueError("la taille de valeurs ne correspond pas aux lignes et colonnes")
+            raise ValueError("the size of values does not match rows and columns")
         return self
 
 
-class Point(Modele):
+class Point(Model):
     x: float
     y: float
-    etiquette: str = ""
-    groupe: str = ""
+    label: str = ""
+    group: str = ""
 
 
-class DonneesPoints(Modele):
+class PointsData(Model):
     points: list[Point]
 
 
-class Noeud(Modele):
+class Node(Model):
     id: str
-    poids: float = 1
-    groupe: str = ""
+    weight: float = 1
+    group: str = ""
 
 
-class Lien(Modele):
+class Link(Model):
     source: str
-    cible: str
-    poids: float = 1
+    target: str
+    weight: float = 1
 
 
-class DonneesReseau(Modele):
-    noeuds: list[Noeud]
-    liens: list[Lien]
+class NetworkData(Model):
+    nodes: list[Node]
+    links: list[Link]
 
     @model_validator(mode="after")
-    def _extremites(self):
-        ids = {n.id for n in self.noeuds}
-        for lien in self.liens:
-            if not {lien.source, lien.cible} <= ids:
-                raise ValueError(f"lien vers un nœud inconnu : {lien.source} – {lien.cible}")
+    def _ends(self):
+        ids = {n.id for n in self.nodes}
+        for link in self.links:
+            if not {link.source, link.target} <= ids:
+                raise ValueError(f"link to an unknown node: {link.source} – {link.target}")
         return self
 
 
-class DonneesTableau(Modele):
-    colonnes: list[str]
-    lignes: list[list[Cellule]]
+class TableData(Model):
+    columns: list[str]
+    rows: list[list[Cell]]
 
     @model_validator(mode="after")
-    def _largeur(self):
-        if any(len(ligne) != len(self.colonnes) for ligne in self.lignes):
-            raise ValueError("chaque ligne doit avoir autant de cellules que de colonnes")
+    def _width(self):
+        if any(len(row) != len(self.columns) for row in self.rows):
+            raise ValueError("each row must have as many cells as there are columns")
         return self
 
 
-class Passage(Modele):
-    texte: str  # code du texte, ex. hafs-uthmani
-    sourate: int
-    verset: int
-    mots: list[int] = []  # positions des mots à surligner, à partir de 1
+class Passage(Model):
+    text: str  # text code, e.g. hafs-uthmani
+    surah: int
+    verse: int
+    words: list[int] = []  # positions of the words to highlight, from 1
 
 
-class DonneesPassages(Modele):
+class PassagesData(Model):
     passages: list[Passage]
 
 
-FormatResultat = Literal[
-    "serie", "distribution", "matrice", "points", "reseau", "tableau", "passages"
-]
-TypeGraphique = Literal[
-    "barres", "courbe", "radar", "histogramme", "chaleur", "nuage", "reseau", "tableau", "passages"
+ChartType = Literal[
+    "bars", "line", "radar", "histogram", "heatmap", "scatter", "network", "table", "passages"
 ]
 
-# Le premier type est utilisé quand la piste n'en choisit pas.
-GRAPHES_POSSIBLES: dict[str, tuple[str, ...]] = {
-    "serie": ("barres", "courbe", "radar"),
-    "distribution": ("histogramme",),
-    "matrice": ("chaleur", "barres"),
-    "points": ("nuage",),
-    "reseau": ("reseau",),
-    "tableau": ("tableau",),
+# The first type is used when the lead does not choose one.
+POSSIBLE_CHARTS: dict[str, tuple[str, ...]] = {
+    "series": ("bars", "line", "radar"),
+    "distribution": ("histogram",),
+    "matrix": ("heatmap", "bars"),
+    "points": ("scatter",),
+    "network": ("network",),
+    "table": ("table",),
     "passages": ("passages",),
 }
 
 
-# --- Graphiques --------------------------------------------------------------
+# --- Charts ------------------------------------------------------------------
 
 
-class OptionsGraphique(Modele):
-    axe_x: str | None = None
-    axe_y: str | None = None
-    unite: str | None = None
-    empile: bool = False
-    milieu: float | None = None  # chaleur : valeur neutre, avec deux teintes de part et d'autre
+class ChartOptions(Model):
+    x_label: str | None = None
+    y_label: str | None = None
+    unit: str | None = None
+    stacked: bool = False
+    midpoint: float | None = None  # heatmap: neutral value, with one hue on each side
 
 
-class Graphique(Modele):
-    type: TypeGraphique
-    titre: str
-    options: OptionsGraphique = OptionsGraphique()
+class Chart(Model):
+    type: ChartType
+    title: str
+    options: ChartOptions = ChartOptions()
 
 
-def _graphique(type_: str):
-    def fabrique(titre: str, **options: Any) -> Graphique:
-        return Graphique(type=type_, titre=titre, options=OptionsGraphique(**options))
+def _chart(type_: str):
+    def factory(title: str, **options: Any) -> Chart:
+        return Chart(type=type_, title=title, options=ChartOptions(**options))
 
-    return fabrique
-
-
-Barres = _graphique("barres")
-Courbe = _graphique("courbe")
-Radar = _graphique("radar")
-Histogramme = _graphique("histogramme")
-Chaleur = _graphique("chaleur")
-Nuage = _graphique("nuage")
-GrapheReseau = _graphique("reseau")
-VueTableau = _graphique("tableau")
-VuePassages = _graphique("passages")
+    return factory
 
 
-# --- Résultats ---------------------------------------------------------------
+Bars = _chart("bars")
+Line = _chart("line")
+Radar = _chart("radar")
+Histogram = _chart("histogram")
+Heatmap = _chart("heatmap")
+Scatter = _chart("scatter")
+NetworkGraph = _chart("network")
+TableView = _chart("table")
+PassagesView = _chart("passages")
 
 
-class _Resultat(Modele):
-    nom: str
-    graphiques: list[Graphique] = []
+# --- Results -----------------------------------------------------------------
+
+
+class _Result(Model):
+    name: str
+    charts: list[Chart] = []
 
     @model_validator(mode="after")
-    def _graphiques(self):
-        possibles = GRAPHES_POSSIBLES[self.format]
-        if not self.graphiques:
-            self.graphiques = [Graphique(type=possibles[0], titre=self.nom)]
-        for g in self.graphiques:
-            if g.type not in possibles:
-                raise ValueError(f"« {g.type} » ne sait pas afficher le format « {self.format} »")
+    def _charts(self):
+        possible = POSSIBLE_CHARTS[self.format]
+        if not self.charts:
+            self.charts = [Chart(type=possible[0], title=self.name)]
+        for c in self.charts:
+            if c.type not in possible:
+                raise ValueError(f'"{c.type}" cannot display the "{self.format}" format')
         return self
 
 
-class ResultatSerie(_Resultat):
-    format: Literal["serie"] = "serie"
-    donnees: DonneesSerie
+class SeriesResult(_Result):
+    format: Literal["series"] = "series"
+    data: SeriesData
 
 
-class ResultatDistribution(_Resultat):
+class DistributionResult(_Result):
     format: Literal["distribution"] = "distribution"
-    donnees: DonneesDistribution
+    data: DistributionData
 
 
-class ResultatMatrice(_Resultat):
-    format: Literal["matrice"] = "matrice"
-    donnees: DonneesMatrice
+class MatrixResult(_Result):
+    format: Literal["matrix"] = "matrix"
+    data: MatrixData
 
 
-class ResultatPoints(_Resultat):
+class PointsResult(_Result):
     format: Literal["points"] = "points"
-    donnees: DonneesPoints
+    data: PointsData
 
 
-class ResultatReseau(_Resultat):
-    format: Literal["reseau"] = "reseau"
-    donnees: DonneesReseau
+class NetworkResult(_Result):
+    format: Literal["network"] = "network"
+    data: NetworkData
 
 
-class ResultatTableau(_Resultat):
-    format: Literal["tableau"] = "tableau"
-    donnees: DonneesTableau
+class TableResult(_Result):
+    format: Literal["table"] = "table"
+    data: TableData
 
 
-class ResultatPassages(_Resultat):
+class PassagesResult(_Result):
     format: Literal["passages"] = "passages"
-    donnees: DonneesPassages
+    data: PassagesData
 
 
-Resultat = Annotated[
-    ResultatSerie
-    | ResultatDistribution
-    | ResultatMatrice
-    | ResultatPoints
-    | ResultatReseau
-    | ResultatTableau
-    | ResultatPassages,
+Result = Annotated[
+    SeriesResult
+    | DistributionResult
+    | MatrixResult
+    | PointsResult
+    | NetworkResult
+    | TableResult
+    | PassagesResult,
     Field(discriminator="format"),
 ]
 
-Graphiques = list[Graphique] | None
+Charts = list[Chart] | None
 
 
-def Serie(nom: str, *, x, y=None, series: dict | None = None, graphiques: Graphiques = None):
-    """Une série (`y`) ou plusieurs (`series={"nom": valeurs}`) sur le même axe x."""
+def Series(name: str, *, x, y=None, series: dict | None = None, charts: Charts = None):
+    """One series (`y`) or several (`series={"name": values}`) on the same x axis."""
     if (y is None) == (series is None):
-        raise ValueError("donner soit y, soit series")
-    toutes = series if series is not None else {nom: y}
-    donnees = {
-        "x": _natif(x),
-        "series": [{"nom": n, "y": _natif(v)} for n, v in toutes.items()],
+        raise ValueError("give either y or series")
+    traces = series if series is not None else {name: y}
+    data = {
+        "x": _native(x),
+        "series": [{"name": n, "y": _native(v)} for n, v in traces.items()],
     }
-    return ResultatSerie(nom=nom, donnees=donnees, graphiques=graphiques or [])
+    return SeriesResult(name=name, data=data, charts=charts or [])
 
 
-def Distribution(
-    nom: str, *, tirages, observe=None, classes: int = 50, graphiques: Graphiques = None
-):
-    """Agrège les tirages en histogramme : seuls les effectifs sont stockés."""
-    effectifs, bornes = np.histogram(np.asarray(tirages, dtype=float), bins=classes)
-    donnees = {
-        "bornes": _natif(bornes),
-        "effectifs": _natif(effectifs),
-        "observe": _natif(observe),
+def Distribution(name: str, *, draws, observed=None, bins: int = 50, charts: Charts = None):
+    """Aggregates the draws into a histogram: only the counts are stored."""
+    counts, edges = np.histogram(np.asarray(draws, dtype=float), bins=bins)
+    data = {"edges": _native(edges), "counts": _native(counts), "observed": _native(observed)}
+    return DistributionResult(name=name, data=data, charts=charts or [])
+
+
+def Matrix(name: str, *, rows, columns, values, charts: Charts = None):
+    data = {
+        "rows": [str(v) for v in rows],
+        "columns": [str(v) for v in columns],
+        "values": _native(np.asarray(values, dtype=float)),
     }
-    return ResultatDistribution(nom=nom, donnees=donnees, graphiques=graphiques or [])
+    return MatrixResult(name=name, data=data, charts=charts or [])
 
 
-def Matrice(nom: str, *, lignes, colonnes, valeurs, graphiques: Graphiques = None):
-    donnees = {
-        "lignes": [str(v) for v in lignes],
-        "colonnes": [str(v) for v in colonnes],
-        "valeurs": _natif(np.asarray(valeurs, dtype=float)),
-    }
-    return ResultatMatrice(nom=nom, donnees=donnees, graphiques=graphiques or [])
+def Points(name: str, *, points: list[dict], charts: Charts = None):
+    return PointsResult(name=name, data={"points": _native(points)}, charts=charts or [])
 
 
-def Points(nom: str, *, points: list[dict], graphiques: Graphiques = None):
-    return ResultatPoints(nom=nom, donnees={"points": _natif(points)}, graphiques=graphiques or [])
+def Network(name: str, *, nodes: list[dict], links: list[dict], charts: Charts = None):
+    data = {"nodes": _native(nodes), "links": _native(links)}
+    return NetworkResult(name=name, data=data, charts=charts or [])
 
 
-def Reseau(nom: str, *, noeuds: list[dict], liens: list[dict], graphiques: Graphiques = None):
-    donnees = {"noeuds": _natif(noeuds), "liens": _natif(liens)}
-    return ResultatReseau(nom=nom, donnees=donnees, graphiques=graphiques or [])
+def Table(name: str, *, columns, rows, charts: Charts = None):
+    data = {"columns": list(columns), "rows": _native(list(rows))}
+    return TableResult(name=name, data=data, charts=charts or [])
 
 
-def Tableau(nom: str, *, colonnes, lignes, graphiques: Graphiques = None):
-    donnees = {"colonnes": list(colonnes), "lignes": _natif(list(lignes))}
-    return ResultatTableau(nom=nom, donnees=donnees, graphiques=graphiques or [])
+def Passages(name: str, *, passages: list[dict], charts: Charts = None):
+    return PassagesResult(name=name, data={"passages": _native(passages)}, charts=charts or [])
 
 
-def Passages(nom: str, *, passages: list[dict], graphiques: Graphiques = None):
-    donnees = {"passages": _natif(passages)}
-    return ResultatPassages(nom=nom, donnees=donnees, graphiques=graphiques or [])
+# --- Lead and output ---------------------------------------------------------
 
 
-# --- Piste et sortie ---------------------------------------------------------
-
-
-class Piste(Modele):
-    titre: str
-    hypothese: str
-    famille: str
-    origine: Literal["claude", "litterature", "utilisateur"]
-    statut: Literal["proposee", "retenue", "ecartee"] = "proposee"
+class Lead(Model):
+    title: str
+    hypothesis: str
+    family: str
+    origin: Literal["claude", "literature", "user"]
+    status: Literal["proposed", "kept", "rejected"] = "proposed"
     conclusion: str | None = None
-    # Paramètres modifiables avant de lancer, avec leur valeur par défaut.
-    parametres: dict[str, str | int | float | bool] = {}
+    # Parameters that can be changed before launching, with their default value.
+    parameters: dict[str, str | int | float | bool] = {}
 
     @model_validator(mode="after")
-    def _reserve(self):
-        if "convention" in self.parametres:
-            raise ValueError("« convention » est un paramètre commun à toutes les pistes")
+    def _reserved(self):
+        if "convention" in self.parameters:
+            raise ValueError('"convention" is a parameter shared by all leads')
         return self
 
 
-class Mesure(Modele):
-    nom: str
-    valeur: Annotated[float, BeforeValidator(_natif)]
-    unite: str | None = None
-    convention: str | None = None  # code ; par défaut, celle de l'exécution
+class Measure(Model):
+    name: str
+    value: Annotated[float, BeforeValidator(_native)]
+    unit: str | None = None
+    convention: str | None = None  # code; defaults to the convention of the run
 
-    def __init__(self, nom: str, valeur: Any, unite: str | None = None, **reste: Any):
-        super().__init__(nom=nom, valeur=valeur, unite=unite, **reste)
+    def __init__(self, name: str, value: Any, unit: str | None = None, **rest: Any):
+        super().__init__(name=name, value=value, unit=unit, **rest)
 
 
-class Sortie(Modele):
-    mesures: list[Mesure] = []
-    resultats: list[Resultat] = []
+class Output(Model):
+    measures: list[Measure] = []
+    results: list[Result] = []
 
     @model_validator(mode="after")
-    def _noms_uniques(self):
-        cles = [(m.nom, m.convention) for m in self.mesures]
-        if len(cles) != len(set(cles)):
-            raise ValueError("deux mesures portent le même nom et la même convention")
+    def _unique_names(self):
+        keys = [(m.name, m.convention) for m in self.measures]
+        if len(keys) != len(set(keys)):
+            raise ValueError("two measures have the same name and the same convention")
         return self
