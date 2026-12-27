@@ -93,6 +93,22 @@ def compute(corpus, parameters) -> Output:
                 ],
             )
         )
+    # Every test, significant or not: one matrix per file of features/.
+    for feature in features:
+        chosen = [j for j, c in enumerate(search.columns) if c.id.split(":")[0] == feature.slug]
+        if chosen:
+            title = feature.declared.title
+            results.append(
+                Matrix(
+                    f"scores_{feature.slug}",
+                    rows=[search.columns[j].label.removeprefix(f"{title} : ") for j in chosen],
+                    columns=[g.label.removeprefix("contient ") for g in groups],
+                    values=found.scores[:, chosen].T,
+                    charts=[
+                        Heatmap(title=f"{title} : tous les scores", x_label="Groupe", midpoint=0)
+                    ],
+                )
+            )
     return Output(
         measures=[
             Measure("links_found", (found.p_corrected <= 0.05).sum()),

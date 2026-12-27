@@ -169,19 +169,40 @@ ChartType = Literal[
     "table",
     "passages",
     "links",
+    "area",
+    "step",
+    "boxplot",
+    "cumulative",
+    "ranking",
+    "parallel",
+    "bubble",
+    "density",
+    "pairs",
+    "chord",
 ]
 
-# The first type is used when the lead does not choose one.
+# The first type is used when the lead does not choose one. The site hides those that do not
+# suit the data (see frontend/src/charts/build.ts).
+# fmt: off
 POSSIBLE_CHARTS: dict[str, tuple[str, ...]] = {
-    "series": ("bars", "line", "radar"),
-    "distribution": ("histogram",),
-    "matrix": ("heatmap", "bars"),
-    "points": ("scatter",),
-    "network": ("network",),
-    "table": ("table",),
-    "passages": ("passages",),
-    "links": ("links",),
+    "series": (
+        "bars", "line", "radar", "area", "step", "scatter", "heatmap", "boxplot", "cumulative",
+        "ranking",
+    ),
+    "distribution": ("histogram", "area", "cumulative"),
+    "matrix": (
+        "heatmap", "bars", "line", "radar", "bubble", "parallel", "boxplot", "cumulative",
+        "ranking",
+    ),
+    "points": ("scatter", "density", "boxplot", "cumulative", "ranking"),
+    "network": ("network", "chord", "heatmap", "bubble", "ranking"),
+    "table": ("table", "pairs", "parallel", "boxplot", "ranking"),
+    "passages": ("passages", "bars", "ranking"),
+    "links": (
+        "links", "scatter", "density", "heatmap", "bubble", "boxplot", "cumulative", "ranking",
+    ),
 }
+# fmt: on
 
 
 # --- Charts ------------------------------------------------------------------
@@ -218,6 +239,16 @@ NetworkGraph = _chart("network")
 TableView = _chart("table")
 PassagesView = _chart("passages")
 LinksView = _chart("links")
+Area = _chart("area")
+Step = _chart("step")
+Boxplot = _chart("boxplot")
+Cumulative = _chart("cumulative")
+Ranking = _chart("ranking")
+Parallel = _chart("parallel")
+Bubble = _chart("bubble")
+Density = _chart("density")
+Pairs = _chart("pairs")
+Chord = _chart("chord")
 
 
 # --- Results -----------------------------------------------------------------
@@ -305,7 +336,7 @@ def Series(name: str, *, x, y=None, series: dict | None = None, charts: Charts =
     return SeriesResult(name=name, data=data, charts=charts or [])
 
 
-def Distribution(name: str, *, draws, observed=None, bins: int = 50, charts: Charts = None):
+def Distribution(name: str, *, draws, observed=None, bins=50, charts: Charts = None):
     """Aggregates the draws into a histogram: only the counts are stored."""
     counts, edges = np.histogram(np.asarray(draws, dtype=float), bins=bins)
     data = {"edges": _native(edges), "counts": _native(counts), "observed": _native(observed)}

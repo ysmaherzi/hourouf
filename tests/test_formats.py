@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from pydantic import ValidationError
 
-from backend.formats import Distribution, Heatmap, Matrix, Measure, Network, Output, Series, Table
+from backend.formats import Chord, Distribution, Matrix, Measure, Network, Output, Series, Table
 
 
 def test_numpy_and_nan():
@@ -22,7 +22,7 @@ def test_distribution_is_aggregated():
     "factory",
     [
         lambda: Series("a", x=[1, 2], y=[1]),
-        lambda: Series("a", x=[1], y=[1], charts=[Heatmap("x")]),
+        lambda: Series("a", x=[1], y=[1], charts=[Chord("x")]),
         lambda: Matrix("a", rows=["a"], columns=["b", "c"], values=[[1]]),
         lambda: Table("a", columns=["a"], rows=[[1, 2]]),
         lambda: Network("a", nodes=[{"id": "a"}], links=[{"source": "a", "target": "z"}]),

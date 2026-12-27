@@ -1,6 +1,16 @@
-"""Shared by the features on vocabulary."""
+"""Shared by the features on vocabulary and letters."""
 
 import pandas as pd
+
+# Classical classes of letters; ا stands for the hamza, as in the count of 28 letters.
+SIFAT = {
+    "المهموسة": "فحثهشخصسكت",
+    "الشديدة": "اجدقطبكت",
+    "المطبقة": "صضطظ",
+    "المستعلية": "خصضغطقظ",
+    "القلقلة": "قطبجد",
+}
+CLASSES = SIFAT | {"الحلقية": "اهعحغخ", "المنقوطة": "بتثجخذزشضظغفقني"}
 
 
 def shares(items: pd.Series, surahs: pd.Series, most_common: int) -> pd.DataFrame:

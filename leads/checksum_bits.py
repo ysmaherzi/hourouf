@@ -4,7 +4,17 @@ import numpy as np
 
 from backend.checksum.bits import Bits
 from backend.checksum.text import corrected, read
-from backend.formats import Distribution, Histogram, Lead, Measure, Output, Table, TableView
+from backend.formats import (
+    Distribution,
+    Heatmap,
+    Histogram,
+    Lead,
+    Matrix,
+    Measure,
+    Output,
+    Table,
+    TableView,
+)
 
 LEAD = Lead(
     title="Somme de contrôle : la présence des lettres est-elle un bit de parité ?",
@@ -84,6 +94,9 @@ def compute(corpus, parameters) -> Output:
         "p corrigée",
         "Convention",
     ]
+    moduli = list(range(2, top + 1))
+    by_remainder = found.scores.max(axis=0)
+    modulus = np.array([m for m, _ in found.remainders])
     best = found.scores.max()
     strictest = max(found.bests, key=lambda b: np.quantile(b, 0.975))
     return Output(
@@ -108,6 +121,18 @@ def compute(corpus, parameters) -> Output:
                 columns=columns,
                 rows=[x[:-1] for x in parity],
                 charts=[TableView(title="Parité seule, sous la convention la plus favorable")],
+            ),
+            Matrix(
+                "score_by_modulus",
+                rows=[f"{kind} : {name}" for kind, name in found.kinds],
+                columns=moduli,
+                values=[[row[modulus == m].max() for m in moduli] for row in by_remainder],
+                charts=[
+                    Heatmap(
+                        title="Meilleur score par modulo, toutes conventions et tous restes",
+                        x_label="Modulo",
+                    )
+                ],
             ),
             Distribution(
                 "best_by_chance",

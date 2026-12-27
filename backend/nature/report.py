@@ -2,7 +2,16 @@
 
 import numpy as np
 
-from backend.formats import Distribution, Histogram, Measure, Output, Table, TableView
+from backend.formats import (
+    Distribution,
+    Heatmap,
+    Histogram,
+    Matrix,
+    Measure,
+    Output,
+    Table,
+    TableView,
+)
 from backend.nature.scan import Scan
 
 SHOWN = 300
@@ -39,6 +48,13 @@ def scan_output(scan: Scan, names: list[str], columns: list[str], rng, draws: in
                 columns=["Lettres", "Nature", "Score", "p seule", "p corrigée"],
                 rows=rows,
                 charts=[TableView(title="Liaisons les plus fortes")],
+            ),
+            Matrix(
+                "scores",
+                rows=columns,
+                columns=names,
+                values=found.scores.T,
+                charts=[Heatmap(title="Tous les scores", x_label="Lettres", midpoint=0)],
             ),
             Distribution(
                 "best_by_chance",
