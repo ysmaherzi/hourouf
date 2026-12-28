@@ -18,6 +18,8 @@ export type ComparisonRow = S['ComparisonRow']
 export type FoundLink = S['FoundLink']
 export type Feature = S['FeatureOut']
 export type Proposal = S['ProposalOut']
+export type DrawnRun = S['DrawnRun']
+export type Image = S['ImageOut']
 
 async function call<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, init).catch(() => {
@@ -81,6 +83,10 @@ export const queries = {
       queryKey: ['measures', name],
       queryFn: () => call<ComparisonRow[]>(`/api/measures/${encodeURIComponent(name)}`),
     }),
+  images: queryOptions({
+    queryKey: ['images'],
+    queryFn: () => call<S['Gallery']>('/api/images'),
+  }),
   conventions: queryOptions({
     queryKey: ['conventions'],
     queryFn: () => call<Convention[]>('/api/conventions'),

@@ -226,6 +226,26 @@ class PassageOut(BaseModel):
     words: list[WordOut]
 
 
+class ImageOut(BaseModel):
+    file: str  # path under /api/images/files/
+    type: formats.ChartType
+    title: str
+
+
+class DrawnRun(BaseModel):
+    slug: str
+    title: str
+    run_id: int
+    finished_at: str | None
+    parameters: Parameters
+    images: list[ImageOut]
+
+
+class Gallery(BaseModel):
+    version: int  # changes when the images are drawn again: a file keeps its name
+    runs: list[DrawnRun]
+
+
 class ToolStatus(BaseModel):
     worker_active: bool
     pending: int

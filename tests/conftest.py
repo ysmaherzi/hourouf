@@ -9,6 +9,7 @@ _folder = tempfile.TemporaryDirectory(prefix="hourouf-tests-")
 os.environ["HOUROUF_DB"] = str(Path(_folder.name) / "test.db")
 os.environ["HOUROUF_LEADS"] = str(Path(_folder.name) / "leads")
 os.environ["HOUROUF_FEATURES"] = str(Path(_folder.name) / "features")
+os.environ["HOUROUF_GRAPHS"] = str(Path(_folder.name) / "graphs")
 
 import pytest
 

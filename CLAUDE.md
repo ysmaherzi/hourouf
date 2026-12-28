@@ -280,7 +280,7 @@ Quatre pistes élargissent la recherche au-delà de l'exploration. Le moteur des
 
 ## Images des graphes
 
-`make images` écrit `graphs/<piste>/run-<n>/<résultat>-<type>.png`, pour la dernière exécution de chaque piste et de chaque jeu de paramètres. Le dossier est refait en entier à chaque fois, donc n'y ranger rien d'autre. Il est dans git : commiter les images avec le calcul ou le changement de graphe qui les a produites.
+`make images` écrit `graphs/<piste>/run-<n>/<résultat>-<type>.png`, pour la dernière exécution de chaque piste et de chaque jeu de paramètres. Le dossier est refait en entier à chaque fois, donc n'y ranger rien d'autre. `images.json` en est la liste, lue par la page `/images` du site. Le dossier est dans git : commiter les images avec le calcul ou le changement de graphe qui les a produites.
 
 ## Site
 
@@ -290,6 +290,7 @@ Quatre pistes élargissent la recherche au-delà de l'exploration. Le moteur des
 | `/leads/:slug` | Hypothèse, bouton « Lancer », mesures, graphes, historique des exécutions. |
 | `/explore` | Liaisons trouvées, propriétés testées, propositions de Claude. |
 | `/compare` | Une même mesure sur plusieurs pistes ou exécutions. |
+| `/images` | Images de `graphs/` en miniatures de taille réglable, filtrées par piste, type ou titre ; un clic agrandit. |
 | `/corpus/:surah` | Texte arabe avec surlignage de lettres, et comptages. |
 
 ## Arborescence

@@ -1,0 +1,2075 @@
+[
+ {
+  "slug": "associated_letters",
+  "title": "Lettres qui s'ouvrent ensemble",
+  "run_id": 10,
+  "finished_at": "2026-12-27T09:18:09.111+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala"
+  },
+  "images": [
+   {
+    "file": "associated_letters/run-10/associations-network.png",
+    "type": "network",
+    "title": "Lettres présentes dans une même ouverture"
+   },
+   {
+    "file": "associated_letters/run-10/associations-chord.png",
+    "type": "chord",
+    "title": "Lettres présentes dans une même ouverture"
+   },
+   {
+    "file": "associated_letters/run-10/associations-heatmap.png",
+    "type": "heatmap",
+    "title": "Lettres présentes dans une même ouverture"
+   },
+   {
+    "file": "associated_letters/run-10/associations-bubble.png",
+    "type": "bubble",
+    "title": "Lettres présentes dans une même ouverture"
+   },
+   {
+    "file": "associated_letters/run-10/associations-ranking.png",
+    "type": "ranking",
+    "title": "Lettres présentes dans une même ouverture"
+   }
+  ]
+ },
+ {
+  "slug": "checksum",
+  "title": "Somme de contrôle : les ouvertures vérifient-elles le texte ?",
+  "run_id": 33,
+  "finished_at": "2026-12-27T13:41:02.324+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala",
+   "draws": 2000,
+   "max_modulus": 128,
+   "every_convention": true
+  },
+  "images": [
+   {
+    "file": "checksum/run-33/matches-pairs.png",
+    "type": "pairs",
+    "title": "Meilleures sommes de contrôle"
+   },
+   {
+    "file": "checksum/run-33/matches-parallel.png",
+    "type": "parallel",
+    "title": "Meilleures sommes de contrôle"
+   },
+   {
+    "file": "checksum/run-33/openings_needed-bars.png",
+    "type": "bars",
+    "title": "Ouvertures justes, sur 29"
+   },
+   {
+    "file": "checksum/run-33/openings_needed-line.png",
+    "type": "line",
+    "title": "Ouvertures justes, sur 29"
+   },
+   {
+    "file": "checksum/run-33/openings_needed-area.png",
+    "type": "area",
+    "title": "Ouvertures justes, sur 29"
+   },
+   {
+    "file": "checksum/run-33/openings_needed-step.png",
+    "type": "step",
+    "title": "Ouvertures justes, sur 29"
+   },
+   {
+    "file": "checksum/run-33/openings_needed-scatter.png",
+    "type": "scatter",
+    "title": "Ouvertures justes, sur 29"
+   },
+   {
+    "file": "checksum/run-33/openings_needed-boxplot.png",
+    "type": "boxplot",
+    "title": "Ouvertures justes, sur 29"
+   },
+   {
+    "file": "checksum/run-33/openings_needed-cumulative.png",
+    "type": "cumulative",
+    "title": "Ouvertures justes, sur 29"
+   },
+   {
+    "file": "checksum/run-33/openings_needed-ranking.png",
+    "type": "ranking",
+    "title": "Ouvertures justes, sur 29"
+   },
+   {
+    "file": "checksum/run-33/score_by_modulus-bars.png",
+    "type": "bars",
+    "title": "Meilleur score par modulo, face au hasard"
+   },
+   {
+    "file": "checksum/run-33/score_by_modulus-line.png",
+    "type": "line",
+    "title": "Meilleur score par modulo, face au hasard"
+   },
+   {
+    "file": "checksum/run-33/score_by_modulus-area.png",
+    "type": "area",
+    "title": "Meilleur score par modulo, face au hasard"
+   },
+   {
+    "file": "checksum/run-33/score_by_modulus-step.png",
+    "type": "step",
+    "title": "Meilleur score par modulo, face au hasard"
+   },
+   {
+    "file": "checksum/run-33/score_by_modulus-scatter.png",
+    "type": "scatter",
+    "title": "Meilleur score par modulo, face au hasard"
+   },
+   {
+    "file": "checksum/run-33/score_by_modulus-boxplot.png",
+    "type": "boxplot",
+    "title": "Meilleur score par modulo, face au hasard"
+   },
+   {
+    "file": "checksum/run-33/score_by_modulus-cumulative.png",
+    "type": "cumulative",
+    "title": "Meilleur score par modulo, face au hasard"
+   },
+   {
+    "file": "checksum/run-33/score_by_modulus-ranking.png",
+    "type": "ranking",
+    "title": "Meilleur score par modulo, face au hasard"
+   },
+   {
+    "file": "checksum/run-33/best_by_chance-histogram.png",
+    "type": "histogram",
+    "title": "Meilleur score de recherches entières au hasard"
+   },
+   {
+    "file": "checksum/run-33/best_by_chance-area.png",
+    "type": "area",
+    "title": "Meilleur score de recherches entières au hasard"
+   },
+   {
+    "file": "checksum/run-33/best_by_chance-cumulative.png",
+    "type": "cumulative",
+    "title": "Meilleur score de recherches entières au hasard"
+   }
+  ]
+ },
+ {
+  "slug": "checksum_bits",
+  "title": "Somme de contrôle : la présence des lettres est-elle un bit de parité ?",
+  "run_id": 44,
+  "finished_at": "2026-12-27T22:41:52.218+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala",
+   "draws": 2000,
+   "max_modulus": 30,
+   "every_convention": true
+  },
+  "images": [
+   {
+    "file": "checksum_bits/run-44/matches-pairs.png",
+    "type": "pairs",
+    "title": "Meilleurs bits de contrôle"
+   },
+   {
+    "file": "checksum_bits/run-44/matches-parallel.png",
+    "type": "parallel",
+    "title": "Meilleurs bits de contrôle"
+   },
+   {
+    "file": "checksum_bits/run-44/parity-pairs.png",
+    "type": "pairs",
+    "title": "Parité seule, sous la convention la plus favorable"
+   },
+   {
+    "file": "checksum_bits/run-44/parity-parallel.png",
+    "type": "parallel",
+    "title": "Parité seule, sous la convention la plus favorable"
+   },
+   {
+    "file": "checksum_bits/run-44/score_by_modulus-heatmap.png",
+    "type": "heatmap",
+    "title": "Meilleur score par modulo, toutes conventions et tous restes"
+   },
+   {
+    "file": "checksum_bits/run-44/score_by_modulus-bars.png",
+    "type": "bars",
+    "title": "Meilleur score par modulo, toutes conventions et tous restes"
+   },
+   {
+    "file": "checksum_bits/run-44/score_by_modulus-line.png",
+    "type": "line",
+    "title": "Meilleur score par modulo, toutes conventions et tous restes"
+   },
+   {
+    "file": "checksum_bits/run-44/score_by_modulus-radar.png",
+    "type": "radar",
+    "title": "Meilleur score par modulo, toutes conventions et tous restes"
+   },
+   {
+    "file": "checksum_bits/run-44/score_by_modulus-bubble.png",
+    "type": "bubble",
+    "title": "Meilleur score par modulo, toutes conventions et tous restes"
+   },
+   {
+    "file": "checksum_bits/run-44/score_by_modulus-boxplot.png",
+    "type": "boxplot",
+    "title": "Meilleur score par modulo, toutes conventions et tous restes"
+   },
+   {
+    "file": "checksum_bits/run-44/score_by_modulus-cumulative.png",
+    "type": "cumulative",
+    "title": "Meilleur score par modulo, toutes conventions et tous restes"
+   },
+   {
+    "file": "checksum_bits/run-44/score_by_modulus-ranking.png",
+    "type": "ranking",
+    "title": "Meilleur score par modulo, toutes conventions et tous restes"
+   },
+   {
+    "file": "checksum_bits/run-44/best_by_chance-histogram.png",
+    "type": "histogram",
+    "title": "Meilleur score de recherches entières au hasard"
+   },
+   {
+    "file": "checksum_bits/run-44/best_by_chance-area.png",
+    "type": "area",
+    "title": "Meilleur score de recherches entières au hasard"
+   },
+   {
+    "file": "checksum_bits/run-44/best_by_chance-cumulative.png",
+    "type": "cumulative",
+    "title": "Meilleur score de recherches entières au hasard"
+   }
+  ]
+ },
+ {
+  "slug": "checksum_check",
+  "title": "Contrôle des recherches de sommes de contrôle",
+  "run_id": 30,
+  "finished_at": "2026-12-27T13:39:57.259+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala",
+   "trials": 400,
+   "draws": 199
+  },
+  "images": [
+   {
+    "file": "checksum_check/run-30/detection-bars.png",
+    "type": "bars",
+    "title": "Sommes de contrôle cachées retrouvées"
+   },
+   {
+    "file": "checksum_check/run-30/detection-line.png",
+    "type": "line",
+    "title": "Sommes de contrôle cachées retrouvées"
+   },
+   {
+    "file": "checksum_check/run-30/detection-radar.png",
+    "type": "radar",
+    "title": "Sommes de contrôle cachées retrouvées"
+   },
+   {
+    "file": "checksum_check/run-30/detection-area.png",
+    "type": "area",
+    "title": "Sommes de contrôle cachées retrouvées"
+   },
+   {
+    "file": "checksum_check/run-30/detection-step.png",
+    "type": "step",
+    "title": "Sommes de contrôle cachées retrouvées"
+   },
+   {
+    "file": "checksum_check/run-30/detection-scatter.png",
+    "type": "scatter",
+    "title": "Sommes de contrôle cachées retrouvées"
+   },
+   {
+    "file": "checksum_check/run-30/detection-boxplot.png",
+    "type": "boxplot",
+    "title": "Sommes de contrôle cachées retrouvées"
+   },
+   {
+    "file": "checksum_check/run-30/detection-cumulative.png",
+    "type": "cumulative",
+    "title": "Sommes de contrôle cachées retrouvées"
+   },
+   {
+    "file": "checksum_check/run-30/detection-ranking.png",
+    "type": "ranking",
+    "title": "Sommes de contrôle cachées retrouvées"
+   }
+  ]
+ },
+ {
+  "slug": "convention_effect",
+  "title": "Effet de la convention sur un comptage",
+  "run_id": 20,
+  "finished_at": "2026-12-27T11:04:44.505+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala",
+   "letter": "ا",
+   "surah": 2
+  },
+  "images": [
+   {
+    "file": "convention_effect/run-20/counts-boxplot.png",
+    "type": "boxplot",
+    "title": "Nombre de ا dans la sourate 2"
+   },
+   {
+    "file": "convention_effect/run-20/counts-ranking.png",
+    "type": "ranking",
+    "title": "Nombre de ا dans la sourate 2"
+   }
+  ]
+ },
+ {
+  "slug": "convention_effect",
+  "title": "Effet de la convention sur un comptage",
+  "run_id": 21,
+  "finished_at": "2026-12-27T11:04:49.628+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.with-dagger.marbuta-ha.with-basmala",
+   "letter": "ا",
+   "surah": 2
+  },
+  "images": [
+   {
+    "file": "convention_effect/run-21/counts-boxplot.png",
+    "type": "boxplot",
+    "title": "Nombre de ا dans la sourate 2"
+   },
+   {
+    "file": "convention_effect/run-21/counts-ranking.png",
+    "type": "ranking",
+    "title": "Nombre de ا dans la sourate 2"
+   }
+  ]
+ },
+ {
+  "slug": "dense_verses",
+  "title": "Versets où une lettre est la plus dense",
+  "run_id": 12,
+  "finished_at": "2026-12-27T09:18:10.819+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala",
+   "letter": "ق",
+   "min_letters": 30,
+   "verses": 10
+  },
+  "images": [
+   {
+    "file": "dense_verses/run-12/verses-bars.png",
+    "type": "bars",
+    "title": "Versets où ق est la plus dense"
+   },
+   {
+    "file": "dense_verses/run-12/verses-ranking.png",
+    "type": "ranking",
+    "title": "Versets où ق est la plus dense"
+   }
+  ]
+ },
+ {
+  "slug": "explore",
+  "title": "Exploration : toutes les ouvertures, toutes les propriétés",
+  "run_id": 41,
+  "finished_at": "2026-12-27T22:41:35.343+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala",
+   "draws": 5000,
+   "min_letters": 1000,
+   "min_surahs": 2,
+   "every_convention": true
+  },
+  "images": [
+   {
+    "file": "explore/run-41/links-scatter.png",
+    "type": "scatter",
+    "title": "Liaisons les plus fortes"
+   },
+   {
+    "file": "explore/run-41/links-density.png",
+    "type": "density",
+    "title": "Liaisons les plus fortes"
+   },
+   {
+    "file": "explore/run-41/links-heatmap.png",
+    "type": "heatmap",
+    "title": "Liaisons les plus fortes"
+   },
+   {
+    "file": "explore/run-41/links-bubble.png",
+    "type": "bubble",
+    "title": "Liaisons les plus fortes"
+   },
+   {
+    "file": "explore/run-41/links-boxplot.png",
+    "type": "boxplot",
+    "title": "Liaisons les plus fortes"
+   },
+   {
+    "file": "explore/run-41/links-cumulative.png",
+    "type": "cumulative",
+    "title": "Liaisons les plus fortes"
+   },
+   {
+    "file": "explore/run-41/links-ranking.png",
+    "type": "ranking",
+    "title": "Liaisons les plus fortes"
+   },
+   {
+    "file": "explore/run-41/best_by_chance-histogram.png",
+    "type": "histogram",
+    "title": "Meilleur score d'une recherche entière faite au hasard"
+   },
+   {
+    "file": "explore/run-41/best_by_chance-area.png",
+    "type": "area",
+    "title": "Meilleur score d'une recherche entière faite au hasard"
+   },
+   {
+    "file": "explore/run-41/best_by_chance-cumulative.png",
+    "type": "cumulative",
+    "title": "Meilleur score d'une recherche entière faite au hasard"
+   },
+   {
+    "file": "explore/run-41/letters-heatmap.png",
+    "type": "heatmap",
+    "title": "Lettre d'ouverture et part des lettres dans la sourate"
+   },
+   {
+    "file": "explore/run-41/letters-bubble.png",
+    "type": "bubble",
+    "title": "Lettre d'ouverture et part des lettres dans la sourate"
+   },
+   {
+    "file": "explore/run-41/letters-parallel.png",
+    "type": "parallel",
+    "title": "Lettre d'ouverture et part des lettres dans la sourate"
+   },
+   {
+    "file": "explore/run-41/letters-boxplot.png",
+    "type": "boxplot",
+    "title": "Lettre d'ouverture et part des lettres dans la sourate"
+   },
+   {
+    "file": "explore/run-41/letters-ranking.png",
+    "type": "ranking",
+    "title": "Lettre d'ouverture et part des lettres dans la sourate"
+   },
+   {
+    "file": "explore/run-41/scores_book_mentions-heatmap.png",
+    "type": "heatmap",
+    "title": "Mention du Livre : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_book_mentions-bars.png",
+    "type": "bars",
+    "title": "Mention du Livre : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_book_mentions-radar.png",
+    "type": "radar",
+    "title": "Mention du Livre : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_book_mentions-bubble.png",
+    "type": "bubble",
+    "title": "Mention du Livre : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_book_mentions-parallel.png",
+    "type": "parallel",
+    "title": "Mention du Livre : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_book_mentions-boxplot.png",
+    "type": "boxplot",
+    "title": "Mention du Livre : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_book_mentions-cumulative.png",
+    "type": "cumulative",
+    "title": "Mention du Livre : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_book_mentions-ranking.png",
+    "type": "ranking",
+    "title": "Mention du Livre : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_common_words-heatmap.png",
+    "type": "heatmap",
+    "title": "Part du mot : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_common_words-bubble.png",
+    "type": "bubble",
+    "title": "Part du mot : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_common_words-parallel.png",
+    "type": "parallel",
+    "title": "Part du mot : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_common_words-boxplot.png",
+    "type": "boxplot",
+    "title": "Part du mot : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_common_words-ranking.png",
+    "type": "ranking",
+    "title": "Part du mot : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_classes-heatmap.png",
+    "type": "heatmap",
+    "title": "Classe de lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_classes-bars.png",
+    "type": "bars",
+    "title": "Classe de lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_classes-radar.png",
+    "type": "radar",
+    "title": "Classe de lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_classes-bubble.png",
+    "type": "bubble",
+    "title": "Classe de lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_classes-parallel.png",
+    "type": "parallel",
+    "title": "Classe de lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_classes-boxplot.png",
+    "type": "boxplot",
+    "title": "Classe de lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_classes-cumulative.png",
+    "type": "cumulative",
+    "title": "Classe de lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_classes-ranking.png",
+    "type": "ranking",
+    "title": "Classe de lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_echo-heatmap.png",
+    "type": "heatmap",
+    "title": "Écho de lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_echo-bars.png",
+    "type": "bars",
+    "title": "Écho de lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_echo-radar.png",
+    "type": "radar",
+    "title": "Écho de lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_echo-bubble.png",
+    "type": "bubble",
+    "title": "Écho de lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_echo-parallel.png",
+    "type": "parallel",
+    "title": "Écho de lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_echo-boxplot.png",
+    "type": "boxplot",
+    "title": "Écho de lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_echo-cumulative.png",
+    "type": "cumulative",
+    "title": "Écho de lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_echo-ranking.png",
+    "type": "ranking",
+    "title": "Écho de lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_rate-heatmap.png",
+    "type": "heatmap",
+    "title": "Part de la lettre : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_rate-bubble.png",
+    "type": "bubble",
+    "title": "Part de la lettre : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_rate-parallel.png",
+    "type": "parallel",
+    "title": "Part de la lettre : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_rate-boxplot.png",
+    "type": "boxplot",
+    "title": "Part de la lettre : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_rate-ranking.png",
+    "type": "ranking",
+    "title": "Part de la lettre : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_variety-heatmap.png",
+    "type": "heatmap",
+    "title": "Variété des lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_variety-bars.png",
+    "type": "bars",
+    "title": "Variété des lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_variety-radar.png",
+    "type": "radar",
+    "title": "Variété des lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_variety-bubble.png",
+    "type": "bubble",
+    "title": "Variété des lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_variety-parallel.png",
+    "type": "parallel",
+    "title": "Variété des lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_variety-boxplot.png",
+    "type": "boxplot",
+    "title": "Variété des lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_variety-cumulative.png",
+    "type": "cumulative",
+    "title": "Variété des lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_letter_variety-ranking.png",
+    "type": "ranking",
+    "title": "Variété des lettres : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_place-heatmap.png",
+    "type": "heatmap",
+    "title": "Place : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_place-bars.png",
+    "type": "bars",
+    "title": "Place : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_place-radar.png",
+    "type": "radar",
+    "title": "Place : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_place-bubble.png",
+    "type": "bubble",
+    "title": "Place : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_place-parallel.png",
+    "type": "parallel",
+    "title": "Place : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_place-boxplot.png",
+    "type": "boxplot",
+    "title": "Place : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_place-cumulative.png",
+    "type": "cumulative",
+    "title": "Place : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_place-ranking.png",
+    "type": "ranking",
+    "title": "Place : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_rhyme-heatmap.png",
+    "type": "heatmap",
+    "title": "Fin de verset : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_rhyme-bubble.png",
+    "type": "bubble",
+    "title": "Fin de verset : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_rhyme-parallel.png",
+    "type": "parallel",
+    "title": "Fin de verset : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_rhyme-boxplot.png",
+    "type": "boxplot",
+    "title": "Fin de verset : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_rhyme-ranking.png",
+    "type": "ranking",
+    "title": "Fin de verset : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_size-heatmap.png",
+    "type": "heatmap",
+    "title": "Taille : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_size-bars.png",
+    "type": "bars",
+    "title": "Taille : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_size-radar.png",
+    "type": "radar",
+    "title": "Taille : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_size-bubble.png",
+    "type": "bubble",
+    "title": "Taille : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_size-parallel.png",
+    "type": "parallel",
+    "title": "Taille : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_size-boxplot.png",
+    "type": "boxplot",
+    "title": "Taille : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_size-cumulative.png",
+    "type": "cumulative",
+    "title": "Taille : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_size-ranking.png",
+    "type": "ranking",
+    "title": "Taille : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_themes-heatmap.png",
+    "type": "heatmap",
+    "title": "Thème : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_themes-bars.png",
+    "type": "bars",
+    "title": "Thème : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_themes-radar.png",
+    "type": "radar",
+    "title": "Thème : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_themes-bubble.png",
+    "type": "bubble",
+    "title": "Thème : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_themes-parallel.png",
+    "type": "parallel",
+    "title": "Thème : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_themes-boxplot.png",
+    "type": "boxplot",
+    "title": "Thème : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_themes-cumulative.png",
+    "type": "cumulative",
+    "title": "Thème : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_themes-ranking.png",
+    "type": "ranking",
+    "title": "Thème : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_verse_rhythm-heatmap.png",
+    "type": "heatmap",
+    "title": "Rythme des versets : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_verse_rhythm-bars.png",
+    "type": "bars",
+    "title": "Rythme des versets : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_verse_rhythm-radar.png",
+    "type": "radar",
+    "title": "Rythme des versets : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_verse_rhythm-bubble.png",
+    "type": "bubble",
+    "title": "Rythme des versets : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_verse_rhythm-parallel.png",
+    "type": "parallel",
+    "title": "Rythme des versets : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_verse_rhythm-boxplot.png",
+    "type": "boxplot",
+    "title": "Rythme des versets : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_verse_rhythm-cumulative.png",
+    "type": "cumulative",
+    "title": "Rythme des versets : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_verse_rhythm-ranking.png",
+    "type": "ranking",
+    "title": "Rythme des versets : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_verse_shape-heatmap.png",
+    "type": "heatmap",
+    "title": "Forme des versets : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_verse_shape-bars.png",
+    "type": "bars",
+    "title": "Forme des versets : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_verse_shape-radar.png",
+    "type": "radar",
+    "title": "Forme des versets : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_verse_shape-bubble.png",
+    "type": "bubble",
+    "title": "Forme des versets : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_verse_shape-parallel.png",
+    "type": "parallel",
+    "title": "Forme des versets : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_verse_shape-boxplot.png",
+    "type": "boxplot",
+    "title": "Forme des versets : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_verse_shape-cumulative.png",
+    "type": "cumulative",
+    "title": "Forme des versets : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_verse_shape-ranking.png",
+    "type": "ranking",
+    "title": "Forme des versets : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_verse_start-heatmap.png",
+    "type": "heatmap",
+    "title": "Début de verset : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_verse_start-bubble.png",
+    "type": "bubble",
+    "title": "Début de verset : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_verse_start-parallel.png",
+    "type": "parallel",
+    "title": "Début de verset : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_verse_start-boxplot.png",
+    "type": "boxplot",
+    "title": "Début de verset : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_verse_start-ranking.png",
+    "type": "ranking",
+    "title": "Début de verset : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_word_variety-heatmap.png",
+    "type": "heatmap",
+    "title": "Variété des mots : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_word_variety-bars.png",
+    "type": "bars",
+    "title": "Variété des mots : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_word_variety-radar.png",
+    "type": "radar",
+    "title": "Variété des mots : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_word_variety-bubble.png",
+    "type": "bubble",
+    "title": "Variété des mots : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_word_variety-parallel.png",
+    "type": "parallel",
+    "title": "Variété des mots : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_word_variety-boxplot.png",
+    "type": "boxplot",
+    "title": "Variété des mots : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_word_variety-cumulative.png",
+    "type": "cumulative",
+    "title": "Variété des mots : tous les scores"
+   },
+   {
+    "file": "explore/run-41/scores_word_variety-ranking.png",
+    "type": "ranking",
+    "title": "Variété des mots : tous les scores"
+   }
+  ]
+ },
+ {
+  "slug": "explore_check",
+  "title": "Contrôle de l'exploration",
+  "run_id": 36,
+  "finished_at": "2026-12-27T22:40:43.416+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala",
+   "trials": 100,
+   "draws": 199,
+   "min_letters": 1000
+  },
+  "images": [
+   {
+    "file": "explore_check/run-36/detection-bars.png",
+    "type": "bars",
+    "title": "Liaisons cachées retrouvées, selon la taille du groupe"
+   },
+   {
+    "file": "explore_check/run-36/detection-line.png",
+    "type": "line",
+    "title": "Liaisons cachées retrouvées, selon la taille du groupe"
+   },
+   {
+    "file": "explore_check/run-36/detection-radar.png",
+    "type": "radar",
+    "title": "Liaisons cachées retrouvées, selon la taille du groupe"
+   },
+   {
+    "file": "explore_check/run-36/detection-area.png",
+    "type": "area",
+    "title": "Liaisons cachées retrouvées, selon la taille du groupe"
+   },
+   {
+    "file": "explore_check/run-36/detection-step.png",
+    "type": "step",
+    "title": "Liaisons cachées retrouvées, selon la taille du groupe"
+   },
+   {
+    "file": "explore_check/run-36/detection-scatter.png",
+    "type": "scatter",
+    "title": "Liaisons cachées retrouvées, selon la taille du groupe"
+   },
+   {
+    "file": "explore_check/run-36/detection-heatmap.png",
+    "type": "heatmap",
+    "title": "Liaisons cachées retrouvées, selon la taille du groupe"
+   },
+   {
+    "file": "explore_check/run-36/detection-boxplot.png",
+    "type": "boxplot",
+    "title": "Liaisons cachées retrouvées, selon la taille du groupe"
+   },
+   {
+    "file": "explore_check/run-36/detection-cumulative.png",
+    "type": "cumulative",
+    "title": "Liaisons cachées retrouvées, selon la taille du groupe"
+   },
+   {
+    "file": "explore_check/run-36/detection-ranking.png",
+    "type": "ranking",
+    "title": "Liaisons cachées retrouvées, selon la taille du groupe"
+   }
+  ]
+ },
+ {
+  "slug": "length_and_frequency",
+  "title": "Part d'une lettre selon la longueur de la sourate",
+  "run_id": 19,
+  "finished_at": "2026-12-27T11:04:43.440+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala",
+   "letter": "ق"
+  },
+  "images": [
+   {
+    "file": "length_and_frequency/run-19/surahs-scatter.png",
+    "type": "scatter",
+    "title": "Part de ق et longueur de la sourate"
+   },
+   {
+    "file": "length_and_frequency/run-19/surahs-density.png",
+    "type": "density",
+    "title": "Part de ق et longueur de la sourate"
+   },
+   {
+    "file": "length_and_frequency/run-19/surahs-boxplot.png",
+    "type": "boxplot",
+    "title": "Part de ق et longueur de la sourate"
+   },
+   {
+    "file": "length_and_frequency/run-19/surahs-cumulative.png",
+    "type": "cumulative",
+    "title": "Part de ق et longueur de la sourate"
+   },
+   {
+    "file": "length_and_frequency/run-19/surahs-ranking.png",
+    "type": "ranking",
+    "title": "Part de ق et longueur de la sourate"
+   }
+  ]
+ },
+ {
+  "slug": "letter_choice",
+  "title": "Choix des lettres : pourquoi ces 14 parmi les 28 ?",
+  "run_id": 46,
+  "finished_at": "2026-12-27T22:47:21.160+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala",
+   "draws": 20000
+  },
+  "images": [
+   {
+    "file": "letter_choice/run-46/classes-bars.png",
+    "type": "bars",
+    "title": "Partage de chaque classe de lettres"
+   },
+   {
+    "file": "letter_choice/run-46/classes-radar.png",
+    "type": "radar",
+    "title": "Partage de chaque classe de lettres, en radar"
+   },
+   {
+    "file": "letter_choice/run-46/classes-heatmap.png",
+    "type": "heatmap",
+    "title": "Partage de chaque classe de lettres"
+   },
+   {
+    "file": "letter_choice/run-46/classes-boxplot.png",
+    "type": "boxplot",
+    "title": "Partage de chaque classe de lettres"
+   },
+   {
+    "file": "letter_choice/run-46/classes-cumulative.png",
+    "type": "cumulative",
+    "title": "Partage de chaque classe de lettres"
+   },
+   {
+    "file": "letter_choice/run-46/classes-ranking.png",
+    "type": "ranking",
+    "title": "Partage de chaque classe de lettres"
+   },
+   {
+    "file": "letter_choice/run-46/imbalance-histogram.png",
+    "type": "histogram",
+    "title": "Écart total à la moitié, avec 14 lettres au hasard"
+   },
+   {
+    "file": "letter_choice/run-46/imbalance-area.png",
+    "type": "area",
+    "title": "Écart total à la moitié, avec 14 lettres au hasard"
+   },
+   {
+    "file": "letter_choice/run-46/imbalance-cumulative.png",
+    "type": "cumulative",
+    "title": "Écart total à la moitié, avec 14 lettres au hasard"
+   },
+   {
+    "file": "letter_choice/run-46/properties-pairs.png",
+    "type": "pairs",
+    "title": "Les 14 lettres face aux 14 autres"
+   },
+   {
+    "file": "letter_choice/run-46/properties-parallel.png",
+    "type": "parallel",
+    "title": "Les 14 lettres face aux 14 autres"
+   },
+   {
+    "file": "letter_choice/run-46/frequency-scatter.png",
+    "type": "scatter",
+    "title": "Les 28 lettres : fréquence et place en début de mot"
+   },
+   {
+    "file": "letter_choice/run-46/frequency-boxplot.png",
+    "type": "boxplot",
+    "title": "Les 28 lettres : fréquence et place en début de mot"
+   },
+   {
+    "file": "letter_choice/run-46/frequency-cumulative.png",
+    "type": "cumulative",
+    "title": "Les 28 lettres : fréquence et place en début de mot"
+   },
+   {
+    "file": "letter_choice/run-46/frequency-ranking.png",
+    "type": "ranking",
+    "title": "Les 28 lettres : fréquence et place en début de mot"
+   },
+   {
+    "file": "letter_choice/run-46/profile-heatmap.png",
+    "type": "heatmap",
+    "title": "Propriétés des 28 lettres, en écarts-types"
+   },
+   {
+    "file": "letter_choice/run-46/profile-bubble.png",
+    "type": "bubble",
+    "title": "Propriétés des 28 lettres, en écarts-types"
+   },
+   {
+    "file": "letter_choice/run-46/profile-parallel.png",
+    "type": "parallel",
+    "title": "Propriétés des 28 lettres, en parallèle"
+   },
+   {
+    "file": "letter_choice/run-46/profile-boxplot.png",
+    "type": "boxplot",
+    "title": "Propriétés des 28 lettres, en écarts-types"
+   },
+   {
+    "file": "letter_choice/run-46/profile-ranking.png",
+    "type": "ranking",
+    "title": "Propriétés des 28 lettres, en écarts-types"
+   },
+   {
+    "file": "letter_choice/run-46/best_by_chance-histogram.png",
+    "type": "histogram",
+    "title": "Meilleur score de propriété, avec 14 lettres au hasard"
+   },
+   {
+    "file": "letter_choice/run-46/best_by_chance-area.png",
+    "type": "area",
+    "title": "Meilleur score de propriété, avec 14 lettres au hasard"
+   },
+   {
+    "file": "letter_choice/run-46/best_by_chance-cumulative.png",
+    "type": "cumulative",
+    "title": "Meilleur score de propriété, avec 14 lettres au hasard"
+   }
+  ]
+ },
+ {
+  "slug": "letter_permutation",
+  "title": "Une lettre d'ouverture est-elle plus fréquente dans ses sourates ?",
+  "run_id": 14,
+  "finished_at": "2026-12-27T09:18:12.147+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala",
+   "letter": "ق",
+   "draws": 10000
+  },
+  "images": [
+   {
+    "file": "letter_permutation/run-14/gaps-histogram.png",
+    "type": "histogram",
+    "title": "Écart obtenu au hasard pour ق"
+   },
+   {
+    "file": "letter_permutation/run-14/gaps-area.png",
+    "type": "area",
+    "title": "Écart obtenu au hasard pour ق"
+   },
+   {
+    "file": "letter_permutation/run-14/gaps-cumulative.png",
+    "type": "cumulative",
+    "title": "Écart obtenu au hasard pour ق"
+   }
+  ]
+ },
+ {
+  "slug": "letter_permutation",
+  "title": "Une lettre d'ouverture est-elle plus fréquente dans ses sourates ?",
+  "run_id": 8,
+  "finished_at": "2026-12-27T09:14:03.068+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-separate.no-dagger.marbuta-ta.no-basmala",
+   "letter": "ن",
+   "draws": 2000
+  },
+  "images": [
+   {
+    "file": "letter_permutation/run-8/gaps-histogram.png",
+    "type": "histogram",
+    "title": "Gap obtained by chance for ن"
+   },
+   {
+    "file": "letter_permutation/run-8/gaps-area.png",
+    "type": "area",
+    "title": "Gap obtained by chance for ن"
+   },
+   {
+    "file": "letter_permutation/run-8/gaps-cumulative.png",
+    "type": "cumulative",
+    "title": "Gap obtained by chance for ن"
+   }
+  ]
+ },
+ {
+  "slug": "letter_position",
+  "title": "Position : les lettres d'ouverture se concentrent-elles au début ?",
+  "run_id": 39,
+  "finished_at": "2026-12-27T22:41:29.976+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala",
+   "draws": 10000
+  },
+  "images": [
+   {
+    "file": "letter_position/run-39/slices-heatmap.png",
+    "type": "heatmap",
+    "title": "Écart des lettres d'ouverture, tranche par tranche"
+   },
+   {
+    "file": "letter_position/run-39/slices-bubble.png",
+    "type": "bubble",
+    "title": "Écart des lettres d'ouverture, tranche par tranche"
+   },
+   {
+    "file": "letter_position/run-39/slices-parallel.png",
+    "type": "parallel",
+    "title": "Écart des lettres d'ouverture, tranche par tranche"
+   },
+   {
+    "file": "letter_position/run-39/slices-boxplot.png",
+    "type": "boxplot",
+    "title": "Écart des lettres d'ouverture, tranche par tranche"
+   },
+   {
+    "file": "letter_position/run-39/slices-ranking.png",
+    "type": "ranking",
+    "title": "Écart des lettres d'ouverture, tranche par tranche"
+   },
+   {
+    "file": "letter_position/run-39/average-bars.png",
+    "type": "bars",
+    "title": "Écart moyen selon la position dans la sourate"
+   },
+   {
+    "file": "letter_position/run-39/average-line.png",
+    "type": "line",
+    "title": "Écart moyen selon la position dans la sourate"
+   },
+   {
+    "file": "letter_position/run-39/average-radar.png",
+    "type": "radar",
+    "title": "Écart moyen selon la position dans la sourate"
+   },
+   {
+    "file": "letter_position/run-39/average-area.png",
+    "type": "area",
+    "title": "Écart moyen selon la position, en aires"
+   },
+   {
+    "file": "letter_position/run-39/average-step.png",
+    "type": "step",
+    "title": "Écart moyen selon la position dans la sourate"
+   },
+   {
+    "file": "letter_position/run-39/average-heatmap.png",
+    "type": "heatmap",
+    "title": "Écart moyen selon la position dans la sourate"
+   },
+   {
+    "file": "letter_position/run-39/average-boxplot.png",
+    "type": "boxplot",
+    "title": "Écart moyen selon la position dans la sourate"
+   },
+   {
+    "file": "letter_position/run-39/average-cumulative.png",
+    "type": "cumulative",
+    "title": "Écart moyen selon la position dans la sourate"
+   },
+   {
+    "file": "letter_position/run-39/average-ranking.png",
+    "type": "ranking",
+    "title": "Écart moyen selon la position dans la sourate"
+   },
+   {
+    "file": "letter_position/run-39/scores-histogram.png",
+    "type": "histogram",
+    "title": "Score obtenu en déplaçant les ouvertures au hasard"
+   },
+   {
+    "file": "letter_position/run-39/scores-area.png",
+    "type": "area",
+    "title": "Score obtenu en déplaçant les ouvertures au hasard"
+   },
+   {
+    "file": "letter_position/run-39/scores-cumulative.png",
+    "type": "cumulative",
+    "title": "Score obtenu en déplaçant les ouvertures au hasard"
+   }
+  ]
+ },
+ {
+  "slug": "letter_profile",
+  "title": "Profil des lettres d'ouverture dans les 29 sourates",
+  "run_id": 15,
+  "finished_at": "2026-12-27T09:18:14.284+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala"
+  },
+  "images": [
+   {
+    "file": "letter_profile/run-15/ratios-heatmap.png",
+    "type": "heatmap",
+    "title": "Part de la lettre, rapportée à sa moyenne"
+   },
+   {
+    "file": "letter_profile/run-15/ratios-bubble.png",
+    "type": "bubble",
+    "title": "Part de la lettre, rapportée à sa moyenne"
+   },
+   {
+    "file": "letter_profile/run-15/ratios-boxplot.png",
+    "type": "boxplot",
+    "title": "Part de la lettre, rapportée à sa moyenne"
+   },
+   {
+    "file": "letter_profile/run-15/ratios-ranking.png",
+    "type": "ranking",
+    "title": "Part de la lettre, rapportée à sa moyenne"
+   }
+  ]
+ },
+ {
+  "slug": "link_detail",
+  "title": "Examen d'une liaison",
+  "run_id": 24,
+  "finished_at": "2026-12-27T12:21:22.758+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala",
+   "group": "any",
+   "feature": "book_mentions:trois premiers versets",
+   "draws": 5000,
+   "min_letters": 1000
+  },
+  "images": [
+   {
+    "file": "link_detail/run-24/values-bars.png",
+    "type": "bars",
+    "title": "Mention du Livre : trois premiers versets"
+   },
+   {
+    "file": "link_detail/run-24/values-line.png",
+    "type": "line",
+    "title": "Mention du Livre : trois premiers versets"
+   },
+   {
+    "file": "link_detail/run-24/values-area.png",
+    "type": "area",
+    "title": "Mention du Livre : trois premiers versets"
+   },
+   {
+    "file": "link_detail/run-24/values-step.png",
+    "type": "step",
+    "title": "Mention du Livre : trois premiers versets"
+   },
+   {
+    "file": "link_detail/run-24/values-scatter.png",
+    "type": "scatter",
+    "title": "Mention du Livre : trois premiers versets"
+   },
+   {
+    "file": "link_detail/run-24/values-heatmap.png",
+    "type": "heatmap",
+    "title": "Mention du Livre : trois premiers versets"
+   },
+   {
+    "file": "link_detail/run-24/values-boxplot.png",
+    "type": "boxplot",
+    "title": "Mention du Livre : trois premiers versets"
+   },
+   {
+    "file": "link_detail/run-24/values-cumulative.png",
+    "type": "cumulative",
+    "title": "Mention du Livre : trois premiers versets"
+   },
+   {
+    "file": "link_detail/run-24/values-ranking.png",
+    "type": "ranking",
+    "title": "Mention du Livre : trois premiers versets"
+   },
+   {
+    "file": "link_detail/run-24/length-scatter.png",
+    "type": "scatter",
+    "title": "Selon la longueur de la sourate"
+   },
+   {
+    "file": "link_detail/run-24/length-density.png",
+    "type": "density",
+    "title": "Selon la longueur de la sourate"
+   },
+   {
+    "file": "link_detail/run-24/length-boxplot.png",
+    "type": "boxplot",
+    "title": "Selon la longueur de la sourate"
+   },
+   {
+    "file": "link_detail/run-24/length-cumulative.png",
+    "type": "cumulative",
+    "title": "Selon la longueur de la sourate"
+   },
+   {
+    "file": "link_detail/run-24/length-ranking.png",
+    "type": "ranking",
+    "title": "Selon la longueur de la sourate"
+   },
+   {
+    "file": "link_detail/run-24/scores-histogram.png",
+    "type": "histogram",
+    "title": "Score obtenu en déplaçant les ouvertures au hasard"
+   },
+   {
+    "file": "link_detail/run-24/scores-area.png",
+    "type": "area",
+    "title": "Score obtenu en déplaçant les ouvertures au hasard"
+   },
+   {
+    "file": "link_detail/run-24/scores-cumulative.png",
+    "type": "cumulative",
+    "title": "Score obtenu en déplaçant les ouvertures au hasard"
+   }
+  ]
+ },
+ {
+  "slug": "nature_check",
+  "title": "Contrôle des recherches sur la nature",
+  "run_id": 25,
+  "finished_at": "2026-12-27T13:10:35.709+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala",
+   "trials": 200,
+   "draws": 199
+  },
+  "images": [
+   {
+    "file": "nature_check/run-25/detection-bars.png",
+    "type": "bars",
+    "title": "Liaisons cachées retrouvées"
+   },
+   {
+    "file": "nature_check/run-25/detection-line.png",
+    "type": "line",
+    "title": "Liaisons cachées retrouvées"
+   },
+   {
+    "file": "nature_check/run-25/detection-radar.png",
+    "type": "radar",
+    "title": "Liaisons cachées retrouvées"
+   },
+   {
+    "file": "nature_check/run-25/detection-area.png",
+    "type": "area",
+    "title": "Liaisons cachées retrouvées"
+   },
+   {
+    "file": "nature_check/run-25/detection-step.png",
+    "type": "step",
+    "title": "Liaisons cachées retrouvées"
+   },
+   {
+    "file": "nature_check/run-25/detection-scatter.png",
+    "type": "scatter",
+    "title": "Liaisons cachées retrouvées"
+   },
+   {
+    "file": "nature_check/run-25/detection-heatmap.png",
+    "type": "heatmap",
+    "title": "Liaisons cachées retrouvées"
+   },
+   {
+    "file": "nature_check/run-25/detection-boxplot.png",
+    "type": "boxplot",
+    "title": "Liaisons cachées retrouvées"
+   },
+   {
+    "file": "nature_check/run-25/detection-cumulative.png",
+    "type": "cumulative",
+    "title": "Liaisons cachées retrouvées"
+   },
+   {
+    "file": "nature_check/run-25/detection-ranking.png",
+    "type": "ranking",
+    "title": "Liaisons cachées retrouvées"
+   }
+  ]
+ },
+ {
+  "slug": "nature_constants",
+  "title": "Nature : nombres tirés des lettres et constantes physiques",
+  "run_id": 29,
+  "finished_at": "2026-12-27T13:12:05.282+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala",
+   "draws": 10000
+  },
+  "images": [
+   {
+    "file": "nature_constants/run-29/summary-pairs.png",
+    "type": "pairs",
+    "title": "Les lettres font-elles mieux que le hasard ?"
+   },
+   {
+    "file": "nature_constants/run-29/summary-parallel.png",
+    "type": "parallel",
+    "title": "Les lettres font-elles mieux que le hasard ?"
+   },
+   {
+    "file": "nature_constants/run-29/matches-pairs.png",
+    "type": "pairs",
+    "title": "Coïncidences les plus précises"
+   },
+   {
+    "file": "nature_constants/run-29/close_by_chance-histogram.png",
+    "type": "histogram",
+    "title": "Constantes approchées par un rapport, avec d'autres lettres"
+   },
+   {
+    "file": "nature_constants/run-29/close_by_chance-area.png",
+    "type": "area",
+    "title": "Constantes approchées par un rapport, avec d'autres lettres"
+   },
+   {
+    "file": "nature_constants/run-29/close_by_chance-cumulative.png",
+    "type": "cumulative",
+    "title": "Constantes approchées par un rapport, avec d'autres lettres"
+   }
+  ]
+ },
+ {
+  "slug": "nature_letters",
+  "title": "Nature : les 14 lettres parmi les 28, éléments, étoiles et ciel",
+  "run_id": 43,
+  "finished_at": "2026-12-27T22:41:40.282+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala",
+   "draws": 10000
+  },
+  "images": [
+   {
+    "file": "nature_letters/run-43/links-pairs.png",
+    "type": "pairs",
+    "title": "Liaisons les plus fortes"
+   },
+   {
+    "file": "nature_letters/run-43/links-parallel.png",
+    "type": "parallel",
+    "title": "Liaisons les plus fortes"
+   },
+   {
+    "file": "nature_letters/run-43/scores-heatmap.png",
+    "type": "heatmap",
+    "title": "Tous les scores"
+   },
+   {
+    "file": "nature_letters/run-43/scores-bubble.png",
+    "type": "bubble",
+    "title": "Tous les scores"
+   },
+   {
+    "file": "nature_letters/run-43/scores-parallel.png",
+    "type": "parallel",
+    "title": "Tous les scores"
+   },
+   {
+    "file": "nature_letters/run-43/scores-boxplot.png",
+    "type": "boxplot",
+    "title": "Tous les scores"
+   },
+   {
+    "file": "nature_letters/run-43/scores-cumulative.png",
+    "type": "cumulative",
+    "title": "Tous les scores"
+   },
+   {
+    "file": "nature_letters/run-43/scores-ranking.png",
+    "type": "ranking",
+    "title": "Tous les scores"
+   },
+   {
+    "file": "nature_letters/run-43/best_by_chance-histogram.png",
+    "type": "histogram",
+    "title": "Meilleur score d'une recherche entière faite au hasard"
+   },
+   {
+    "file": "nature_letters/run-43/best_by_chance-area.png",
+    "type": "area",
+    "title": "Meilleur score d'une recherche entière faite au hasard"
+   },
+   {
+    "file": "nature_letters/run-43/best_by_chance-cumulative.png",
+    "type": "cumulative",
+    "title": "Meilleur score d'une recherche entière faite au hasard"
+   }
+  ]
+ },
+ {
+  "slug": "nature_surahs",
+  "title": "Nature : ouvertures des sourates, éléments, étoiles et astres",
+  "run_id": 42,
+  "finished_at": "2026-12-27T22:41:38.206+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala",
+   "draws": 10000
+  },
+  "images": [
+   {
+    "file": "nature_surahs/run-42/links-pairs.png",
+    "type": "pairs",
+    "title": "Liaisons les plus fortes"
+   },
+   {
+    "file": "nature_surahs/run-42/links-parallel.png",
+    "type": "parallel",
+    "title": "Liaisons les plus fortes"
+   },
+   {
+    "file": "nature_surahs/run-42/scores-heatmap.png",
+    "type": "heatmap",
+    "title": "Tous les scores"
+   },
+   {
+    "file": "nature_surahs/run-42/scores-parallel.png",
+    "type": "parallel",
+    "title": "Tous les scores"
+   },
+   {
+    "file": "nature_surahs/run-42/scores-boxplot.png",
+    "type": "boxplot",
+    "title": "Tous les scores"
+   },
+   {
+    "file": "nature_surahs/run-42/scores-ranking.png",
+    "type": "ranking",
+    "title": "Tous les scores"
+   },
+   {
+    "file": "nature_surahs/run-42/best_by_chance-histogram.png",
+    "type": "histogram",
+    "title": "Meilleur score d'une recherche entière faite au hasard"
+   },
+   {
+    "file": "nature_surahs/run-42/best_by_chance-area.png",
+    "type": "area",
+    "title": "Meilleur score d'une recherche entière faite au hasard"
+   },
+   {
+    "file": "nature_surahs/run-42/best_by_chance-cumulative.png",
+    "type": "cumulative",
+    "title": "Meilleur score d'une recherche entière faite au hasard"
+   }
+  ]
+ },
+ {
+  "slug": "own_letters",
+  "title": "Lettres propres : une sourate contient-elle plus de ses propres lettres ?",
+  "run_id": 45,
+  "finished_at": "2026-12-27T22:44:11.629+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala",
+   "draws": 10000,
+   "every_convention": true
+  },
+  "images": [
+   {
+    "file": "own_letters/run-45/by_letter-heatmap.png",
+    "type": "heatmap",
+    "title": "Écart moyen de chaque lettre, selon la lettre d'ouverture"
+   },
+   {
+    "file": "own_letters/run-45/by_letter-bubble.png",
+    "type": "bubble",
+    "title": "Écart moyen de chaque lettre, selon la lettre d'ouverture"
+   },
+   {
+    "file": "own_letters/run-45/by_letter-parallel.png",
+    "type": "parallel",
+    "title": "Écart moyen de chaque lettre, selon la lettre d'ouverture"
+   },
+   {
+    "file": "own_letters/run-45/by_letter-boxplot.png",
+    "type": "boxplot",
+    "title": "Écart moyen de chaque lettre, selon la lettre d'ouverture"
+   },
+   {
+    "file": "own_letters/run-45/by_letter-ranking.png",
+    "type": "ranking",
+    "title": "Écart moyen de chaque lettre, selon la lettre d'ouverture"
+   },
+   {
+    "file": "own_letters/run-45/pairs-scatter.png",
+    "type": "scatter",
+    "title": "Part de la lettre dans sa sourate, face aux autres sourates"
+   },
+   {
+    "file": "own_letters/run-45/pairs-density.png",
+    "type": "density",
+    "title": "Part de la lettre dans sa sourate, face aux autres sourates"
+   },
+   {
+    "file": "own_letters/run-45/pairs-boxplot.png",
+    "type": "boxplot",
+    "title": "Part de la lettre dans sa sourate, face aux autres sourates"
+   },
+   {
+    "file": "own_letters/run-45/pairs-cumulative.png",
+    "type": "cumulative",
+    "title": "Part de la lettre dans sa sourate, face aux autres sourates"
+   },
+   {
+    "file": "own_letters/run-45/pairs-ranking.png",
+    "type": "ranking",
+    "title": "Part de la lettre dans sa sourate, face aux autres sourates"
+   },
+   {
+    "file": "own_letters/run-45/deviations-scatter.png",
+    "type": "scatter",
+    "title": "Écart des lettres dans les 29 sourates"
+   },
+   {
+    "file": "own_letters/run-45/deviations-density.png",
+    "type": "density",
+    "title": "Écart des lettres, sourate par sourate"
+   },
+   {
+    "file": "own_letters/run-45/deviations-boxplot.png",
+    "type": "boxplot",
+    "title": "Écart des lettres dans les 29 sourates"
+   },
+   {
+    "file": "own_letters/run-45/deviations-cumulative.png",
+    "type": "cumulative",
+    "title": "Écart des lettres dans les 29 sourates"
+   },
+   {
+    "file": "own_letters/run-45/deviations-ranking.png",
+    "type": "ranking",
+    "title": "Écart des lettres dans les 29 sourates"
+   },
+   {
+    "file": "own_letters/run-45/own_deviation-bars.png",
+    "type": "bars",
+    "title": "Écart moyen de la lettre dans les sourates qu'elle ouvre"
+   },
+   {
+    "file": "own_letters/run-45/own_deviation-radar.png",
+    "type": "radar",
+    "title": "Écart moyen de la lettre dans les sourates qu'elle ouvre"
+   },
+   {
+    "file": "own_letters/run-45/own_deviation-boxplot.png",
+    "type": "boxplot",
+    "title": "Écart moyen de la lettre dans les sourates qu'elle ouvre"
+   },
+   {
+    "file": "own_letters/run-45/own_deviation-cumulative.png",
+    "type": "cumulative",
+    "title": "Écart moyen de la lettre dans les sourates qu'elle ouvre"
+   },
+   {
+    "file": "own_letters/run-45/own_deviation-ranking.png",
+    "type": "ranking",
+    "title": "Écart moyen de la lettre dans les sourates qu'elle ouvre"
+   },
+   {
+    "file": "own_letters/run-45/scores-histogram.png",
+    "type": "histogram",
+    "title": "Score obtenu en déplaçant les ouvertures au hasard"
+   },
+   {
+    "file": "own_letters/run-45/scores-area.png",
+    "type": "area",
+    "title": "Score obtenu en déplaçant les ouvertures au hasard"
+   },
+   {
+    "file": "own_letters/run-45/scores-cumulative.png",
+    "type": "cumulative",
+    "title": "Score obtenu en déplaçant les ouvertures au hasard"
+   }
+  ]
+ },
+ {
+  "slug": "own_letters_check",
+  "title": "Contrôle des tests sur les lettres propres et la ressemblance",
+  "run_id": 35,
+  "finished_at": "2026-12-27T22:40:31.040+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala",
+   "trials": 200,
+   "draws": 199
+  },
+  "images": [
+   {
+    "file": "own_letters_check/run-35/detection-bars.png",
+    "type": "bars",
+    "title": "Effets cachés retrouvés"
+   },
+   {
+    "file": "own_letters_check/run-35/detection-line.png",
+    "type": "line",
+    "title": "Effets cachés retrouvés"
+   },
+   {
+    "file": "own_letters_check/run-35/detection-radar.png",
+    "type": "radar",
+    "title": "Effets cachés retrouvés"
+   },
+   {
+    "file": "own_letters_check/run-35/detection-area.png",
+    "type": "area",
+    "title": "Effets cachés retrouvés"
+   },
+   {
+    "file": "own_letters_check/run-35/detection-step.png",
+    "type": "step",
+    "title": "Effets cachés retrouvés"
+   },
+   {
+    "file": "own_letters_check/run-35/detection-scatter.png",
+    "type": "scatter",
+    "title": "Effets cachés retrouvés"
+   },
+   {
+    "file": "own_letters_check/run-35/detection-heatmap.png",
+    "type": "heatmap",
+    "title": "Effets cachés retrouvés"
+   },
+   {
+    "file": "own_letters_check/run-35/detection-boxplot.png",
+    "type": "boxplot",
+    "title": "Effets cachés retrouvés"
+   },
+   {
+    "file": "own_letters_check/run-35/detection-cumulative.png",
+    "type": "cumulative",
+    "title": "Effets cachés retrouvés"
+   },
+   {
+    "file": "own_letters_check/run-35/detection-ranking.png",
+    "type": "ranking",
+    "title": "Effets cachés retrouvés"
+   }
+  ]
+ },
+ {
+  "slug": "profile_similarity",
+  "title": "Ressemblance : mêmes ouvertures, mêmes profils de lettres ?",
+  "run_id": 38,
+  "finished_at": "2026-12-27T22:41:28.655+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala",
+   "draws": 5000,
+   "every_convention": true
+  },
+  "images": [
+   {
+    "file": "profile_similarity/run-38/map-scatter.png",
+    "type": "scatter",
+    "title": "Carte des sourates selon leur profil de lettres"
+   },
+   {
+    "file": "profile_similarity/run-38/map-density.png",
+    "type": "density",
+    "title": "Carte des sourates selon leur profil de lettres"
+   },
+   {
+    "file": "profile_similarity/run-38/map-boxplot.png",
+    "type": "boxplot",
+    "title": "Carte des sourates selon leur profil de lettres"
+   },
+   {
+    "file": "profile_similarity/run-38/map-cumulative.png",
+    "type": "cumulative",
+    "title": "Carte des sourates selon leur profil de lettres"
+   },
+   {
+    "file": "profile_similarity/run-38/map-ranking.png",
+    "type": "ranking",
+    "title": "Carte des sourates selon leur profil de lettres"
+   },
+   {
+    "file": "profile_similarity/run-38/similarity-heatmap.png",
+    "type": "heatmap",
+    "title": "Ressemblance des 29 sourates à lettres"
+   },
+   {
+    "file": "profile_similarity/run-38/similarity-bubble.png",
+    "type": "bubble",
+    "title": "Ressemblance des 29 sourates à lettres"
+   },
+   {
+    "file": "profile_similarity/run-38/similarity-boxplot.png",
+    "type": "boxplot",
+    "title": "Ressemblance des 29 sourates à lettres"
+   },
+   {
+    "file": "profile_similarity/run-38/similarity-ranking.png",
+    "type": "ranking",
+    "title": "Ressemblance des 29 sourates à lettres"
+   },
+   {
+    "file": "profile_similarity/run-38/pairs-scatter.png",
+    "type": "scatter",
+    "title": "Lettres partagées et ressemblance des profils"
+   },
+   {
+    "file": "profile_similarity/run-38/pairs-density.png",
+    "type": "density",
+    "title": "Ressemblance selon les lettres partagées"
+   },
+   {
+    "file": "profile_similarity/run-38/pairs-boxplot.png",
+    "type": "boxplot",
+    "title": "Ressemblance selon les lettres partagées"
+   },
+   {
+    "file": "profile_similarity/run-38/pairs-cumulative.png",
+    "type": "cumulative",
+    "title": "Ressemblance selon les lettres partagées"
+   },
+   {
+    "file": "profile_similarity/run-38/pairs-ranking.png",
+    "type": "ranking",
+    "title": "Ressemblance selon les lettres partagées"
+   },
+   {
+    "file": "profile_similarity/run-38/closest-network.png",
+    "type": "network",
+    "title": "Les 40 paires les plus ressemblantes"
+   },
+   {
+    "file": "profile_similarity/run-38/closest-chord.png",
+    "type": "chord",
+    "title": "Les 40 paires les plus ressemblantes, en cordes"
+   },
+   {
+    "file": "profile_similarity/run-38/closest-heatmap.png",
+    "type": "heatmap",
+    "title": "Les 40 paires les plus ressemblantes"
+   },
+   {
+    "file": "profile_similarity/run-38/closest-bubble.png",
+    "type": "bubble",
+    "title": "Les 40 paires les plus ressemblantes"
+   },
+   {
+    "file": "profile_similarity/run-38/closest-ranking.png",
+    "type": "ranking",
+    "title": "Les 40 paires les plus ressemblantes"
+   },
+   {
+    "file": "profile_similarity/run-38/scores-histogram.png",
+    "type": "histogram",
+    "title": "Score obtenu en déplaçant les ouvertures au hasard"
+   },
+   {
+    "file": "profile_similarity/run-38/scores-area.png",
+    "type": "area",
+    "title": "Score obtenu en déplaçant les ouvertures au hasard"
+   },
+   {
+    "file": "profile_similarity/run-38/scores-cumulative.png",
+    "type": "cumulative",
+    "title": "Score obtenu en déplaçant les ouvertures au hasard"
+   }
+  ]
+ },
+ {
+  "slug": "qaf_frequency",
+  "title": "Fréquence du ق par sourate",
+  "run_id": 18,
+  "finished_at": "2026-12-27T11:04:42.513+00:00",
+  "parameters": {
+   "convention": "hafs-uthmani.hamza-seat.no-dagger.marbuta-ta.no-basmala"
+  },
+  "images": [
+   {
+    "file": "qaf_frequency/run-18/rate-bars.png",
+    "type": "bars",
+    "title": "Part du ق par sourate"
+   },
+   {
+    "file": "qaf_frequency/run-18/rate-line.png",
+    "type": "line",
+    "title": "Part du ق par sourate"
+   },
+   {
+    "file": "qaf_frequency/run-18/rate-area.png",
+    "type": "area",
+    "title": "Part du ق par sourate"
+   },
+   {
+    "file": "qaf_frequency/run-18/rate-step.png",
+    "type": "step",
+    "title": "Part du ق par sourate"
+   },
+   {
+    "file": "qaf_frequency/run-18/rate-scatter.png",
+    "type": "scatter",
+    "title": "Part du ق par sourate"
+   },
+   {
+    "file": "qaf_frequency/run-18/rate-heatmap.png",
+    "type": "heatmap",
+    "title": "Part du ق par sourate"
+   },
+   {
+    "file": "qaf_frequency/run-18/rate-boxplot.png",
+    "type": "boxplot",
+    "title": "Part du ق par sourate"
+   },
+   {
+    "file": "qaf_frequency/run-18/rate-cumulative.png",
+    "type": "cumulative",
+    "title": "Part du ق par sourate"
+   },
+   {
+    "file": "qaf_frequency/run-18/rate-ranking.png",
+    "type": "ranking",
+    "title": "Part du ق par sourate"
+   }
+  ]
+ }
+]

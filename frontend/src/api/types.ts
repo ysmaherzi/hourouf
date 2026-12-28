@@ -175,6 +175,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/images": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Images */
+        get: operations["list_images"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/conventions": {
         parameters: {
             query?: never;
@@ -333,6 +350,23 @@ export interface components {
             format: "distribution";
             data: components["schemas"]["DistributionData"];
         };
+        /** DrawnRun */
+        DrawnRun: {
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+            /** Run Id */
+            run_id: number;
+            /** Finished At */
+            finished_at: string | null;
+            /** Parameters */
+            parameters: {
+                [key: string]: string | number | boolean;
+            };
+            /** Images */
+            images: components["schemas"]["ImageOut"][];
+        };
         /** FeatureOut */
         FeatureOut: {
             /** Slug */
@@ -381,10 +415,29 @@ export interface components {
             /** P Corrected */
             p_corrected: number;
         };
+        /** Gallery */
+        Gallery: {
+            /** Version */
+            version: number;
+            /** Runs */
+            runs: components["schemas"]["DrawnRun"][];
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** ImageOut */
+        ImageOut: {
+            /** File */
+            file: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "bars" | "line" | "radar" | "histogram" | "heatmap" | "scatter" | "network" | "table" | "passages" | "links" | "area" | "step" | "boxplot" | "cumulative" | "ranking" | "parallel" | "bubble" | "density" | "pairs" | "chord";
+            /** Title */
+            title: string;
         };
         /** LeadDetail */
         LeadDetail: {
@@ -1191,6 +1244,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_images: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Gallery"];
                 };
             };
         };

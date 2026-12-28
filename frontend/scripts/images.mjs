@@ -64,7 +64,7 @@ ${inside}</svg>`
 }
 
 // Only this script writes in the folder: anything else stops it before deleting.
-const known = /^(index\.html|\.DS_Store|[a-z0-9_]+)$/
+const known = /^(index\.html|images\.json|\.DS_Store|[a-z0-9_]+)$/
 const present = await readdir(target).catch(() => [])
 const foreign = present.filter((name) => !known.test(name))
 if (foreign.length) throw new Error(`unexpected files in ${target}: ${foreign.join(', ')}`)
@@ -72,6 +72,7 @@ if (foreign.length) throw new Error(`unexpected files in ${target}: ${foreign.jo
 const runs = JSON.parse(await readFile(source, 'utf8'))
 await rm(target, { recursive: true, force: true })
 const sections = []
+const index = [] // read by the site, through the API
 let count = 0
 for (const { slug, title, family, run } of runs) {
   const where = join(slug, `run-${run.id}`)
@@ -94,10 +95,18 @@ for (const { slug, title, family, run } of runs) {
       })
       const file = join(where, `${result.name}-${type}.png`)
       await writeFile(join(target, file), png.asPng())
-      images.push({ file, caption: `${heading} — ${NAMES[type]}` })
+      images.push({ file, type, title: heading, caption: `${heading} — ${NAMES[type]}` })
       count++
     }
   }
+  index.push({
+    slug,
+    title,
+    run_id: run.id,
+    finished_at: run.finished_at,
+    parameters: run.parameters,
+    images: images.map(({ file, type, title }) => ({ file, type, title })),
+  })
   sections.push(`<section id="${slug}-${run.id}"><h2>${escape(title)}</h2>
 <p>${escape(label(family))} · exécution ${run.id}, ${escape(formatDate(run.finished_at))}<br>${escape(parameters)}</p>
 <div>${images.map((i) => `<a href="${i.file}"><img loading="lazy" src="${i.file}" alt="${escape(i.caption)}"><span>${escape(i.caption)}</span></a>`).join('\n')}</div></section>`)
@@ -114,5 +123,6 @@ section a{color:inherit;text-decoration:none;border:1px solid #e6e6e6;border-rad
 img{width:100%;height:220px;object-fit:contain;display:block}span{font-size:13px}</style>
 <h1>${count} graphes, ${runs.length} exécutions</h1><ul>${menu}</ul>${sections.join('\n')}</html>`,
 )
+await writeFile(join(target, 'images.json'), `${JSON.stringify(index, null, 1)}\n`)
 await vite.close()
 console.log(`${count} images, ${runs.length} runs: ${target}`)

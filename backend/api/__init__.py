@@ -1,9 +1,11 @@
 """Site API: `uvicorn backend.api:app`. It reads the database and queues computation requests."""
 
+import json
 import re
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select, tuple_
 from sqlalchemy.orm import Session, selectinload
 
@@ -234,6 +236,23 @@ def compare_measure(name: str, session: Db) -> list[S.ComparisonRow]:
         )
         for m, run, lead, code in rows
     ]
+
+
+# --- Images of the charts, drawn by `make images` ------------------------------
+
+app.mount("/api/images/files", StaticFiles(directory=db.GRAPHS_DIR, check_dir=False))
+
+
+@app.get("/api/images")
+def list_images() -> S.Gallery:
+    index = db.GRAPHS_DIR / "images.json"
+    try:
+        return S.Gallery(
+            version=index.stat().st_mtime_ns // 1_000_000,
+            runs=json.loads(index.read_text(encoding="utf-8")),
+        )
+    except FileNotFoundError:  # never drawn, or being drawn again
+        return S.Gallery(version=0, runs=[])
 
 
 # --- Corpus ------------------------------------------------------------------

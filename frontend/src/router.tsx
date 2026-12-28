@@ -7,6 +7,7 @@ import { STATUSES } from '@/lib/format'
 import { Compare } from '@/pages/Compare'
 import { Corpus } from '@/pages/Corpus'
 import { Explore } from '@/pages/Explore'
+import { Images } from '@/pages/Images'
 import { Lead } from '@/pages/Lead'
 import { Leads } from '@/pages/Leads'
 
@@ -35,6 +36,9 @@ function Layout() {
           <Link to="/compare" className={link}>
             Comparer
           </Link>
+          <Link to="/images" className={link}>
+            Images
+          </Link>
           <Link to="/corpus" className={link}>
             Corpus
           </Link>
@@ -45,7 +49,7 @@ function Layout() {
           <TriangleAlert className="size-4" aria-hidden /> {warning}
         </p>
       )}
-      <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8">
+      <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 has-[[data-wide]]:max-w-none">
         <Outlet />
       </main>
     </>
@@ -108,6 +112,20 @@ const compare = createRoute({
   }),
 })
 
+const images = createRoute({
+  getParentRoute: () => root,
+  path: '/images',
+  component: Images,
+  validateSearch: (
+    s: Search,
+  ): { q?: string; lead?: string; type?: string; image?: string } => ({
+    q: text(s.q),
+    lead: text(s.lead),
+    type: text(s.type),
+    image: text(s.image),
+  }),
+})
+
 const corpus = createRoute({
   getParentRoute: () => root,
   path: '/corpus',
@@ -128,7 +146,7 @@ const corpusSurah = createRoute({
 })
 
 export const router = createRouter({
-  routeTree: root.addChildren([leads, lead, explore, compare, corpus.addChildren([corpusSurah])]),
+  routeTree: root.addChildren([leads, lead, explore, compare, images, corpus.addChildren([corpusSurah])]),
 })
 
 declare module '@tanstack/react-router' {
