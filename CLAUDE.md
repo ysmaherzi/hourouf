@@ -280,7 +280,7 @@ Quatre pistes élargissent la recherche au-delà de l'exploration. Le moteur des
 
 ## Images des graphes
 
-`make images` écrit `graphs/<piste>/run-<n>/<résultat>-<type>.png`, pour la dernière exécution de chaque piste et de chaque jeu de paramètres. Le dossier est refait en entier à chaque fois, et il est hors git, comme la base dont il vient : n'y ranger rien d'autre.
+`make images` écrit `graphs/<piste>/run-<n>/<résultat>-<type>.png`, pour la dernière exécution de chaque piste et de chaque jeu de paramètres. Le dossier est refait en entier à chaque fois, donc n'y ranger rien d'autre. Il est dans git : commiter les images avec le calcul ou le changement de graphe qui les a produites.
 
 ## Site
 
@@ -299,7 +299,7 @@ backend/     api/  worker/  explore/ (groupes, scores, correction)  nature/ (don
 leads/       un fichier Python par piste
 features/    un fichier Python par propriété testée ; _proposed/ et _rejected/ ne sont jamais exécutés
 frontend/    src/pages/  src/charts/ (un composant par type)  src/components/  src/ui/ (shadcn)
-graphs/      images de tous les graphes, hors git : se refait avec `make images`
+graphs/      images de tous les graphes, dans git : se refait avec `make images`
 tests/       sur une base temporaire
 sources/     textes d'origine
 data/        hourouf.db, hors git : se reconstruit depuis sources/ et leads/
@@ -327,7 +327,7 @@ Les quatre étapes sont faites. Reste à fournir : le fichier de morphologie (vo
 - Ne jamais modifier le texte source : les conventions s'appliquent au moment du comptage.
 - Exclure les lettres d'ouverture des comptages qui testent un lien avec elles, sinon le résultat est biaisé.
 - Un calcul relancé crée un nouveau `run`.
-- **Images** : après tout calcul, ou tout changement d'un graphe, lancer `make images`. Le dossier `graphs/` doit toujours contenir les graphes de **tous** les tests, anciens et nouveaux, y compris ceux qui n'ont rien donné.
+- **Images** : après tout calcul, ou tout changement d'un graphe, lancer `make images` et commiter `graphs/`. Ce dossier doit toujours contenir les graphes de **tous** les tests, anciens et nouveaux, y compris ceux qui n'ont rien donné.
 - **Graphes** : chaque recherche enregistre **tous** ses scores (une `matrix`), pas seulement les meilleurs, et déclare plusieurs graphes en deux dimensions de types différents. Regarder les images produites avant de conclure.
 - **Élargir** : quand une recherche ne donne rien, élargir par des idées nouvelles, toutes écrites avant le premier calcul, avec leur contrôle et un seuil divisé par le nombre de pistes.
 - **Git** : commiter souvent, par petites étapes cohérentes, et pousser directement sur `main`, sans branche ni pull request et sans attendre qu'on le demande. Lancer `make check` avant de pousser ; ne pas pousser s'il échoue.
