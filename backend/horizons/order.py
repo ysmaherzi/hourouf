@@ -10,9 +10,10 @@ from backend.horizons import Tested, check_draws, greater
 STRATA = 4
 
 
-def common_letters(corpus) -> np.ndarray:
+def common_letters(corpus, openings: dict[int, str] | None = None) -> np.ndarray:
     """Surahs × surahs: opening letters in common / letters of either."""
-    members = [[x in corpus.openings.get(s, "") for x in ALPHABET] for s in corpus.surahs]
+    openings = corpus.openings if openings is None else openings
+    members = [[x in openings.get(s, "") for x in ALPHABET] for s in corpus.surahs]
     return shared(np.array(members, dtype=float)[None])[0]
 
 
@@ -34,20 +35,29 @@ def neighbours(common: np.ndarray, orders: np.ndarray, distance: int = 1) -> np.
     return common[orders[..., :-distance], orders[..., distance:]].sum(axis=-1)
 
 
-def simulate(places: np.ndarray, known: np.ndarray, rng, draws: int) -> np.ndarray:
+def simulate(places: np.ndarray, known: np.ndarray, rng, draws: int, run: int = 0) -> np.ndarray:
     """Orders that depart from the explanation as much as the real one, but at random.
 
-    The gaps to the explanation are exchanged between surahs of comparable expected place.
+    The gaps to the explanation are exchanged between surahs of comparable expected place. With
+    `run`, they move by runs of that many surahs: chance then groups neighbours too.
     """
     expected = known @ np.linalg.lstsq(known, places, rcond=None)[0]
     gaps = places - expected
     moved = np.tile(gaps, (draws, 1))
-    for part in np.array_split(np.argsort(expected, kind="stable"), STRATA):
+    by_place = np.argsort(expected, kind="stable")
+    if run:
+        runs = np.split(by_place, range(run, len(by_place), run))
+        for i in range(draws):
+            moved[i, by_place] = gaps[np.concatenate([runs[j] for j in rng.permutation(len(runs))])]
+        return np.argsort(expected + moved, axis=1, kind="stable")
+    for part in np.array_split(by_place, STRATA):
         moved[:, part] = rng.permuted(np.tile(gaps[part], (draws, 1)), axis=1)
     return np.argsort(expected + moved, axis=1, kind="stable")
 
 
-def order_test(places: np.ndarray, known: np.ndarray, common: np.ndarray, rng, draws) -> Tested:
+def order_test(
+    places: np.ndarray, known: np.ndarray, common: np.ndarray, rng, draws, run: int = 0
+) -> Tested:
     check_draws(draws)
     score = neighbours(common, np.argsort(places, kind="stable"))
-    return greater(score, neighbours(common, simulate(places, known, rng, draws)))
+    return greater(score, neighbours(common, simulate(places, known, rng, draws, run)))

@@ -134,6 +134,7 @@ def test_repository_leads():
         "explore_check": {"trials": 3, "draws": 19},
         "acronyms": {"draws": 200},
         "horizons_check": {"trials": 1, "draws": 199},
+        "horizons_robustness": {"draws": 200},
         "letter_choice": {"draws": 200},
         "mushaf_order": {"draws": 200},
         "opening_order": {"draws": 200},

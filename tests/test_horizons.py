@@ -10,7 +10,7 @@ from backend.horizons import exchange
 from backend.horizons.initials import occurrences
 from backend.horizons.order import common_letters, explanations, neighbours, order_test, simulate
 from backend.horizons.phrases import closeness
-from backend.horizons.ranks import agreement, precedences
+from backend.horizons.ranks import agreement, corrected, precedences, rank_test
 from backend.horizons.rhyme import ending, match, verse_endings
 from backend.horizons.shapes import SHAPES, distinct_shapes, undotted_choices
 
@@ -115,3 +115,18 @@ def test_exchange_finds_only_a_hidden_effect():
 
     assert np.mean([p(0) <= 0.05 for _ in range(200)]) < 0.11
     assert p(2) < 0.01
+
+
+def test_ranks():
+    rng = np.random.default_rng(1)
+    known = {"a": ALPHABET, "b": ALPHABET[::-1]}
+    scores, simulated = rank_test(known, ["ابت", "تثجح", "حخدذ"], rng, 500)
+    assert scores.tolist() == [1, -1]
+    assert corrected(scores, simulated).max() < 0.01
+
+
+def test_moving_runs_keeps_every_surah(corpus):
+    places = np.array(corpus.surahs, dtype=float)
+    known = explanations(corpus)["longueur"]
+    drawn = simulate(places, known, np.random.default_rng(1), 5, run=6)
+    assert all(sorted(o) == list(range(114)) for o in drawn)

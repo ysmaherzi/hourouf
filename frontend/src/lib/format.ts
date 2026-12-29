@@ -112,6 +112,10 @@ const LABELS: Record<string, string> = {
   false_alarms_phrases: 'Fausses alertes, formules',
   false_alarms_rhyme: 'Fausses alertes, rime',
   false_alarms_acronyms: 'Fausses alertes, acronymes',
+  worst_p_order: 'p la moins favorable, ordre du recueil',
+  worst_p_phrases: 'p la moins favorable, formules',
+  worst_p_rhyme: 'p la moins favorable, rime',
+  worst_p_ranks: 'p la moins favorable, ordre interne',
   // Revelation periods
   meccan: 'Mecquoise',
   medinan: 'Médinoise',

@@ -77,17 +77,22 @@ class Phrases:
         # Two measures: the whole surah, then without its first verses.
         self.close = np.array([comparable(c, corpus, self.surahs) for c in (self.raw, later)])
 
-    def test(self, close, members, rng, draws):
-        """Openings moved among all surahs, then only among those that have some."""
+    def test(self, close, members, rng, draws, nearest: int = 1):
+        """Openings moved among all surahs, then only among those that have some.
+
+        Pairs less than `nearest` places apart in the book are left out.
+        """
 
         def on(kept):
             values = close[:, kept][:, :, kept].reshape(len(close), -1).T
+            surahs = [self.surahs[i] for i in kept]
+            far = (np.abs(np.subtract.outer(surahs, surahs)) >= nearest).ravel()
 
             def statistic(m):
-                weights = shared(m).reshape(len(m), -1)
-                return (weights @ values / weights.sum(axis=1, keepdims=True)).min(axis=1)
+                weights = shared(m).reshape(len(m), -1) * far
+                total = np.maximum(weights.sum(axis=1, keepdims=True), 1e-9)
+                return (weights @ values / total).min(axis=1)
 
-            surahs = [self.surahs[i] for i in kept]
             return exchange(statistic, members[kept], surahs, rng, draws)
 
         return on(np.arange(len(self.surahs))), on(np.flatnonzero(members.any(axis=1)))
