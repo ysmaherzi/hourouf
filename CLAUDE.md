@@ -278,6 +278,24 @@ Quatre pistes élargissent la recherche au-delà de l'exploration. Le moteur des
 - **Seuil** : 1,25 %, car quatre pistes cherchent (5 % ÷ 4). Une piste de plus abaisse ce seuil.
 - **Hasard** : celui de l'exploration ; pour `letter_choice`, 14 lettres tirées parmi les 28.
 
+## Autres horizons
+
+Six pistes sortent du comptage des lettres. Le moteur est dans `backend/horizons/`.
+
+| Piste | Question |
+|---|---|
+| `mushaf_order` | Les sourates de mêmes lettres se suivent-elles plus que leur longueur ne l'explique ? |
+| `shared_phrases` | Partagent-elles plus de formules (trois mots de suite) ? |
+| `opening_rhyme` | Le nom des lettres (ميم، نون، صاد) rime-t-il avec les versets ? |
+| `acronyms` | Des mots qui se suivent épellent-ils l'ouverture par leurs initiales ? |
+| `opening_order` | Les lettres d'une ouverture suivent-elles un ordre connu ? |
+| `letter_shapes` | Les 14 lettres sont-elles une par tracé, celle sans points ? |
+| `horizons_check` | Contrôle des quatre premières. À relancer après tout changement du moteur. |
+
+- **Seuil** : 0,83 %, car six pistes cherchent (5 % ÷ 6). Une piste de plus abaisse ce seuil.
+- **Un seul sens** : chaque hypothèse dit d'avance dans quel sens va l'écart, sauf `opening_order`.
+- **Déjà connu** : l'ordre du recueil et l'absence de points avaient été remarqués avant le calcul, ce qu'aucune correction ne compense.
+
 ## Images des graphes
 
 `make images` écrit `graphs/<piste>/run-<n>/<résultat>-<type>.png`, pour la dernière exécution de chaque piste et de chaque jeu de paramètres. Le dossier est refait en entier à chaque fois, donc n'y ranger rien d'autre. `images.json` en est la liste, lue par la page `/images` du site. Le dossier est dans git : commiter les images avec le calcul ou le changement de graphe qui les a produites.
