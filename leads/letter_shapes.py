@@ -31,6 +31,16 @@ LEAD = Lead(
     "*Muqatta'at*). Le calcul mesure la régularité, il ne la prouve pas.",
     family="spelling",
     origin="literature",
+    status="proposed",
+    conclusion=(
+        "**Régulier, mais au-dessus du seuil** (exécution 48) : p corrigée 2,1 %. Les "
+        "14 lettres couvrent 14 tracés différents sur 18, le maximum possible (p 1,4 "
+        "%). Dans les six tracés qui mêlent lettres avec et sans points, l'ouverture "
+        "prend chaque fois celle sans points (p 1 %) : c'est le résultat le plus fort "
+        "que ce test puisse donner, car il n'a que six tracés.\n\nCela décrit l'écart vu "
+        "par `letter_choice` : les trois lettres à points (ق ن ي) sont seules de leur "
+        "tracé quand elles sont isolées."
+    ),
 )
 
 

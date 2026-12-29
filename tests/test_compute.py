@@ -118,10 +118,9 @@ def test_corpus_api():
     assert client.get("/api/passages", params={"text": "x", "refs": "a"}).status_code == 422
 
 
-def test_repository_leads():
-    """Every shipped lead completes, and the examples cover all formats."""
+def run_shipped(files) -> list[dict]:
     slugs = []
-    for f in (db.ROOT / "leads").glob("[a-z]*.py"):
+    for f in files:
         shutil.copy(f, db.LEADS_DIR)
         slugs.append(f.stem)
     assert load(*slugs) == {}
@@ -153,10 +152,26 @@ def test_repository_leads():
     drain()
     runs = [read(i) for i in ids]
     assert [r["error"] for r in runs] == [None] * len(ids)
+    with db.open_session() as s:
+        assert s.scalars(select(Run).where(Run.state == "pending")).all() == []
+    return runs
+
+
+SHIPPED = sorted((db.ROOT / "leads").glob("[a-z]*.py"))
+PARTS = 4  # independent: `-k "part0 or part1"` runs some of them apart
+
+
+@pytest.mark.parametrize("part", range(PARTS), ids=lambda i: f"part{i}")
+def test_repository_leads(part):
+    """Every shipped lead completes."""
+    run_shipped(SHIPPED[part::PARTS])
+
+
+def test_examples_cover_all_formats():
+    files = [f for f in SHIPPED if "Piste d'exemple" in f.read_text("utf-8")]
+    runs = run_shipped([*files, db.ROOT / "leads" / "explore.py"])
     formats = {result["format"] for r in runs for result in r["results"]}
     assert formats == {
         "series", "distribution", "matrix", "points", "network", "table", "passages",
         "links",
     }  # fmt: skip
-    with db.open_session() as s:
-        assert s.scalars(select(Run).where(Run.state == "pending")).all() == []

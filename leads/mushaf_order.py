@@ -42,6 +42,19 @@ LEAD = Lead(
     "Une des six pistes « autres horizons » : seuil de 0,83 % (5 % divisés par six).",
     family="structure",
     origin="literature",
+    status="kept",
+    conclusion=(
+        "**Oui, bien plus que la longueur ne l'explique** (exécution 50) : score de 15 "
+        "entre voisines, contre 3,4 en moyenne dans les recueils tirés au hasard ; p "
+        "0,005 %, le minimum possible avec 20 000 tirages. C'est le seul résultat de "
+        "l'élargissement qui résiste à l'épreuve (exécution 55) : il tient sans الم, "
+        "sans الر, sans حم, sans les autres ouvertures, et face à un hasard qui "
+        "regroupe aussi des voisines.\n\nCe que cela ne dit pas : **pourquoi**. Les "
+        "lettres ont pu guider le rangement, ou des groupes de sourates déjà "
+        "constitués ont pu recevoir leurs lettres et rester ensemble. Le regroupement "
+        "se voyait avant le calcul et il est connu depuis longtemps : c'est une "
+        "mesure, pas une découverte."
+    ),
     parameters={"draws": 20000},
 )
 DISTANCES = range(1, 21)

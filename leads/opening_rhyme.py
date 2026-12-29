@@ -35,6 +35,15 @@ LEAD = Lead(
     "Une des six pistes « autres horizons » : seuil de 0,83 % (5 % divisés par six).",
     family="phonetics",
     origin="literature",
+    status="proposed",
+    conclusion=(
+        "**Sous le seuil, mais fragile** (exécution 51) : accord de 62 %, contre 49 % "
+        "en échangeant les ouvertures ; p 0,53 %. L'accord vient surtout de ص (sourate "
+        "38), de طه et de كهيعص, qui ne riment pas en ـين ou ـون comme les autres. À "
+        "l'inverse, les cinq sourates الر devraient rimer en ـا et ne le font que "
+        "rarement. À l'épreuve (exécution 55) : p 1,9 % sans la seule sourate 38, et 10 "
+        "% avec les seuls groupes الم, الر et حم. Rien n'est donc établi."
+    ),
     parameters={"draws": 20000},
 )
 SHOWN = 30

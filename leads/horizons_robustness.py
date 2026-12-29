@@ -39,6 +39,12 @@ LEAD = Lead(
     "d'effet, mais interdit de le dire établi.",
     family="structure",
     origin="claude",
+    status="proposed",
+    conclusion=(
+        "**Un seul résultat tient** (exécution 55) : l'ordre du recueil, p 0,02 % dans "
+        "toutes les conditions, le minimum possible avec 5 000 tirages. Pire p des "
+        "autres : formules 19 %, rime 10 %, ordre interne 8 %."
+    ),
     parameters={"draws": 5000},
 )
 LEVEL = 0.05 / 6

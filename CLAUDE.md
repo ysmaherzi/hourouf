@@ -291,9 +291,11 @@ Six pistes sortent du comptage des lettres. Le moteur est dans `backend/horizons
 | `opening_order` | Les lettres d'une ouverture suivent-elles un ordre connu ? |
 | `letter_shapes` | Les 14 lettres sont-elles une par tracé, celle sans points ? |
 | `horizons_check` | Contrôle des quatre premières. À relancer après tout changement du moteur. |
+| `horizons_robustness` | Les résultats sous le seuil tiennent-ils sans un groupe, et face à un hasard plus dur ? |
 
 - **Seuil** : 0,83 %, car six pistes cherchent (5 % ÷ 6). Une piste de plus abaisse ce seuil.
 - **Un seul sens** : chaque hypothèse dit d'avance dans quel sens va l'écart, sauf `opening_order`.
+- **Épreuve** : un résultat sous le seuil n'est retenu (`kept`) que s'il passe aussi `horizons_robustness`.
 - **Déjà connu** : l'ordre du recueil et l'absence de points avaient été remarqués avant le calcul, ce qu'aucune correction ne compense.
 
 ## Images des graphes

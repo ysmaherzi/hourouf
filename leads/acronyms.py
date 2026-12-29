@@ -38,6 +38,14 @@ LEAD = Lead(
     "de 0,83 % (5 % divisés par six).",
     family="text",
     origin="literature",
+    status="rejected",
+    conclusion=(
+        "Aucun acronyme (exécution 52) : 19 suites trouvées dans 26 sourates, pas plus "
+        "qu'ailleurs ; p 52 %. Le contrôle (exécution 54) retrouve 57 % des effets "
+        "cachés d'un demi-écart-type et 99 % de ceux de 0,8. Il donne aussi 7,6 % de "
+        "fausses alertes pour 5 % attendus : ce test est un peu trop indulgent, ce qui "
+        "ne change rien à un résultat nul."
+    ),
     parameters={"draws": 10000},
 )
 PASSAGES = 60

@@ -42,6 +42,14 @@ LEAD = Lead(
     "Une des six pistes « autres horizons » : seuil de 0,83 % (5 % divisés par six).",
     family="text",
     origin="literature",
+    status="proposed",
+    conclusion=(
+        "**Sous le seuil, mais fragile** (exécution 53) : p 0,31 %. Le résultat reste "
+        "sans les paires voisines (p 0,2 %), mais ne tient pas à l'épreuve (exécution "
+        "55) : p 7,5 % sans الم et 19 % sans les ouvertures hors الم, الر et حم. Rien "
+        "n'est donc établi. Le contrôle (exécution 54) ne retrouve que 45 % des effets "
+        "cachés de 0,8 écart-type : retirer un groupe peut aussi effacer un effet réel."
+    ),
     parameters={"draws": 10000},
 )
 STRONGEST = 40

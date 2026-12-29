@@ -21,6 +21,15 @@ LEAD = Lead(
     "la place moyenne de son groupe.",
     family="structure",
     origin="claude",
+    status="proposed",
+    conclusion=(
+        "Fausses alertes (exécution 54, 500 essais) : 3,6 % pour l'ordre du recueil, "
+        "1,2 % pour les formules, 4,4 % pour la rime, 7,6 % pour les acronymes, pour 5 "
+        "% attendus. Seul le test des acronymes est un peu trop indulgent.\n\nLes tests "
+        "sont **peu sensibles** : un effet caché de 0,8 est retrouvé dans 45 % des "
+        "essais pour les formules, 44 % pour la rime et 23 % pour l'ordre du recueil. "
+        "Un effet moyen a pu échapper."
+    ),
     parameters={"trials": 100, "draws": 239},
 )
 EFFECTS = [0.1, 0.2, 0.3, 0.5, 0.8]

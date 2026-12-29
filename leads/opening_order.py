@@ -35,6 +35,14 @@ LEAD = Lead(
     "Une des six pistes « autres horizons » : seuil de 0,83 % (5 % divisés par six).",
     family="structure",
     origin="claude",
+    status="proposed",
+    conclusion=(
+        "**Sous le seuil, mais fragile** (exécution 49) : l'ordre أبجد est suivi par "
+        "29 couples de lettres sur 34, p corrigée 0,72 %. Les trois autres ordres ne "
+        "donnent rien. À l'épreuve (exécution 55), p corrigée 6 % sans la seule "
+        "ouverture حمعسق et 8 % sans les deux ouvertures en حم. Rien n'est donc établi "
+        ": 11 ouvertures différentes sont trop peu pour trancher."
+    ),
     parameters={"draws": 50000},
 )
 
